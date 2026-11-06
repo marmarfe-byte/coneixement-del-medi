@@ -98,6 +98,59 @@ const SVG = {
   }
 };
 
+
+/* ---------- TEMA 2: diagrames ---------- */
+Object.assign(SVG, {
+  femeni(o = {}) {
+    const lab = o.labels ? leader(70, 178, 90, 136, 60, 192, 'ovari') + leader(318, 40, 288, 62, 330, 32, 'trompa de Fal·lopi')
+      + leader(300, 150, 236, 112, 316, 156, 'úter') + leader(290, 236, 210, 226, 312, 240, 'vagina') + leader(110, 286, 186, 276, 92, 290, 'vulva') : '';
+    return `<svg class="dg" viewBox="0 0 400 310" role="img" aria-label="Aparell reproductor femení">
+      <g fill="none" stroke-linecap="round">
+        <path d="M172 84 C130 58 96 60 76 92" stroke="#C9787A" stroke-width="13"/><path d="M228 84 C270 58 304 60 324 92" stroke="#C9787A" stroke-width="13"/>
+        <path d="M172 84 C130 58 96 60 76 92" stroke="#EBA8A8" stroke-width="9"/><path d="M228 84 C270 58 304 60 324 92" stroke="#EBA8A8" stroke-width="9"/>
+        <path d="M76 92 l-10 10 M76 92 l-14 2 M76 92 l-6 14 M324 92 l10 10 M324 92 l14 2 M324 92 l6 14" stroke="#C9787A" stroke-width="3"/>
+        <path d="M168 104 L114 122 M232 104 L286 122" stroke="#D9A0A0" stroke-width="3"/>
+      </g>
+      <ellipse cx="92" cy="128" rx="24" ry="15" fill="#F2C1A8" stroke="#C98F6E" stroke-width="2"/>
+      <ellipse cx="308" cy="128" rx="24" ry="15" fill="#F2C1A8" stroke="#C98F6E" stroke-width="2"/>
+      <path d="M170 70 Q200 58 230 70 Q262 82 252 122 Q240 166 214 186 L186 186 Q160 166 148 122 Q138 82 170 70 Z" fill="#E7A1A0" stroke="#B85C5C" stroke-width="2"/>
+      <path d="M180 88 Q200 82 220 88 L207 152 L193 152 Z" fill="#F7D6D3"/>
+      <path d="M188 186 L212 186 L216 262 L184 262 Z" fill="#E9A9A6" stroke="#B85C5C" stroke-width="2"/>
+      <path d="M194 192 L206 192 L208 258 L192 258 Z" fill="#F7D6D3"/>
+      <path d="M176 262 Q200 290 224 262 Q212 280 200 282 Q188 280 176 262 Z" fill="#E8B4A0" stroke="#C98F6E" stroke-width="2"/>
+      ${lab}${o.hs ? hotspots(o.hs, o.state) : ''}</svg>`;
+  },
+  masculi(o = {}) {
+    const lab = o.labels ? leader(110, 290, 196, 252, 96, 304, 'testicle') + leader(320, 46, 258, 100, 330, 38, 'conducte deferent')
+      + leader(352, 170, 274, 140, 398, 186, 'vesícula seminal', 'end') + leader(320, 246, 228, 184, 330, 262, 'uretra') + leader(70, 140, 146, 188, 58, 132, 'penis')
+      + leader(200, 40, 214, 86, 186, 32, 'bufeta urinària') : '';
+    return `<svg class="dg" viewBox="0 0 400 320" role="img" aria-label="Aparell reproductor masculí, de perfil">
+      <path d="M160 10 C150 70 152 130 172 168 C178 182 180 200 176 214" fill="none" style="stroke:var(--body-line)" stroke-width="2.5"/>
+      <path d="M332 10 C326 90 352 160 306 226 C292 246 270 260 246 266" fill="none" style="stroke:var(--body-line)" stroke-width="2.5"/>
+      <path d="M200 194 L140 182" stroke="#C97F78" stroke-width="30" stroke-linecap="round"/>
+      <path d="M200 194 L140 182" stroke="#ECAEA6" stroke-width="26" stroke-linecap="round"/>
+      <ellipse cx="204" cy="242" rx="27" ry="31" fill="#EDB2A8" stroke="#C97F78" stroke-width="2"/>
+      <ellipse cx="202" cy="246" rx="16" ry="20" fill="#E58C86" stroke="#B85C5C" stroke-width="1.5"/>
+      <ellipse cx="222" cy="122" rx="44" ry="38" fill="#F2C9C0" stroke="#C97F78" stroke-width="2"/>
+      <ellipse cx="272" cy="136" rx="9" ry="22" fill="#F0D58C" stroke="#C9A43F" stroke-width="2" transform="rotate(-15 272 136)"/>
+      <circle cx="228" cy="168" r="15" fill="#E39A92" stroke="#C97F78" stroke-width="1.5"/>
+      <path d="M210 228 C252 214 268 160 260 104 C256 80 236 76 234 94 C232 120 244 150 232 166" fill="none" stroke="#E2B53E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M226 158 L228 192 C226 204 212 204 196 200 L132 184" fill="none" stroke="#F7E7B5" stroke-width="5" stroke-linecap="round"/>
+      ${lab}${o.hs ? hotspots(o.hs, o.state) : ''}</svg>`;
+  },
+  gametes() {
+    const sp = [[40, 40, 30], [380, 60, 200], [30, 170, -20], [360, 180, 170], [210, 20, 100], [120, 196, 10]];
+    return `<svg class="dg" viewBox="0 0 420 220" role="img" aria-label="Òvul i espermatozoides">
+      <circle cx="210" cy="110" r="78" fill="#F7C9BD" stroke="#D98C7C" stroke-width="3"/>
+      <circle cx="210" cy="110" r="70" fill="#FBDCD2"/>
+      <circle cx="196" cy="100" r="18" fill="#E58C86"/>
+      ${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * Math.PI * 2; return `<circle cx="${(210 + 88 * Math.cos(a)).toFixed(1)}" cy="${(110 + 88 * Math.sin(a)).toFixed(1)}" r="6" fill="#F4E2C8" stroke="#D9B98F"/>`; }).join('')}
+      ${sp.map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0 c-14 -6 -22 6 -36 0 s-22 -6 -34 0" fill="none" style="stroke:var(--teal)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="8" cy="0" rx="9" ry="6" style="fill:var(--teal)"/></g>`).join('')}
+      <text x="210" y="214" text-anchor="middle" font-weight="700">òvul</text><text x="40" y="70" text-anchor="middle" font-size="11" style="fill:var(--muted)">espermatozoide</text>
+    </svg>`;
+  }
+});
+
 /* ---------- Widget: camí de la informació (animat) ---------- */
 function camiWidget(el) {
   const nodes = [['Estímul', '', 'n-in'], ['Receptor', '(òrgan dels sentits)', 'n-in'], ['Nervis', '', ''], ['Sistema', 'nerviós (cervell)', 'n-cns'], ['Nervis', '', ''], ['Òrgan', 'efector', 'n-out'], ['Resposta', '', 'n-out']];
@@ -187,5 +240,8 @@ function mountWidgets(root) {
     else if (k === 'svg-ull') w.innerHTML = SVG.ull({ labels: true });
     else if (k === 'svg-orella') w.innerHTML = SVG.orella({ labels: true });
     else if (k === 'svg-neurona') w.innerHTML = SVG.neurona();
+    else if (k === 'svg-femeni') w.innerHTML = SVG.femeni({ labels: true });
+    else if (k === 'svg-masculi') w.innerHTML = SVG.masculi({ labels: true });
+    else if (k === 'svg-gametes') w.innerHTML = SVG.gametes();
   });
 }

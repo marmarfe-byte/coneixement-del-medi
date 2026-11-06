@@ -117,6 +117,11 @@ table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
 .t td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:8px}
 .split svg{width:100%;height:auto;display:block}
+.etapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+.etapes div{border-radius:10px;padding:8px;background:var(--paper);display:flex;flex-direction:column;gap:2px;font-size:.9rem;border-bottom:4px solid var(--line)}
+.etapes div.on{background:var(--nerve-soft);border-bottom-color:var(--nerve)}
+.etapes span{color:var(--muted);font-size:.82rem}
+ol.steps{margin:6px 0 14px;padding-left:1.4em;max-width:68ch}ol.steps li{margin-bottom:6px}
 .chips-static{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .chips-static span{background:var(--teal-soft);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.93rem}
 .read-btn{min-height:var(--tap);padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:700;margin-top:6px}
@@ -302,6 +307,7 @@ table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
   .hero,.split,.lab-wrap,.arm,.info{grid-template-columns:minmax(0,1fr)}
   .m-cols{grid-template-columns:minmax(0,1fr)}
   .trio{grid-template-columns:minmax(0,1fr)}
+  .etapes{grid-template-columns:repeat(3,minmax(0,1fr))}
   .brand b{font-size:1rem}
   .pairs{gap:8px}
 }

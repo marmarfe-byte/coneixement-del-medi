@@ -2,7 +2,18 @@
    DADES · TEMA 1 · ENS RELACIONEM  (llibre pàg. 8-25)
    ========================================================== */
 TEMES.push({
-  id: 't1', num: 1, titol: 'Ens relacionem',
+  id: 't1', num: 1, titol: 'Ens relacionem', titolA: 'Ens', titolB: 'relacionem', pagines: '8-25',
+  heroSvg: 'neurona', heroCap: 'Una neurona enviant un impuls nerviós',
+  comencem: {
+    titol: 'Invents que ajuden les persones',
+    html: `<ul class="obj">
+          <li><b>Implant coclear</b>: ajuda a sentir persones sordes.</li>
+          <li><b>Ulleres intel·ligents</b>: mostren informació davant dels ulls.</li>
+          <li><b>Exoesquelet</b>: ajuda a caminar persones amb lesions.</li>
+          <li><b>Rellotge intel·ligent</b>: vibra per a avisar de missatges.</li>
+        </ul>
+        <p class="hint">Quines persones podrien necessitar-los per a captar la informació del medi? Coneixes altres invents que ajuden les persones?</p>`
+  },
   subtitol: 'La funció de relació, els sentits, el sistema nerviós i com ens cuidem',
   objectius: [
     'Explicar en què consisteix la funció de relació.',

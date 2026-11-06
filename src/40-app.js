@@ -1,6 +1,7 @@
 /* ==========================================================
    APLICACIÓ: navegació i pàgines
    ========================================================== */
+const LAB_NAMES = { ull: 'L\'ull', orella: 'L\'orella', nervios: 'Sistema nerviós', neurona: 'Neurones', fecundacio: 'La fecundació', gametes: 'Cèl·lules sexuals', embaras: 'L\'embaràs' };
 const SECS = [
   ['inici', 'Inici'], ['resum', 'Resum'], ['lab', 'Laboratori 3D'], ['exercicis', 'Exercicis'],
   ['vocab', 'Vocabulari'], ['examen', 'Examen'], ['repte', 'Repte'], ['progres', 'Progrés']
@@ -25,8 +26,7 @@ function readHash() {
 }
 
 function renderChrome() {
-  $('#temes').innerHTML = TEMES.map(t => `<button class="tema-btn" type="button" data-tema="${t.id}" aria-current="${t.id === cur.tema}">Tema ${t.num}</button>`).join('')
-    + `<span class="tema-soon">més temes aviat</span>`;
+  $('#temes').innerHTML = TEMES.map(t => `<button class="tema-btn" type="button" data-tema="${t.id}" aria-current="${t.id === cur.tema}" title="${esc(t.titol)}">Tema ${t.num}</button>`).join('');
   $('#secs').innerHTML = SECS.map(([k, l]) => `<button class="sec" type="button" data-sec="${k}" aria-current="${k === cur.sec}">${ICON[k]}${l}</button>`).join('');
   $('#snd').innerHTML = Sound.on ? ICON.sndOn : ICON.sndOff;
   const a = $('#secs [aria-current="true"]'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -58,7 +58,7 @@ function pInici(T) {
   const pct = temaPct(T);
   const steps = [
     ['resum', 'Llig el resum', `${T.resum.filter(r => d.read[r.id]).length} de ${T.resum.length} apartats llegits`],
-    ['lab', 'Explora en 3D', 'Ull, orella, sistema nerviós i neurona'],
+    ['lab', 'Explora en 3D', T.lab.map(k => LAB_NAMES[k]).join(', ')],
     ['exercicis', 'Fes els exercicis', `${fets} de ${ids.length} fets`],
     ['vocab', 'Repassa el vocabulari', `${T.vocab.filter(v => d.vocab[v[0]]).length} de ${T.vocab.length} paraules sabudes`],
     ['examen', 'Fes un examen de prova', best == null ? 'Encara no n\'has fet cap' : `Millor nota: ${best.toLocaleString('ca')}`]
@@ -67,27 +67,21 @@ function pInici(T) {
     <section class="hero">
       <div>
         <div class="num">Tema ${T.num}</div>
-        <h1>Ens <span>relacionem</span></h1>
+        <h1>${esc(T.titolA)} <span>${esc(T.titolB)}</span></h1>
         <p class="lead">${esc(T.subtitol)}.</p>
         <div style="margin-top:18px;max-width:420px">
           <div style="display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-bottom:6px"><span>Progrés del tema</span><span>${pct} %</span></div>
           <div class="meter"><i style="width:${pct}%"></i></div>
         </div>
       </div>
-      <div class="card">${SVG.neurona()}<p class="hint" style="text-align:center">Una neurona enviant un impuls nerviós</p></div>
+      <div class="card">${SVG[T.heroSvg]()}<p class="hint" style="text-align:center">${esc(T.heroCap)}</p></div>
     </section>
     <h3 style="font-size:1.25rem">Per on començar</h3>
     <div class="path-steps">${steps.map((s, i) => `<button class="pstep" type="button" data-go="${s[0]}"><span class="pn">${i + 1}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join('')}</div>
     <div class="two">
       <div class="card"><span class="eyebrow">Comencem!</span>
-        <h3 style="font-size:1.2rem;margin:6px 0 10px">Invents que ajuden les persones</h3>
-        <ul class="obj">
-          <li><b>Implant coclear</b>: ajuda a sentir persones sordes.</li>
-          <li><b>Ulleres intel·ligents</b>: mostren informació davant dels ulls.</li>
-          <li><b>Exoesquelet</b>: ajuda a caminar persones amb lesions.</li>
-          <li><b>Rellotge intel·ligent</b>: vibra per a avisar de missatges.</li>
-        </ul>
-        <p class="hint">Quines persones podrien necessitar-los per a captar la informació del medi? Coneixes altres invents que ajuden les persones?</p>
+        <h3 style="font-size:1.2rem;margin:6px 0 10px">${esc(T.comencem.titol)}</h3>
+        ${T.comencem.html}
       </div>
       <div class="card"><span class="eyebrow">Què aprendràs</span>
         <ul class="obj" style="margin-top:8px">${T.objectius.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
@@ -98,7 +92,7 @@ function pInici(T) {
 function pResum(T) {
   const d = Store.t(T.id);
   app().innerHTML = `
-    <div class="page-h"><h2>Resum</h2><span class="eyebrow">Llibre, pàg. 8-25</span></div>
+    <div class="page-h"><h2>Resum</h2><span class="eyebrow">Llibre, pàg. ${T.pagines}</span></div>
     <div class="toc">${T.resum.map(r => `<button type="button" data-jump="${r.id}" class="${d.read[r.id] ? 'done' : ''}">${esc(r.titol)}</button>`).join('')}</div>
     ${T.resum.map(r => `<article class="card rsec" id="r-${r.id}">
       <header><h3>${esc(r.titol)}</h3><span class="pag">pàg. ${r.pag}</span></header>
@@ -111,11 +105,10 @@ function pResum(T) {
 
 /* ---------- LABORATORI ---------- */
 function pLab(T) {
-  const names = { ull: 'L\'ull', orella: 'L\'orella', nervios: 'Sistema nerviós', neurona: 'Neurones' };
   const which = T.lab.includes(cur.sub) ? cur.sub : T.lab[0];
   app().innerHTML = `
     <div class="page-h"><h2>Laboratori 3D</h2></div>
-    <div class="lab-tabs">${T.lab.map(k => `<button class="lab-tab" type="button" data-lab="${k}" aria-current="${k === which}">${names[k]}</button>`).join('')}</div>
+    <div class="lab-tabs">${T.lab.map(k => `<button class="lab-tab" type="button" data-lab="${k}" aria-current="${k === which}">${LAB_NAMES[k]}</button>`).join('')}</div>
     <div class="stage" id="stage"><div class="caption"><span id="cap"></span></div><div class="tags" id="tags"></div><div class="stage-ui" id="sui"></div></div>
     <p class="hint">Gira el model amb el dit. Pessiga amb dos dits per a apropar-lo. Toca les etiquetes per a saber què és cada part.</p>
     <div class="info" id="info"></div>`;
@@ -393,39 +386,58 @@ function pExamen(T) {
 }
 
 /* ---------- REPTE ---------- */
+const MULTI = new Set(['funciona', 'utilitat', 'preguntes', 'respostes', 'conclusio']);
 function pRepte(T) {
-  const d = Store.t(T.id), R = T.repte, dec = d.decaleg;
-  app().innerHTML = `<div class="page-h"><span class="eyebrow">El nostre repte</span><h2>${esc(R.titol)}</h2></div>
+  const d = Store.t(T.id), R = T.repte;
+  d.taller = d.taller || {};
+  const field = (store, prefix, c) => MULTI.has(c[0]) || prefix === 'tl'
+    ? `<textarea id="${prefix}-${c[0]}" data-f="${c[0]}" placeholder="${esc(c[c.length - 1])}">${esc(store[c[0]] || '')}</textarea>`
+    : `<input id="${prefix}-${c[0]}" data-f="${c[0]}" placeholder="${esc(c[2])}" value="${esc(store[c[0]] || '')}">`;
+  let html = `<div class="page-h"><span class="eyebrow">El nostre repte</span><h2>${esc(R.titol)}</h2></div>
     <p class="lead" style="margin-bottom:16px">${esc(R.intro)}</p>
-    <h3 style="font-size:1.15rem;margin-bottom:10px">1. Investiga: invents que ja existeixen</h3>
+    <h3 style="font-size:1.15rem;margin-bottom:10px">${esc(R.exemplesTitol || '1. Investiga: invents que ja existeixen')}</h3>
     <div class="two">${R.exemples.map(x => `<div class="box"><b>${esc(x[0])}</b><br>${esc(x[1])}</div>`).join('')}</div>
-    <h3 style="font-size:1.15rem;margin:18px 0 10px">2 i 3. Decideix i dissenya el teu invent</h3>
+    <h3 style="font-size:1.15rem;margin:18px 0 10px">${esc(R.formTitol || '2 i 3. Decideix i dissenya el teu invent')}</h3>
     <form class="form card" id="rf" onsubmit="return false">
-      ${R.camps.map(c => `<label for="rp-${c[0]}">${esc(c[1])}${c[0] === 'funciona' || c[0] === 'utilitat' ? `<textarea id="rp-${c[0]}" data-f="${c[0]}" placeholder="${esc(c[2])}">${esc(d.repte[c[0]] || '')}</textarea>` : `<input id="rp-${c[0]}" data-f="${c[0]}" placeholder="${esc(c[2])}" value="${esc(d.repte[c[0]] || '')}">`}</label>`).join('')}
+      ${R.camps.map(c => `<label for="rp-${c[0]}">${esc(c[1])}${field(d.repte, 'rp', c)}</label>`).join('')}
       <span class="saved" id="rsaved"></span>
     </form>
-    <p class="hint">4. Fes un dibuix del teu invent en un full. 5. Explica'l a la teua família com si fora una exposició a classe (i recorda mantindre una bona postura!).</p>
-    <h3 style="font-size:1.15rem;margin:26px 0 6px">Taller: el nostre decàleg digital</h3>
+    <p class="hint">${esc(R.peu || '4. Fes un dibuix del teu invent en un full. 5. Explica\'l a la teua família com si fora una exposició a classe (i recorda mantindre una bona postura!).')}</p>`;
+  if (T.taller) {
+    html += `<h3 style="font-size:1.15rem;margin:26px 0 6px">${esc(T.taller.titol)}</h3>
+    <p class="hint" style="margin-bottom:10px">${esc(T.taller.intro)}</p>
+    <form class="form card" id="tf" onsubmit="return false">
+      ${T.taller.passos.map(p => `<label for="tl-${p[0]}"><span>${esc(p[1])}</span><span style="font-weight:400;color:var(--muted);font-size:.95rem">${esc(p[2])}</span>${field(d.taller, 'tl', p)}</label>`).join('')}
+      <span class="saved" id="tsaved"></span>
+    </form>`;
+  }
+  if (T.decaleg) {
+    const dec = d.decaleg;
+    html += `<h3 style="font-size:1.15rem;margin:26px 0 6px">Taller: el nostre decàleg digital</h3>
     <p class="hint" style="margin-bottom:10px">Tria les 10 normes que et semblen més importants per a relacionar-nos bé, també quan ho fem amb dispositius. Pots afegir-ne de teues.</p>
     <div class="dec-grid">${T.decaleg.concat(dec.propies).map(n => `<button type="button" class="chip ${dec.tria.includes(n) ? 'sel' : ''}" data-dn="${esc(n)}">${esc(n)}</button>`).join('')}</div>
     <form class="form" id="df" style="grid-template-columns:minmax(0,1fr) auto;margin-top:10px;align-items:end"><label for="dnew">Afig una norma teua<input id="dnew" maxlength="90" placeholder="Ex.: Abans de publicar, pensa-ho dues vegades"></label><button class="btn" type="submit">Afig</button></form>
     <div class="poster"><h3>El meu decàleg (${dec.tria.length}/10)</h3>${dec.tria.length ? `<ol>${dec.tria.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '<p class="hint">Encara no has triat cap norma.</p>'}</div>`;
-  let tmr;
-  $('#rf').addEventListener('input', ev => {
-    const f = ev.target.dataset.f; if (!f) return; d.repte[f] = ev.target.value;
-    clearTimeout(tmr); tmr = setTimeout(() => { Store.touch(T.id); $('#rsaved').textContent = 'Guardat'; }, 600);
-  });
-  $$('[data-dn]').forEach(b => b.onclick = () => {
-    const n = b.dataset.dn, i = dec.tria.indexOf(n);
-    if (i >= 0) dec.tria.splice(i, 1); else if (dec.tria.length < 10) dec.tria.push(n); else return;
-    Sound.tap(); Store.touch(T.id); const y = window.scrollY; pRepte(T); window.scrollTo(0, y);
-  });
-  $('#df').onsubmit = ev => {
-    ev.preventDefault(); const v = $('#dnew').value.trim(); if (!v) return;
-    if (!dec.propies.includes(v) && !T.decaleg.includes(v)) dec.propies.push(v);
-    if (dec.tria.length < 10 && !dec.tria.includes(v)) dec.tria.push(v);
-    Store.touch(T.id); const y = window.scrollY; pRepte(T); window.scrollTo(0, y);
-  };
+  }
+  app().innerHTML = html;
+  const saver = (formId, store, msgId) => { let tmr; const f = $(formId); if (!f) return;
+    f.addEventListener('input', ev => { const k = ev.target.dataset.f; if (!k) return; store[k] = ev.target.value;
+      clearTimeout(tmr); tmr = setTimeout(() => { Store.touch(T.id); $(msgId).textContent = 'Guardat'; }, 600); }); };
+  saver('#rf', d.repte, '#rsaved'); saver('#tf', d.taller, '#tsaved');
+  if (T.decaleg) {
+    const dec = d.decaleg;
+    $$('[data-dn]').forEach(b => b.onclick = () => {
+      const n = b.dataset.dn, i = dec.tria.indexOf(n);
+      if (i >= 0) dec.tria.splice(i, 1); else if (dec.tria.length < 10) dec.tria.push(n); else return;
+      Sound.tap(); Store.touch(T.id); const y = window.scrollY; pRepte(T); window.scrollTo(0, y);
+    });
+    $('#df').onsubmit = ev => {
+      ev.preventDefault(); const v = $('#dnew').value.trim(); if (!v) return;
+      if (!dec.propies.includes(v) && !T.decaleg.includes(v)) dec.propies.push(v);
+      if (dec.tria.length < 10 && !dec.tria.includes(v)) dec.tria.push(v);
+      Store.touch(T.id); const y = window.scrollY; pRepte(T); window.scrollTo(0, y);
+    };
+  }
 }
 
 /* ---------- PROGRÉS ---------- */
@@ -458,7 +470,7 @@ function pProgres(T) {
 /* ---------- esdeveniments globals ---------- */
 document.addEventListener('click', ev => {
   const s = ev.target.closest('[data-sec]'); if (s) { Sound.tap(); if (s.dataset.sec === 'examen' && cur.sec !== 'examen') EXAM = null; return go(s.dataset.sec); }
-  const t = ev.target.closest('[data-tema]'); if (t) { cur.tema = t.dataset.tema; return go('inici'); }
+  const t = ev.target.closest('[data-tema]'); if (t) { Sound.tap(); cur.tema = t.dataset.tema; EXAM = null; VOC.i = 0; VOC.flip = false; return go('inici'); }
   const g = ev.target.closest('[data-go]'); if (g) { Sound.tap(); return go(g.dataset.go); }
   const x = ev.target.closest('button[data-ex]'); if (x && !ev.target.closest('.cami')) { Sound.tap(); return go('exercicis', x.dataset.ex); }
   const j = ev.target.closest('[data-jump]'); if (j) { const el = $('#r-' + j.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }

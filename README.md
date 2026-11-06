@@ -10,3 +10,4 @@ Eina d'estudi de Coneixement del Medi (6é de Primària), en valencià.
 
 ## Temes
 - Tema 1 · Ens relacionem
+- Tema 2 · Ens reproduïm

@@ -72,7 +72,7 @@ function burst() {
 /* ---------- Progrés: base de dades de l'artifact + còpia local ---------- */
 const Store = {
   data: {}, db: null, status: 'local', queue: Promise.resolve(), timers: {},
-  blank() { return { ex: {}, exams: [], vocab: {}, read: {}, repte: {}, decaleg: { tria: [], propies: [] }, updated: null }; },
+  blank() { return { ex: {}, exams: [], vocab: {}, read: {}, repte: {}, taller: {}, decaleg: { tria: [], propies: [] }, updated: null }; },
   t(id) { return this.data[id] || (this.data[id] = this.blank()); },
   loadLocal() {
     try { const raw = localStorage.getItem('cm-progres'); if (raw) this.data = JSON.parse(raw) || {}; } catch (e) { this.data = {}; }

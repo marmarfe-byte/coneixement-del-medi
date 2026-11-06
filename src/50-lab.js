@@ -346,6 +346,240 @@ const LAB = (() => {
     };
   };
 
+  /* ======================= TEMA 2 ======================= */
+
+  /* ---------- LA FECUNDACIÓ ---------- */
+  SCENES.fecundacio = ctx => {
+    const { scene } = ctx;
+    const wallM = mat(0xE38D8F, { transparent: true, opacity: .34, depthWrite: false, side: THREE.DoubleSide, roughness: .6 });
+    const liningM = mat(0xC2505E, { transparent: true, opacity: .25, depthWrite: false, side: THREE.BackSide });
+    const tubeM = mat(0xE79A97, { transparent: true, opacity: .4, depthWrite: false, side: THREE.DoubleSide });
+    const cervM = mat(0xE79A97, { transparent: true, opacity: .4, depthWrite: false, side: THREE.DoubleSide });
+    const ovM = mat(0xF2C1A8, { roughness: .7 });
+    const ut = new THREE.Mesh(new THREE.SphereGeometry(.75, 48, 32), wallM); ut.scale.set(1, 1.15, .55); scene.add(ut);
+    const lin = new THREE.Mesh(new THREE.SphereGeometry(.64, 40, 28), liningM); lin.scale.set(1, 1.12, .5); scene.add(lin);
+    const cerv = tube([[0, -.78, 0], [0, -1.2, 0], [0, -1.8, 0]], .16, cervM, 24, 16); scene.add(cerv);
+    const RP = [[.55, .55, 0], [1.05, .85, 0], [1.6, .72, 0], [1.95, .3, 0], [1.92, -.1, .05]];
+    const tR = tube(RP, .09, tubeM, 64, 14); scene.add(tR);
+    const tL = tube(RP.map(p => [-p[0], p[1], p[2]]), .09, tubeM, 64, 14); scene.add(tL);
+    const Rc = tR.userData.curve;
+    const fimM = mat(0xE79A97, { roughness: .6 });
+    [1, -1].forEach(s => { for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; const f = new THREE.Mesh(new THREE.ConeGeometry(.025, .16, 6), fimM); f.position.set(s * 1.92 + Math.cos(a) * .1, -.16, .05 + Math.sin(a) * .1); f.rotation.x = Math.PI; scene.add(f); } });
+    const ovR = new THREE.Mesh(new THREE.SphereGeometry(.3, 32, 24), ovM); ovR.scale.set(1.3, .8, .7); ovR.position.set(1.7, -.48, 0); scene.add(ovR);
+    const ovL = new THREE.Mesh(ovR.geometry, ovM); ovL.scale.copy(ovR.scale); ovL.position.set(-1.7, -.48, 0); scene.add(ovL);
+    const folM = mat(0xF8DCC8, { roughness: .5 });
+    [[1.55, -.35, .18], [1.82, -.32, .15], [1.68, -.6, .18], [-1.6, -.36, .18], [-1.8, -.55, .16]].forEach(p => { const f = new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 8), folM); f.position.set(...p); scene.add(f); });
+    [1, -1].forEach(s => scene.add(tube([[s * .62, .2, 0], [s * 1.1, -.25, 0], [s * 1.45, -.45, 0]], .02, mat(0xD9A0A0), 16, 6)));
+    /* l'òvul */
+    const ovum = new THREE.Group(); scene.add(ovum);
+    const eggM = mat(0xFFE3CF, { roughness: .4, emissive: 0x000000 });
+    const egg = new THREE.Mesh(new THREE.SphereGeometry(.07, 24, 16), eggM); ovum.add(egg);
+    const corM = mat(0xF4E2C8);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, b = (i % 3 - 1) * .7; const c = new THREE.Mesh(new THREE.SphereGeometry(.016, 8, 6), corM); c.position.set(Math.cos(a) * .09 * Math.cos(b), Math.sin(b) * .09, Math.sin(a) * .09 * Math.cos(b)); ovum.add(c); }
+    const ovStart = V(1.74, -.2, .14);
+    ovum.position.copy(ovStart);
+    /* el zigot que es divideix */
+    const cellM = mat(0xF2B26B, { roughness: .45 });
+    const cluster = new THREE.Group(); cluster.visible = false; scene.add(cluster);
+    const setCells = n => {
+      while (cluster.children.length) cluster.remove(cluster.children[0]);
+      const r = .095 * Math.pow(n, -1 / 3) * (n > 1 ? 1.15 : 1), g = new THREE.SphereGeometry(r, 14, 10);
+      for (let i = 0; i < n; i++) {
+        let p;
+        if (n === 1) p = V(0, 0, 0);
+        else { const y = 1 - (i + .5) / n * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963; p = V(Math.cos(th) * rad, y, Math.sin(th) * rad).multiplyScalar(r * (n === 2 ? 1 : 1.25)); }
+        const m = new THREE.Mesh(g, cellM); m.position.copy(p); cluster.add(m);
+      }
+    };
+    setCells(1);
+    /* espermatozoides */
+    const spM = new THREE.MeshStandardMaterial({ color: 0x1F8A84, roughness: .4, transparent: true, opacity: 1 });
+    const headG = new THREE.SphereGeometry(.02, 10, 8); headG.scale(1, .8, 1.8);
+    const sperms = [];
+    const r = rng(42);
+    const fecPt = Rc.getPointAt(.62);
+    for (let i = 0; i < 26; i++) {
+      const g = new THREE.Group(); const h = new THREE.Mesh(headG, spM); g.add(h);
+      const tg = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 10 }, (_, j) => V(0, 0, -.03 - j * .013)));
+      const tl = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: 0x1F8A84, transparent: true, opacity: 1 })); g.add(tl);
+      const right = i % 3 !== 0, s = right ? 1 : -1;
+      const pts = [V((r() - .5) * .12, -1.95, (r() - .5) * .06), V((r() - .5) * .08, -.85, 0), V((r() - .5) * .5, (r() - .5) * .5, (r() - .5) * .15), V(s * .5, .5, 0)];
+      const C = right ? Rc : tL.userData.curve;
+      [.12, .3, .5].forEach(t => pts.push(C.getPointAt(t).add(V((r() - .5) * .05, (r() - .5) * .05, (r() - .5) * .05))));
+      if (i === 1) pts.push(fecPt.clone().add(V(-.06, .02, 0)));
+      g.visible = false; scene.add(g);
+      sperms.push({ g, tl, path: new Poly(pts), stop: i === 1 ? 1 : .35 + r() * .55, speed: .8 + r() * .5, ph: r() * 6, winner: i === 1 });
+    }
+    const showSperm = on => sperms.forEach(s => { s.g.visible = on; s.g.children[0].material.opacity = 1; });
+    const moveSperm = (k, dt, t) => sperms.forEach(s => {
+      const kk = Math.min(s.stop, k * s.speed * (s.winner ? 1 / .8 : 1));
+      const p = s.path.at(kk), q = s.path.at(Math.min(1, kk + .01));
+      s.g.position.copy(p); if (p.distanceToSquared(q) > 1e-8) s.g.lookAt(q);
+      const pos = s.tl.geometry.attributes.position;
+      for (let j = 0; j < 10; j++) pos.setX(j, Math.sin(t * 18 + s.ph - j * .9) * .006 * j / 3);
+      pos.needsUpdate = true;
+      s.tl.material.opacity = kk >= s.stop && !s.winner ? Math.max(.15, s.tl.material.opacity - dt * .4) : 1;
+    });
+    /* sang de la menstruació */
+    const bloodM = new THREE.MeshBasicMaterial({ color: 0xB0303C, transparent: true, opacity: .85 });
+    const blood = Array.from({ length: 18 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.022, 8, 6), bloodM); m.visible = false; scene.add(m); m.userData.p0 = V((Math.cos(i * 1.7)) * .45, -.1 + Math.sin(i * 2.3) * .4, -.12); return m; });
+    const anchorOv = new THREE.Object3D(); ovum.add(anchorOv); anchorOv.position.set(0, .1, 0);
+    const pathTube = new Poly(Array.from({ length: 25 }, (_, i) => Rc.getPointAt(.62 - .62 * i / 24)));
+    const pathRel = new Poly([ovStart, V(1.9, -.12, .08), Rc.getPointAt(.92), Rc.getPointAt(.8), Rc.getPointAt(.62)]);
+    const implant = V(.26, .42, -.17);
+    const pathUt = new Poly([Rc.getPointAt(0), V(.4, .45, -.05), implant]);
+    const pathOut = new Poly([Rc.getPointAt(0), V(.25, .2, 0), V(0, -.5, 0), V(0, -.95, 0), V(0, -1.9, 0)]);
+    const reset = () => { ovum.visible = true; ovum.position.copy(ovStart); eggM.emissive.setHex(0); cluster.visible = false; setCells(1); showSperm(false); blood.forEach(b => b.visible = false); };
+    return {
+      cam: [0, .35, 5.3], target: [0, -.3, 0],
+      intro: { titol: 'D\'on venim?', text: 'Aquest és l\'aparell reproductor femení per dins: els ovaris, les trompes de Fal·lopi, l\'úter i la vagina. Mira què passa amb l\'òvul si hi ha fecundació i si no n\'hi ha.', sabies: 'Dels milions d\'espermatozoides que inicien el viatge, només un aconsegueix entrar en l\'òvul.' },
+      parts: {
+        ovaris: { name: 'Ovaris', desc: 'Dos òrgans de la grandària d\'una ametla. Ací es formen i maduren els òvuls. Cada 28 dies, aproximadament, un ovari allibera un òvul madur.', meshes: [ovR, ovL], anchor: V(1.7, -.75, 0), off: [40, 50] },
+        trompes: { name: 'Trompes de Fal·lopi', desc: 'Dos conductes que comuniquen els ovaris amb l\'úter. La fecundació es produeix en la trompa.', meshes: [tR, tL], anchor: V(1.35, .82, 0), off: [90, -10] },
+        uter: { name: 'Úter', desc: 'Cavitat amb parets musculars gruixudes. Ací s\'implanta l\'embrió i es desenvolupa el futur bebé.', meshes: [ut], anchor: V(-.45, .45, .2), off: [-90, -40] },
+        vagina: { name: 'Vagina', desc: 'Comunica l\'úter amb l\'exterior.', meshes: [cerv], anchor: V(0, -1.55, 0), off: [-90, 10] },
+        ovul: { name: 'Òvul', desc: 'La cèl·lula sexual femenina. És arredonida i molt més gran que l\'espermatozoide.', meshes: [egg], anchor: anchorOv, off: [70, 60] }
+      },
+      buttons: [
+        { id: 'fec', label: 'Amb fecundació', cls: 'hot', play: true, on: () => {
+          reset();
+          new Timeline(ctx, [
+            { cap: '1. Un ovari allibera un òvul madur cap a la trompa de Fal·lopi.', part: 'ovaris', dur: 2.6, tick: k => ovum.position.copy(pathRel.at(k)) },
+            { cap: '2. Els espermatozoides pugen per la vagina i l\'úter fins a les trompes. Molts es queden pel camí.', part: 'trompes', dur: 4.2, start: () => showSperm(true), tick: (k, dt) => moveSperm(k, dt, ctx.t) },
+            { cap: '3. Només un espermatozoide entra en l\'òvul: és la fecundació. Es forma el zigot.', part: 'ovul', dur: 2.4, tick: (k, dt) => { moveSperm(1, dt, ctx.t); const w = sperms[1]; w.g.position.lerp(ovum.position, Math.min(1, k * 2)); if (k > .5) { w.g.visible = false; eggM.emissive.setHex(0xC87A2A); eggM.emissiveIntensity = .3 + .3 * Math.sin(ctx.t * 8); } } },
+            { cap: '4. El zigot es divideix (2, 4, 8, 16 cèl·lules…) i forma l\'embrió, que viatja per la trompa cap a l\'úter.', part: 'trompes', dur: 4.2, start: () => { showSperm(false); ovum.visible = false; cluster.visible = true; cluster.position.copy(ovum.position); }, tick: k => { const n = k < .2 ? 2 : k < .45 ? 4 : k < .7 ? 8 : 16; if (cluster.children.length !== n) setCells(n); cluster.position.copy(pathTube.at(k)); cluster.rotation.y += .02; } },
+            { cap: '5. L\'embrió es fixa en la paret de l\'úter. Allí creixerà fins a convertir-se en fetus.', part: 'uter', dur: 3, tick: k => { cluster.position.copy(pathUt.at(Math.min(1, k * 1.4))); cellM.emissive.setHex(k > .7 ? 0x884411 : 0); } },
+            { cap: 'Comença l\'embaràs, que durarà uns nou mesos.', dur: 2.4, end: () => cellM.emissive.setHex(0) }
+          ], () => ctx.caption('Prova ara «Sense fecundació».')).start();
+        } },
+        { id: 'nofec', label: 'Sense fecundació', cls: 'alt', play: true, on: () => {
+          reset();
+          new Timeline(ctx, [
+            { cap: 'Un ovari allibera un òvul madur cap a la trompa de Fal·lopi.', part: 'ovaris', dur: 2.4, tick: k => ovum.position.copy(pathRel.at(k)) },
+            { cap: 'Cap espermatozoide no arriba a l\'òvul: no hi ha fecundació.', part: 'trompes', dur: 3, tick: k => ovum.position.copy(pathTube.at(k)) },
+            { cap: 'L\'òvul s\'expulsa a l\'exterior per la vagina, amb una xicoteta quantitat de sang. És la menstruació o regla.', part: 'vagina', dur: 4, start: () => blood.forEach(b => { b.visible = true; b.position.copy(b.userData.p0); }), tick: k => { ovum.position.copy(pathOut.at(k)); blood.forEach((b, i) => { const kk = Math.max(0, Math.min(1, k * 1.3 - i * .015)); b.position.copy(b.userData.p0).lerp(V((i % 3 - 1) * .04, -1.95, 0), kk); }); } },
+            { cap: 'Això passa cada mes, aproximadament cada 28 dies.', dur: 2.4, end: () => { blood.forEach(b => b.visible = false); ovum.visible = false; } }
+          ], () => ctx.caption('Prova ara «Amb fecundació».')).start();
+        } }
+      ],
+      update(dt, t) { ctx.t = t; if (!ctx.timeline) sperms.forEach(s => { if (s.g.visible) { const pos = s.tl.geometry.attributes.position; for (let j = 0; j < 10; j++) pos.setX(j, Math.sin(t * 18 + s.ph - j * .9) * .006 * j / 3); pos.needsUpdate = true; } }); }
+    };
+  };
+
+  /* ---------- LES CÈL·LULES SEXUALS ---------- */
+  SCENES.gametes = ctx => {
+    const { scene } = ctx;
+    const ov = new THREE.Group(); ov.position.set(-1.3, 0, 0); scene.add(ov);
+    const zona = new THREE.Mesh(new THREE.SphereGeometry(1.06, 48, 32), mat(0xF7D9C9, { transparent: true, opacity: .25, depthWrite: false, side: THREE.DoubleSide })); ov.add(zona);
+    const cyto = new THREE.Mesh(new THREE.SphereGeometry(.98, 48, 32), mat(0xF4B6A8, { transparent: true, opacity: .62, roughness: .5 })); ov.add(cyto);
+    const nuc = new THREE.Mesh(new THREE.SphereGeometry(.28, 32, 24), mat(0xC9625A, { roughness: .5 })); nuc.position.set(-.15, .12, .25); ov.add(nuc);
+    const cr = rng(5), corM = mat(0xF4E2C8, { roughness: .6 }), corona = [];
+    for (let i = 0; i < 80; i++) { const d = V(cr() - .5, cr() - .5, cr() - .5).normalize(); const m = new THREE.Mesh(new THREE.SphereGeometry(.07 + cr() * .05, 10, 8), corM); m.position.copy(d.multiplyScalar(1.2 + cr() * .1)); ov.add(m); corona.push(m); }
+    const sp = new THREE.Group(); sp.position.set(1.15, .1, 0); scene.add(sp);
+    const spM = mat(0x1F8A84, { roughness: .35 }), neckM = mat(0x4FB0A6, { roughness: .4 }), tailM = mat(0x7CCBC2, { roughness: .4 });
+    const hg = new THREE.SphereGeometry(.2, 32, 24); hg.scale(1.6, 1, .72);
+    const head = new THREE.Mesh(hg, spM); sp.add(head);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(.075, .06, .26, 16), neckM); neck.rotation.z = Math.PI / 2; neck.position.x = .43; sp.add(neck);
+    const tail = []; const N = 42;
+    for (let i = 0; i < N; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.055 - i * .0009, 10, 8), tailM); m.position.x = .58 + i * .06; sp.add(m); tail.push(m); }
+    const aHead = new THREE.Object3D(); aHead.position.set(-.05, .2, 0); sp.add(aHead);
+    const aNeck = new THREE.Object3D(); aNeck.position.set(.43, -.08, 0); sp.add(aNeck);
+    const aTail = new THREE.Object3D(); sp.add(aTail);
+    let real = 0, realT = 0;
+    return {
+      cam: [0, .8, 6.4], target: [.2, 0, 0],
+      intro: { titol: 'Què tenen d\'especial?', text: 'A l\'esquerra hi ha un òvul (cèl·lula sexual femenina) i a la dreta un espermatozoide (cèl·lula sexual masculina), molt ampliats. Toca «Mida real» per a comparar-les.', sabies: 'L\'òvul és la cèl·lula més gran del cos humà: quasi es pot veure a simple vista, com la punta d\'una agulla. L\'espermatozoide és molt més xicotet.' },
+      parts: {
+        ovul: { name: 'Òvul', desc: 'Cèl·lula sexual femenina. Té forma arredonida i és més gran. No es mou per si mateix. Es forma en els ovaris.', meshes: [cyto], anchor: V(-1.3, 1.25, 0), off: [-20, -50] },
+        nucli: { name: 'Nucli', extra: true, desc: 'Totes dues cèl·lules tenen nucli. En la fecundació, el nucli de l\'òvul i el de l\'espermatozoide s\'uneixen.', meshes: [nuc], anchor: V(-1.45, .12, .5), off: [-90, 50] },
+        cap: { name: 'Cap', desc: 'La part del davant de l\'espermatozoide. Conté el nucli.', meshes: [head], anchor: aHead, off: [-10, -70] },
+        coll: { name: 'Coll', desc: 'Uneix el cap amb la cua.', meshes: [neck], anchor: aNeck, off: [10, 70] },
+        cua: { name: 'Cua', desc: 'Es mou com un fuet i permet que l\'espermatozoide nade fins a l\'òvul.', meshes: tail, anchor: aTail, off: [30, -60] }
+      },
+      buttons: [{ id: 'mida', label: 'Mida real', cls: 'hot', on: () => { real = real ? 0 : 1; ctx.setBtn('mida', real ? 'Mida ampliada' : 'Mida real'); ctx.caption(real ? 'Ara tenen la proporció real: l\'espermatozoide sencer fa com la meitat de l\'amplària de l\'òvul.' : 'Espermatozoide ampliat per a veure les seues parts: cap, coll i cua.'); } }],
+      update(dt, t) {
+        realT += (real - realT) * Math.min(1, dt * 3);
+        const s = 1 - realT * .67; sp.scale.setScalar(s);
+        sp.position.set(1.15 - realT * .05, .1 + Math.sin(t * 2) * .04, 0);
+        tail.forEach((m, i) => { const f = i / N; m.position.y = Math.sin(t * 9 - i * .35) * .16 * f; m.position.z = Math.cos(t * 9 - i * .35) * .05 * f; });
+        aTail.position.copy(tail[24].position);
+        ov.rotation.y += dt * .08;
+      }
+    };
+  };
+
+  /* ---------- L'EMBARÀS ---------- */
+  SCENES.embaras = ctx => {
+    const { scene } = ctx;
+    const ut = new THREE.Mesh(new THREE.SphereGeometry(1.25, 48, 32), mat(0xE38D8F, { transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide })); ut.scale.set(1, 1.2, .95); scene.add(ut);
+    const cerv = tube([[0, -1.45, 0], [0, -1.75, 0], [0, -2.1, 0]], .2, mat(0xE38D8F, { transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide }), 16, 16); scene.add(cerv);
+    const sacM = mat(0x8FD3EE, { transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide, roughness: .2 });
+    const sac = new THREE.Mesh(new THREE.SphereGeometry(1.0, 48, 32), sacM); sac.scale.set(1, 1.12, .9); scene.add(sac);
+    const liq = new THREE.Mesh(new THREE.SphereGeometry(.96, 40, 28), mat(0xBFE8F7, { transparent: true, opacity: .14, depthWrite: false })); liq.scale.copy(sac.scale); scene.add(liq);
+    const dir = V(.5, .75, -.43).normalize();
+    const plaPos = dir.clone().multiplyScalar(1.02);
+    const pla = new THREE.Mesh(new THREE.CylinderGeometry(.5, .56, .16, 40), mat(0xB8434F, { roughness: .85 })); pla.position.copy(plaPos); pla.quaternion.setFromUnitVectors(V(0, 1, 0), dir.clone().negate()); scene.add(pla);
+    const skin = mat(0xF2B9A2, { roughness: .6 });
+    const fet = new THREE.Group(); scene.add(fet);
+    const inner = new THREE.Group(); fet.add(inner);
+    const add = (geo, pos, rot, sc) => { const m = new THREE.Mesh(geo, skin); m.position.set(...pos); if (rot) m.rotation.set(...rot); if (sc) m.scale.set(...sc); inner.add(m); return m; };
+    const fParts = [];
+    fParts.push(add(new THREE.SphereGeometry(.3, 32, 24), [0, -.05, 0], [.45, 0, 0], [.82, 1.1, .78]));
+    fParts.push(add(new THREE.SphereGeometry(.27, 32, 24), [0, .42, .14]));
+    [-1, 1].forEach(s => {
+      fParts.push(add(new THREE.CapsuleGeometry(.055, .22, 6, 10), [s * .19, .14, .18], [-1.1, 0, s * .25]));
+      fParts.push(add(new THREE.CapsuleGeometry(.075, .26, 6, 10), [s * .13, -.3, .22], [-1.55, 0, 0]));
+      fParts.push(add(new THREE.CapsuleGeometry(.06, .24, 6, 10), [s * .14, -.18, .4], [.15, 0, 0]));
+    });
+    const heart = new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 8), new THREE.MeshBasicMaterial({ color: 0xE0303C })); heart.position.set(.04, .06, .2); inner.add(heart);
+    const belly = new THREE.Object3D(); belly.position.set(0, -.1, .24); inner.add(belly);
+    const headA = new THREE.Object3D(); headA.position.set(0, .7, .14); inner.add(headA);
+    const cordM = mat(0xE7C9D6, { roughness: .5 });
+    let cord = null; const cordMid = new THREE.Object3D(); scene.add(cordMid);
+    const buildCord = () => {
+      const a = plaPos.clone().add(dir.clone().multiplyScalar(-.08)), b = wp(belly);
+      const m1 = a.clone().lerp(b, .33).add(V(.25, -.1, .35)), m2 = a.clone().lerp(b, .66).add(V(-.15, .15, .3));
+      const geo = new THREE.TubeGeometry(curve([a, m1, m2, b]), 40, .035, 8, false);
+      if (cord) { cord.geometry.dispose(); cord.geometry = geo; } else { cord = new THREE.Mesh(geo, cordM); scene.add(cord); }
+      cordMid.position.copy(m1);
+    };
+    const TR = [
+      { s: .34, rz: 0, y: .05, cap: '1r trimestre: es comença a formar el sistema nerviós i el cor comença a bategar. Es formen el cap, el tronc, les extremitats i els òrgans interns.' },
+      { s: .62, rz: 0, y: 0, cap: '2n trimestre: maduren el sistema nerviós, l\'excretor i el circulatori. El fetus pot sentir, es xupla el dit i obri i tanca els ulls. Es pot distingir el sexe.' },
+      { s: .92, rz: Math.PI * .92, y: -.08, cap: '3r trimestre: maduren tots els òrgans. El fetus creix molt, es mou més i, al final, es col·loca de cap per avall per a preparar-se per al part.' }
+    ];
+    let cur = 0, st = { s: TR[0].s, rz: 0, y: .05 };
+    const goT = i => { cur = i; ctx.caption(TR[i].cap); ['t1', 't2', 't3'].forEach((id, j) => { const b = document.querySelector(`[data-b="${id}"]`); if (b) b.className = 'pill-btn ' + (j === i ? 'hot' : 'alt'); }); };
+    fet.scale.setScalar(st.s); fet.position.y = st.y; buildCord();
+    setTimeout(() => goT(0), 0);
+    return {
+      cam: [2.7, 1.0, 5.6], target: [0, -.3, 0],
+      intro: { titol: 'Nou mesos de canvis', text: 'Dins de l\'úter, el bebé creix envoltat del líquid amniòtic i rep l\'oxigen i els nutrients de la mare a través de la placenta i el cordó umbilical. Toca els trimestres per a veure com creix.', sabies: 'Al final de l\'embaràs, el bebé pesa uns 3 quilos i fa uns 50 centímetres.' },
+      parts: {
+        placenta: { name: 'Placenta', desc: 'Teixit que recull de la sang de la mare l\'oxigen i els nutrients que necessita el bebé.', meshes: [pla], anchor: plaPos.clone().add(V(0, .3, 0)), off: [120, 0] },
+        cordo: { name: 'Cordó umbilical', desc: 'Uneix la placenta amb el bebé. Per ací li arriben l\'oxigen i els nutrients.', meshes: [cord], anchor: cordMid, off: [90, 20] },
+        bossa: { name: 'Bossa amniòtica', desc: 'Bossa que conté el líquid amniòtic.', meshes: [sac], anchor: V(-.98, .3, 0), off: [-80, -30] },
+        liquid: { name: 'Líquid amniòtic', desc: 'Envolta i protegeix el bebé dels colps i del fred.', meshes: [liq], anchor: V(-.5, -.75, .3), off: [-90, 40] },
+        fetus: { name: 'Embrió / fetus', desc: 'Al principi s\'anomena embrió. Quan ja ha crescut i té formats els òrgans, s\'anomena fetus.', meshes: fParts, anchor: headA, off: [-120, 20] },
+        uter: { name: 'Úter', desc: 'L\'úter creix molt durant l\'embaràs per a fer lloc al bebé. Les seues parets musculars faran les contraccions del part.', meshes: [ut], anchor: V(1.2, -.6, 0), off: [70, 40] }
+      },
+      buttons: [
+        { id: 't1', label: '1r trimestre', cls: 'hot', on: () => goT(0) },
+        { id: 't2', label: '2n trimestre', cls: 'alt', on: () => goT(1) },
+        { id: 't3', label: '3r trimestre', cls: 'alt', on: () => goT(2) }
+      ],
+      update(dt, t) {
+        const T = TR[cur], k = Math.min(1, dt * 2.5);
+        const moving = Math.abs(st.s - T.s) > .002 || Math.abs(st.rz - T.rz) > .002;
+        st.s += (T.s - st.s) * k; st.rz += (T.rz - st.rz) * k; st.y += (T.y - st.y) * k;
+        fet.scale.setScalar(st.s); fet.rotation.z = st.rz; fet.position.y = st.y;
+        inner.rotation.y = Math.sin(t * .6) * .12;
+        heart.scale.setScalar(1 + .35 * Math.max(0, Math.sin(t * 9)));
+        if (moving || Math.floor(t * 10) % 3 === 0) buildCord();
+      }
+    };
+  };
+
   /* ======================= VISOR ======================= */
   function fallback(stage, msg) {
     stage.style.height = 'auto';
@@ -394,6 +628,7 @@ const LAB = (() => {
       + Object.entries(parts).map(([k, p]) => `<button type="button" class="tag" data-part="${k}">${esc(p.name)}</button>`).join('');
     tagsEl.onclick = e => { const t = e.target.closest('.tag'); if (t) ctx.select(t.dataset.part); };
     const anchorOf = p => p.anchor.isVector3 ? p.anchor.clone() : wp(p.anchor);
+    const anchorShown = p => { if (p.anchor.isVector3) return true; for (let o = p.anchor; o; o = o.parent) if (!o.visible) return false; return true; };
     /* botons */
     const btns = def.buttons.concat([
       { id: 'tags', label: 'Amaga etiquetes', cls: 'alt', on: () => { showTags = !showTags; tagsEl.style.display = showTags ? '' : 'none'; ctx.setBtn('tags', showTags ? 'Amaga etiquetes' : 'Mostra etiquetes'); } },
@@ -440,11 +675,12 @@ const LAB = (() => {
       controls.update(); renderer.render(scene, camera);
       if (!showTags) return;
       const w = stage.clientWidth, h = stage.clientHeight;
+      const minTop = capEl.textContent ? capEl.offsetTop + capEl.offsetHeight + 34 : 54;
       for (const [k, p] of Object.entries(parts)) {
         v.copy(anchorOf(p)).project(camera);
-        const vis = v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2;
+        const vis = anchorShown(p) && v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2;
         const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
-        const tx = Math.max(60, Math.min(w - 60, x + (p.off ? p.off[0] : 0))), ty = Math.max(54, Math.min(h - 70, y + (p.off ? p.off[1] : 0)));
+        const tx = Math.max(60, Math.min(w - 60, x + (p.off ? p.off[0] : 0))), ty = Math.max(minTop, Math.min(h - 70, y + (p.off ? p.off[1] : 0)));
         tgs[k].hidden = !vis; tgs[k].style.left = tx + 'px'; tgs[k].style.top = ty + 'px';
         lns[k].setAttribute('x1', x); lns[k].setAttribute('y1', y); lns[k].setAttribute('x2', tx); lns[k].setAttribute('y2', ty);
         lns[k].style.display = dts[k].style.display = vis ? '' : 'none';

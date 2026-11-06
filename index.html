@@ -116,6 +116,11 @@ table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
 .t td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:8px}
 .split svg{width:100%;height:auto;display:block}
+.etapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+.etapes div{border-radius:10px;padding:8px;background:var(--paper);display:flex;flex-direction:column;gap:2px;font-size:.9rem;border-bottom:4px solid var(--line)}
+.etapes div.on{background:var(--nerve-soft);border-bottom-color:var(--nerve)}
+.etapes span{color:var(--muted);font-size:.82rem}
+ol.steps{margin:6px 0 14px;padding-left:1.4em;max-width:68ch}ol.steps li{margin-bottom:6px}
 .chips-static{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .chips-static span{background:var(--teal-soft);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.93rem}
 .read-btn{min-height:var(--tap);padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:700;margin-top:6px}
@@ -301,6 +306,7 @@ table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
   .hero,.split,.lab-wrap,.arm,.info{grid-template-columns:minmax(0,1fr)}
   .m-cols{grid-template-columns:minmax(0,1fr)}
   .trio{grid-template-columns:minmax(0,1fr)}
+  .etapes{grid-template-columns:repeat(3,minmax(0,1fr))}
   .brand b{font-size:1rem}
   .pairs{gap:8px}
 }
@@ -1505,7 +1511,7 @@ function burst() {
 /* ---------- Progrés: base de dades de l'artifact + còpia local ---------- */
 const Store = {
   data: {}, db: null, status: 'local', queue: Promise.resolve(), timers: {},
-  blank() { return { ex: {}, exams: [], vocab: {}, read: {}, repte: {}, decaleg: { tria: [], propies: [] }, updated: null }; },
+  blank() { return { ex: {}, exams: [], vocab: {}, read: {}, repte: {}, taller: {}, decaleg: { tria: [], propies: [] }, updated: null }; },
   t(id) { return this.data[id] || (this.data[id] = this.blank()); },
   loadLocal() {
     try { const raw = localStorage.getItem('cm-progres'); if (raw) this.data = JSON.parse(raw) || {}; } catch (e) { this.data = {}; }
@@ -1568,7 +1574,18 @@ const Store = {
    DADES · TEMA 1 · ENS RELACIONEM  (llibre pàg. 8-25)
    ========================================================== */
 TEMES.push({
-  id: 't1', num: 1, titol: 'Ens relacionem',
+  id: 't1', num: 1, titol: 'Ens relacionem', titolA: 'Ens', titolB: 'relacionem', pagines: '8-25',
+  heroSvg: 'neurona', heroCap: 'Una neurona enviant un impuls nerviós',
+  comencem: {
+    titol: 'Invents que ajuden les persones',
+    html: `<ul class="obj">
+          <li><b>Implant coclear</b>: ajuda a sentir persones sordes.</li>
+          <li><b>Ulleres intel·ligents</b>: mostren informació davant dels ulls.</li>
+          <li><b>Exoesquelet</b>: ajuda a caminar persones amb lesions.</li>
+          <li><b>Rellotge intel·ligent</b>: vibra per a avisar de missatges.</li>
+        </ul>
+        <p class="hint">Quines persones podrien necessitar-los per a captar la informació del medi? Coneixes altres invents que ajuden les persones?</p>`
+  },
   subtitol: 'La funció de relació, els sentits, el sistema nerviós i com ens cuidem',
   objectius: [
     'Explicar en què consisteix la funció de relació.',
@@ -1933,6 +1950,422 @@ TEMES.push({
   decaleg: ['Respectar els torns per a parlar', 'No insultar mai, ni en persona ni en línia', 'Dona prioritat al contacte directe, sense pantalles', 'Quan estigues amb algú, aparca el mòbil', 'Llig el missatge abans d\'enviar-lo', 'No compartir fotos d\'altres sense permís', 'No escriure tot en majúscules (sembla que crides)', 'Tindre paciència si no et contesten de seguida', 'Usar emoticones per a explicar com et sents', 'Si un missatge et molesta, parla-ho en persona', 'No dir en línia el que no diries a la cara', 'Limitar el temps de pantalles', 'Demanar ajuda a un adult si alguna cosa et fa sentir malament', 'Saludar i acomiadar-se també als xats']
 });
 
+/* ---- 31-data-t2.js ---- */
+/* ==========================================================
+   DADES · TEMA 2 · ENS REPRODUÏM  (llibre pàg. 26-45)
+   ========================================================== */
+TEMES.push({
+  id: 't2', num: 2, titol: 'Ens reproduïm', titolA: 'Ens', titolB: 'reproduïm', pagines: '26-45',
+  subtitol: 'La funció de reproducció, els aparells reproductors, la fecundació, l\'embaràs, el part i els canvis de l\'adolescència',
+  heroSvg: 'gametes', heroCap: 'Un òvul envoltat d\'espermatozoides',
+  objectius: [
+    'Implicar-nos en situacions de treball en equip.',
+    'Comprendre en què consisteix la funció de reproducció.',
+    'Descriure els òrgans implicats en la reproducció.',
+    'Comprendre els processos que comporten l\'existència d\'un nou ésser humà.',
+    'Acceptar-se i acceptar els altres.',
+    'Adquirir hàbits d\'autocura i desenvolupar l\'empatia ajudant a aprendre els altres.'
+  ],
+  comencem: {
+    titol: 'Ja som 8.000 milions de persones',
+    html: `<p style="margin:0 0 8px">L'any 2022 la població del planeta va arribar als <b>8.000 milions de persones</b>. El secretari general de l'ONU, António Guterres, va dir que era una ocasió per a celebrar la nostra diversitat i els avanços en salut, que han allargat l'esperança de vida, i per a recordar que tots som responsables de cuidar el planeta.</p>
+      <p class="hint">Per què creus que cada vegada som més persones? Què fa que la població continue creixent?</p>`
+  },
+  lab: ['fecundacio', 'gametes', 'embaras'],
+
+  /* ---------------- RESUM ---------------- */
+  resum: [
+    { id: 'reproduccio', titol: 'La funció de reproducció', pag: '28', html: `
+      <p>Mitjançant la <b class="k">funció de reproducció</b> es tenen descendents que s'assemblen als seus progenitors. D'aquesta manera s'aconsegueix la <b class="k">perpetuació de l'espècie</b>.</p>
+      <p>En la funció de reproducció intervenen els <b class="k">aparells reproductors</b>, que són diferents en els homes i en les dones.</p>
+      <h4>Les etapes de la vida</h4>
+      <div class="etapes">
+        <div><b>1a infància</b><span>0-5 anys</span></div>
+        <div><b>2a infància</b><span>6-11 anys</span></div>
+        <div class="on"><b>Adolescència</b><span>12-18 anys</span></div>
+        <div><b>Joventut</b><span>19-25 anys</span></div>
+        <div><b>Maduresa</b><span>26-70 anys</span></div>
+        <div><b>Vellesa</b><span>a partir de 70</span></div>
+      </div>
+      <p>Quan naixen, els xiquets i les xiquetes només es diferencien pels seus <b>òrgans reproductors</b>. Durant els primers anys de l'adolescència, aproximadament dels 12 als 16 anys, el cos comença a canviar: maduren els òrgans reproductors i les diferències físiques s'accentuen. Aquesta etapa s'anomena <b class="k">pubertat</b>.</p>`
+    },
+    { id: 'caracters', titol: 'Els caràcters sexuals', pag: '29', html: `
+      <p>Les diferències des del naixement entre homes i dones es coneixen com a <b class="k">caràcters sexuals</b>. N'hi ha de dos tipus:</p>
+      <div class="two">
+        <div class="box b-teal"><b>Primaris</b><br>Són els <b>òrgans reproductors</b>. Ja estan formats en nàixer.</div>
+        <div class="box b-nerve"><b>Secundaris</b><br>Són les <b>diferències físiques</b> que s'accentuen durant l'adolescència.</div>
+      </div>
+      <h4>Canvis de la pubertat</h4>
+      <div class="tw"><table class="t">
+        <thead><tr><th>En les xiquetes</th><th>En els xiquets</th><th>En tots dos</th></tr></thead>
+        <tbody><tr>
+          <td>Creixen les mames.<br>S'eixamplen els malucs.</td>
+          <td>Apareix borrissol en la cara.<br>Es marca la nou.<br>La veu es fa més greu.<br>S'eixamplen els muscles.</td>
+          <td>Creix borrissol en les aixelles i en el pubis.<br>Augmenta l'alçada.</td>
+        </tr></tbody>
+      </table></div>
+      <p class="tip">Cada persona té el seu ritme: hi ha qui comença abans i qui comença després. Tot és normal!</p>`
+    },
+    { id: 'femeni', titol: 'L\'aparell reproductor femení', pag: '30', html: `
+      <div class="split">
+        <div data-widget="svg-femeni"></div>
+        <div>
+          <p><b class="k">Ovaris.</b> Són dos òrgans de la grandària d'una ametla. En aquests es formen i maduren els <b>òvuls</b>, que són les cèl·lules reproductives femenines.</p>
+          <p><b class="k">Trompes de Fal·lopi.</b> Són dos conductes que comuniquen els ovaris amb l'úter.</p>
+          <p><b class="k">Úter.</b> És una cavitat amb parets musculars gruixudes. En aquest es desenvolupa el futur bebé.</p>
+          <p><b class="k">Vagina.</b> Comunica l'úter amb l'exterior.</p>
+          <p><b class="k">Vulva.</b> És la part externa de l'aparell reproductor. Està formada per un conjunt de plecs que protegeixen l'entrada a la vagina.</p>
+        </div>
+      </div>
+      <div class="two">
+        <div class="box"><b>Parts internes</b><br>ovaris, trompes de Fal·lopi, úter i vagina</div>
+        <div class="box"><b>Part externa</b><br>vulva</div>
+      </div>
+      <p class="tip">L'aparell reproductor femení té dues funcions principals: <b>produir els òvuls</b> i <b>acollir el futur bebé</b> mentre es desenvolupa.</p>`
+    },
+    { id: 'masculi', titol: 'L\'aparell reproductor masculí', pag: '31', html: `
+      <div class="split">
+        <div data-widget="svg-masculi"></div>
+        <div>
+          <p><b class="k">Testicles.</b> Són dos òrgans exteriors, coberts per un replec de pell anomenat <b>escrot</b>. Produeixen els <b>espermatozoides</b>, que són les cèl·lules reproductores masculines.</p>
+          <p><b class="k">Conductes deferents.</b> Són dos conductes molt fins. Arrepleguen els espermatozoides dels testicles i els transporten fins a la uretra.</p>
+          <p><b class="k">Vesícules seminals.</b> Són dues glàndules situades darrere de la bufeta urinària. Produeixen el <b>líquid seminal</b> i l'aboquen en la uretra.</p>
+          <p><b class="k">Uretra.</b> És el conducte per on ixen els espermatozoides amb el líquid seminal. També comunica la bufeta urinària amb l'exterior per a l'eixida de l'orina, però mai al mateix temps.</p>
+          <p><b class="k">Penis.</b> És la part més externa. Conté la uretra.</p>
+        </div>
+      </div>`
+    },
+    { id: 'cures', titol: 'Com cuidem els aparells reproductors?', pag: '30-31', html: `
+      <p>Per a estar sans hem de seguir unes cures d'<b class="k">higiene</b>:</p>
+      <div class="chips-static"><span>Llavar-nos diàriament amb sabons que no danyen la pell</span><span>Canviar-nos cada dia de roba interior</span><span>Llavar-nos les mans abans i després d'orinar</span></div>
+      <h4>Les vacunes</h4>
+      <p>Les <b class="k">vacunes</b> són substàncies que s'administren per a previndre malalties. Des que naixes t'has vacunat en diverses ocasions. Per exemple, la vacuna del <b>virus del papil·loma</b> es posa a les xiques i, des de 2023, en algunes comunitats autònomes també als xics.</p>
+      <div class="taller"><span class="ex-t">Taller a casa</span>Pregunta a casa quines vacunes t'han posat i fes-ne una llista. Després, fes un quadre de vacunació amb les vacunes i l'edat a la qual cal posar-les. Quantes et queden per posar?</div>`
+    },
+    { id: 'gametes', titol: 'Les cèl·lules sexuals', pag: '32', html: `
+      <p>Les <b class="k">cèl·lules sexuals</b>, també anomenades <b class="k">gàmetes</b>, són els <b>òvuls</b> i els <b>espermatozoides</b>, que es produeixen en els ovaris i en els testicles, respectivament.</p>
+      <p>La reproducció dels éssers humans és <b class="k">sexual</b>: hi intervenen dues persones de diferent sexe i dona lloc a éssers humans amb característiques semblants als seus progenitors.</p>
+      <div class="split"><div data-widget="svg-gametes"></div>
+      <div class="tw"><table class="t" style="min-width:0">
+        <thead><tr><th></th><th>Òvul</th><th>Espermatozoide</th></tr></thead>
+        <tbody>
+          <tr><td><b>On es forma</b></td><td>Ovaris</td><td>Testicles</td></tr>
+          <tr><td><b>Forma</b></td><td>Arredonida</td><td>Tres parts: cap, coll i cua</td></tr>
+          <tr><td><b>Grandària</b></td><td>Més gran</td><td>Més xicotet</td></tr>
+          <tr><td><b>Quan</b></td><td>Ja hi són en nàixer, immadurs. Des de la pubertat, cada mes en madura un.</td><td>Comencen a formar-se a partir de la pubertat.</td></tr>
+        </tbody>
+      </table></div></div>
+      <button class="read-btn" type="button" data-lab="gametes" style="margin-right:8px">Mira-les en 3D</button>`
+    },
+    { id: 'fecundacio', titol: 'La fecundació', pag: '33', html: `
+      <p>Cada <b>28 dies</b>, aproximadament, un dels dos ovaris allibera un òvul madur cap a les trompes de Fal·lopi.</p>
+      <div class="two">
+        <div class="box"><b>Si no hi ha fecundació</b><br>L'òvul s'expulsa a l'exterior a través de la vagina, acompanyat d'una xicoteta quantitat de sang. És la <b class="k">menstruació</b> o <b class="k">regla</b>.</div>
+        <div class="box b-teal"><b>Si hi ha fecundació</b><br>Un espermatozoide penetra en l'òvul i els dos s'uneixen: és la <b class="k">fecundació</b>. Es forma el <b class="k">zigot</b>.</div>
+      </div>
+      <h4>Pas a pas</h4>
+      <ol class="steps">
+        <li>Un ovari allibera un òvul madur cap a la trompa de Fal·lopi.</li>
+        <li>Els espermatozoides pugen per l'úter fins a les trompes.</li>
+        <li>Un espermatozoide entra en l'òvul: <b>fecundació</b>. Es forma el <b>zigot</b>.</li>
+        <li>El zigot comença a dividir-se i forma l'<b>embrió</b>, que viatja per la trompa cap a l'úter.</li>
+        <li>L'embrió es fixa en la paret de l'úter. Allí creixerà fins a convertir-se en <b>fetus</b>.</li>
+      </ol>
+      <button class="read-btn" type="button" data-lab="fecundacio">Mira-ho en 3D</button>`
+    },
+    { id: 'embaras', titol: 'L\'embaràs', pag: '34', html: `
+      <p>L'<b class="k">embaràs</b> és el període que transcorre des de la fecundació fins al naixement del bebé. Dura aproximadament <b>nou mesos</b>. Durant aquest temps ocorren molts canvis tant en l'embrió com en el cos de la dona.</p>
+      <p>Al principi del desenvolupament de l'embrió es formen dos òrgans imprescindibles:</p>
+      <div class="two">
+        <div class="box b-nerve"><b>La placenta</b><br>És un teixit que recull de la sang de la mare l'oxigen i els nutrients que necessita l'embrió. El <b>cordó umbilical</b> uneix la placenta amb el bebé.</div>
+        <div class="box b-teal"><b>La bossa amniòtica</b><br>Conté el <b>líquid amniòtic</b>, que envolta i protegeix l'embrió.</div>
+      </div>
+      <h4>Les fases de l'embaràs</h4>
+      <div class="trio">
+        <div class="trio-i"><span class="trio-t">1r trimestre</span><span>Es comença a formar el sistema nerviós i el cor comença a bategar. Es formen el cap, el tronc, les extremitats i els òrgans interns.</span></div>
+        <div class="trio-i"><span class="trio-t">2n trimestre</span><span>Maduren el sistema nerviós, l'excretor i el circulatori. El fetus respon als estímuls: pot sentir, es xupla el dit i obri i tanca els ulls. Es pot distingir el sexe.</span></div>
+        <div class="trio-i"><span class="trio-t">3r trimestre</span><span>Maduren tots els òrgans. El fetus augmenta de grandària i de pes i es mou molt més. Al final es col·loca de cap per avall per a preparar-se per al part.</span></div>
+      </div>
+      <h4>La dona durant l'embaràs</h4>
+      <p>Les dones embarassades han de <b>cuidar especialment la seua salut</b>: és important que facen exercici, no han de prendre alcohol ni fumar, i és primordial cuidar l'alimentació, per la seua salut i per a aportar al fetus tot el que necessita.</p>
+      <button class="read-btn" type="button" data-lab="embaras">Mira-ho en 3D</button>`
+    },
+    { id: 'part', titol: 'El part', pag: '35', html: `
+      <p>El <b class="k">part</b> és el moment del naixement del bebé, que ix de l'úter matern a l'exterior. Té lloc en <b>tres fases</b>:</p>
+      <div class="trio">
+        <div class="trio-i"><span class="trio-t">1. Dilatació</span><span>La zona de l'úter que s'uneix a la vagina s'eixampla a poc a poc per a permetre l'eixida del cap del bebé. En l'úter es produeixen <b>contraccions</b> que espenten el bebé cap a la vagina.</span></div>
+        <div class="trio-i"><span class="trio-t">2. Expulsió</span><span>El bebé ix a través de la vagina. Es talla el <b>cordó umbilical</b>. El bebé inspira per primera vegada, entra aire en els seus pulmons i plora.</span></div>
+        <div class="trio-i"><span class="trio-t">3. Infantament</span><span>Després d'una breu pausa tornen les contraccions, més suaus, per a expulsar la <b>placenta</b>, la bossa amniòtica i la resta del cordó umbilical.</span></div>
+      </div>
+      <h4>Qui ajuda en el part?</h4>
+      <div class="two">
+        <div class="box"><b>La matrona</b><br>La persona més important per a assistir el part. Controla l'avanç del part, les contraccions i el benestar del bebé, i aconsella la mare.</div>
+        <div class="box"><b>L'obstetra</b><br>El metge o la metgessa que assisteix el part i comprova que no hi haja complicacions.</div>
+        <div class="box"><b>L'equip d'infermeria</b><br>Està present i ajuda durant tot el part.</div>
+        <div class="box"><b>L'acompanyant</b><br>Dona suport emocional a la mare.</div>
+      </div>
+      <p class="tip">Quan naix, el bebé necessita moltes cures dels progenitors: alimentar-lo, mantindre'l calent i net, fer-lo dormir, portar-lo al pediatre…</p>`
+    },
+    { id: 'adolescencia', titol: 'Els canvis en l\'adolescència', pag: '36-37', html: `
+      <p>Quan comença la pubertat, el cos es converteix en un remolí de canvis. A més dels canvis físics, les nostres <b>emocions</b>, maneres de pensar i les <b>relacions</b> amb els altres també comencen a canviar. Tot és normal i requereix temps. No hem d'espantar-nos.</p>
+      <p>Els canvis es produeixen en tres etapes. Entre els <b>12 i els 14 anys</b> té lloc la <b class="k">fase inicial</b>, en què ocorren aquests canvis:</p>
+      <div class="two">
+        <div class="box"><b>Independència</b><br>La relació amb els pares canvia i hi ha canvis d'humor.</div>
+        <div class="box"><b>Aspecte corporal</b><br>Els canvis del cos poden fer dubtar de la pròpia imatge. A més, la sexualitat es fa conscient.</div>
+        <div class="box"><b>Amics</b><br>Comença a haver-hi un interés constant per ells.</div>
+        <div class="box"><b>Identitat</b><br>Apareix una necessitat creixent d'intimitat.</div>
+      </div>
+      <p class="tip"><b>Sexualitat:</b> és una de les formes que tenim les persones de comunicar-nos, donar-nos afecte i divertir-nos juntes.</p>
+      <h4>Què puc fer jo?</h4>
+      <div class="chips-static"><span>Em conec: sé com reaccione i com em sent</span><span>M'accepte: estic a gust amb el meu cos</span><span>M'expresse: dic el que sent</span><span>Em respecte: em tracte bé i respecte els altres</span></div>`
+    },
+    { id: 'agnodice', titol: 'Amplia l\'horitzó: Agnòdice', pag: '45', html: `
+      <p><b>Agnòdice</b> va nàixer a Atenes al segle IV abans de Crist. Va decidir estudiar medicina i obstetrícia, però per a aconseguir-ho va haver de fer-se passar per un home i mudar-se a Alexandria, perquè estava prohibit que les dones exerciren la medicina.</p>
+      <p>Quan va tornar a Atenes per a obrir el seu propi consultori i atendre dones, va haver de fer-ho aparentant ser un home. De seguida va aconseguir fama i respecte, i això va provocar molta enveja en altres metges, que van inventar mentides sobre ella.</p>
+      <p>Al final va haver de reconéixer que era una dona i la van condemnar a mort per exercir una professió prohibida a les dones. Afortunadament, van aconseguir no solament que Agnòdice poguera seguir exercint la medicina, sinó també que altres dones pogueren ser metgesses.</p>
+      <p class="tip">Creus que una situació així podria passar avui? Per què?</p>`
+    }
+  ],
+
+  /* ---------------- EXERCICIS ---------------- */
+  blocs: [
+    { titol: 'La funció de reproducció', ex: ['f-etapes', 'f-pubertat', 'f-canvis', 'f-caracters'] },
+    { titol: 'Els aparells reproductors', ex: ['f-femeni', 'f-funcfem', 'f-masculi', 'f-funcmasc', 'f-quin', 'f-cures'] },
+    { titol: 'La fecundació', ex: ['f-gametes', 'f-fectext', 'f-ordre'] },
+    { titol: 'L\'embaràs i el part', ex: ['f-placenta', 'f-trimestres', 'f-part'] },
+    { titol: 'Educació afectivosexual', ex: ['f-adolesc'] },
+    { titol: 'Repassem tot', ex: ['f-mapa', 'f-definicions', 'f-vf'] }
+  ],
+  exercicis: {
+    'f-etapes': { tipus: 'ordena', titol: 'Les etapes de la vida',
+      enunciat: 'Ordena les etapes vitals de la primera a l\'última.',
+      items: ['1a infància (0-5 anys)', '2a infància (6-11 anys)', 'Adolescència (12-18 anys)', 'Joventut (19-25 anys)', 'Maduresa (26-70 anys)', 'Vellesa (a partir de 70 anys)'] },
+    'f-pubertat': { tipus: 'completa', titol: 'Què m\'està passant?',
+      enunciat: 'Toca un buit i després la paraula que hi va.',
+      html: `<p>Mitjançant la funció de [[reproducció]] es tenen descendents que s'assemblen als seus progenitors. Així s'aconsegueix la perpetuació de l'[[espècie]].</p>
+             <p>Quan naixen, els xiquets i les xiquetes només es diferencien pels seus [[òrgans reproductors]].</p>
+             <p>Durant els primers anys de l'[[adolescència]] el cos comença a canviar. Aquesta etapa s'anomena [[pubertat]].</p>`,
+      extra: ['maduresa', 'postinfància', 'relació'] },
+    'f-canvis': { tipus: 'classifica', titol: 'Xiqueta, xiquet o tots dos?',
+      enunciat: 'Indica si cada canvi de la pubertat correspon a una xiqueta, a un xiquet o als dos.',
+      grups: ['Xiqueta', 'Xiquet', 'Tots dos'],
+      items: [['Creixen les mames', 0], ['S\'eixamplen els malucs', 0], ['Apareix borrissol en la cara', 1], ['Es marca la nou', 1], ['La veu es fa més greu', 1], ['S\'eixamplen els muscles', 1], ['Creix borrissol en les aixelles', 2], ['Apareix borrissol en el pubis', 2], ['Augmenta l\'alçada', 2]] },
+    'f-caracters': { tipus: 'classifica', titol: 'Caràcters primaris o secundaris?',
+      enunciat: 'Primaris: els òrgans reproductors, ja formats en nàixer. Secundaris: les diferències que apareixen en l\'adolescència.',
+      grups: ['Primaris', 'Secundaris'],
+      items: [['Els ovaris', 0], ['Els testicles', 0], ['L\'úter', 0], ['El penis', 0], ['Creixen les mames', 1], ['La veu es fa més greu', 1], ['Apareix borrissol en les aixelles', 1], ['S\'eixamplen els malucs', 1]] },
+    'f-femeni': { tipus: 'etiqueta', titol: 'L\'aparell reproductor femení', svg: 'femeni',
+      enunciat: 'Toca un número i després el nom que li correspon.',
+      punts: [[92, 124, 'Ovaris', 40, 190], [300, 64, 'Trompes de Fal·lopi', 360, 30], [200, 112, 'Úter', 318, 186], [200, 222, 'Vagina', 300, 248], [200, 274, 'Vulva', 110, 280]] },
+    'f-funcfem': { tipus: 'parelles', titol: 'Què fa cada part? (femení)',
+      enunciat: 'Uneix cada funció amb l\'òrgan que li correspon.',
+      parelles: [['Comuniquen l\'ovari amb l\'úter', 'Trompes de Fal·lopi'], ['Cavitat on es desenvolupa l\'embrió', 'Úter'], ['Comunica l\'úter amb l\'exterior', 'Vagina'], ['És la part externa de l\'aparell reproductor', 'Vulva'], ['Òrgans on es formen i maduren els òvuls', 'Ovaris']] },
+    'f-masculi': { tipus: 'etiqueta', titol: 'L\'aparell reproductor masculí', svg: 'masculi',
+      enunciat: 'Toca un número i després el nom que li correspon.',
+      punts: [[202, 246, 'Testicles', 120, 296], [258, 104, 'Conductes deferents', 330, 52], [270, 136, 'Vesícules seminals', 356, 160], [226, 180, 'Uretra', 312, 250], [150, 192, 'Penis', 70, 150]] },
+    'f-funcmasc': { tipus: 'parelles', titol: 'Què fa cada part? (masculí)',
+      enunciat: 'Uneix cada funció amb l\'òrgan que li correspon.',
+      parelles: [['Produeixen els espermatozoides', 'Testicles'], ['Transporten els espermatozoides fins a la uretra', 'Conductes deferents'], ['Produeixen el líquid seminal', 'Vesícules seminals'], ['Conducte per on ixen els espermatozoides i l\'orina', 'Uretra'], ['Part més externa, que conté la uretra', 'Penis']] },
+    'f-quin': { tipus: 'classifica', titol: 'Masculí o femení?',
+      enunciat: 'Indica si cada òrgan pertany a l\'aparell reproductor masculí o al femení.',
+      grups: ['Masculí', 'Femení'],
+      items: [['Uretra', 0], ['Úter', 1], ['Conductes deferents', 0], ['Penis', 0], ['Vulva', 1], ['Trompes de Fal·lopi', 1], ['Ovaris', 1], ['Testicles', 0], ['Vesícules seminals', 0], ['Vagina', 1]] },
+    'f-cures': { tipus: 'classifica', titol: 'Hàbit d\'higiene correcte?',
+      enunciat: 'Pensa si cada hàbit ajuda a cuidar el cos.',
+      grups: ['Correcte', 'Incorrecte'],
+      items: [['Llavar-se diàriament amb sabons que no danyen la pell', 0], ['Canviar-se cada dia de roba interior', 0], ['Llavar-se les mans abans i després d\'orinar', 0], ['Portar la mateixa roba interior diversos dies', 1], ['No llavar-se les mans després d\'anar al bany', 1], ['Posar-se les vacunes que toquen', 0]] },
+    'f-gametes': { tipus: 'classifica', titol: 'Òvul o espermatozoide?',
+      enunciat: 'Indica a quina cèl·lula sexual correspon cada característica.',
+      grups: ['Òvul', 'Espermatozoide', 'Tots dos'],
+      items: [['Té forma arredonida', 0], ['Té tres parts: cap, coll i cua', 1], ['És més gran', 0], ['Es produeix en els testicles', 1], ['Es forma en els ovaris', 0], ['Comença a formar-se a partir de la pubertat', 1], ['En nàixer, ja hi són tots, però immadurs', 0], ['És una cèl·lula sexual o gàmeta', 2]] },
+    'f-fectext': { tipus: 'completa', titol: 'Què és la fecundació?',
+      enunciat: 'Toca un buit i després la paraula que hi va.',
+      html: `<p>Cada [[28]] dies, aproximadament, un dels dos ovaris allibera un òvul madur cap a les [[trompes de Fal·lopi]].</p>
+             <p>Si l'òvul no s'uneix amb un espermatozoide, s'expulsa a l'exterior amb una xicoteta quantitat de sang. És la [[menstruació]] o regla.</p>
+             <p>Si un espermatozoide penetra en l'òvul, es produeix la [[fecundació]] i es forma el [[zigot]].</p>
+             <p>El zigot es divideix i forma l'[[embrió]], que es fixa en la paret de l'[[úter]]. Allí creix fins a convertir-se en [[fetus]].</p>`,
+      extra: ['15', 'testicles', 'part'] },
+    'f-ordre': { tipus: 'ordena', titol: 'Ordena els passos',
+      enunciat: 'Toca els passos en l\'ordre correcte, des de l\'òvul fins al fetus.',
+      items: ['Un ovari allibera un òvul madur', 'Un espermatozoide entra en l\'òvul: fecundació', 'Es forma el zigot', 'El zigot comença a dividir-se i forma l\'embrió', 'L\'embrió viatja a l\'úter i es fixa en la paret', 'L\'embrió creix i es diu fetus'] },
+    'f-placenta': { tipus: 'parelles', titol: 'Els òrgans de l\'embaràs',
+      enunciat: 'Uneix cada element amb el que fa.',
+      parelles: [['Placenta', 'Recull de la sang de la mare l\'oxigen i els nutrients'], ['Cordó umbilical', 'Uneix la placenta amb el bebé'], ['Bossa amniòtica', 'Conté el líquid amniòtic'], ['Líquid amniòtic', 'Envolta i protegeix l\'embrió']] },
+    'f-trimestres': { tipus: 'classifica', titol: 'En quin trimestre ocorre?',
+      enunciat: 'Classifica cada canvi en el trimestre de l\'embaràs que li correspon.',
+      grups: ['1r trimestre', '2n trimestre', '3r trimestre'],
+      items: [['El cor comença a bategar', 0], ['Es comença a formar el sistema nerviós', 0], ['Es formen el cap, el tronc i les extremitats', 0], ['Es xupla el dit i obri i tanca els ulls', 1], ['Respon als estímuls: pot sentir', 1], ['Es pot distingir el sexe', 1], ['Augmenta molt de grandària i de pes', 2], ['Es col·loca de cap per avall', 2], ['Es mou molt més', 2]] },
+    'f-part': { tipus: 'classifica', titol: 'Les fases del part',
+      enunciat: 'En quina fase del part ocorre cada cosa?',
+      grups: ['Dilatació', 'Expulsió', 'Infantament'],
+      items: [['La zona de l\'úter que s\'uneix a la vagina s\'eixampla', 0], ['Les contraccions espenten el bebé cap a la vagina', 0], ['El bebé ix a través de la vagina', 1], ['Es talla el cordó umbilical', 1], ['El bebé respira per primera vegada i plora', 1], ['S\'expulsen la placenta i la bossa amniòtica', 2], ['Després d\'una pausa tornen contraccions més suaus', 2]] },
+    'f-adolesc': { tipus: 'parelles', titol: 'Els canvis de l\'adolescència',
+      enunciat: 'Uneix cada aspecte amb el canvi que hi ocorre.',
+      parelles: [['Independència', 'Canvia la relació amb els pares i hi ha canvis d\'humor'], ['Aspecte corporal', 'Dubtes sobre la pròpia imatge'], ['Amics', 'Interés constant per ells'], ['Identitat', 'Necessitat creixent d\'intimitat']] },
+    'f-mapa': { tipus: 'completa', titol: 'El mapa conceptual', mapa: true,
+      enunciat: 'Completa el mapa de la pàgina 42. Toca un buit i després la paraula.',
+      html: `<div class="mapa">
+        <div class="m-root">LA FUNCIÓ DE REPRODUCCIÓ</div>
+        <div class="m-cols" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="m-col c-teal"><div class="m-head">Home</div>
+            <div class="m-lab">l'aparell reproductor està format per</div>
+            <div class="m-list">[[penis|h]][[uretra|h]]<span class="m-fix">Conductes deferents</span>[[vesícules seminals|h]]<span class="m-fix">Testicles</span></div>
+            <div class="m-lab">que formen</div><div class="m-list">[[espermatozoides]]</div></div>
+          <div class="m-col c-nerve"><div class="m-head">Dona</div>
+            <div class="m-lab">l'aparell reproductor està format per</div>
+            <div class="m-list">[[vulva|d]][[vagina|d]]<span class="m-fix">Trompes de Fal·lopi</span>[[úter|d]]<span class="m-fix">Ovaris</span></div>
+            <div class="m-lab">que formen</div><div class="m-list">[[òvuls]]</div></div>
+        </div>
+        <div class="m-col c-sun" style="margin-top:12px">
+          <div class="m-lab">els espermatozoides i els òvuls s'uneixen en la</div><div class="m-list">[[fecundació]]</div>
+          <div class="m-lab">que dona lloc a l'</div><div class="m-list">[[embaràs]]</div>
+          <div class="m-lab">que acaba amb el</div><div class="m-list">[[part]]</div>
+          <div class="m-lab">la finalitat de tot és</div><div class="m-list">[[la perpetuació de l'espècie]]</div>
+        </div></div>`,
+      extra: [] },
+    'f-definicions': { tipus: 'parelles', titol: 'Quin terme és?',
+      enunciat: 'Uneix cada definició amb el terme que li correspon.',
+      parelles: [['Unió entre l\'òvul i l\'espermatozoide', 'Fecundació'], ['Cèl·lula sexual femenina', 'Òvul'], ['Última fase del part', 'Infantament'], ['Període en què es desenvolupen els caràcters sexuals secundaris', 'Pubertat'], ['Sang que s\'expulsa quan l\'òvul no ha sigut fecundat', 'Menstruació']] },
+    'f-vf': { tipus: 'vf', titol: 'Vertader o fals?',
+      enunciat: 'Decideix si cada frase és vertadera o falsa. Després llig la correcció.',
+      items: [
+        ['La funció de reproducció permet la perpetuació de l\'espècie.', true, ''],
+        ['Els caràcters sexuals primaris apareixen durant l\'adolescència.', false, 'Els primaris són els òrgans reproductors i ja estan formats en nàixer. Els que apareixen en l\'adolescència són els secundaris.'],
+        ['Els òvuls es formen en els ovaris.', true, ''],
+        ['Els espermatozoides es formen a partir del naixement.', false, 'Comencen a formar-se a partir de la pubertat, en els testicles.'],
+        ['L\'òvul és més gran que l\'espermatozoide.', true, 'De fet, l\'òvul és la cèl·lula més gran del cos humà.'],
+        ['La fecundació és la unió d\'un òvul i un espermatozoide.', true, ''],
+        ['L\'embaràs dura aproximadament nou mesos.', true, ''],
+        ['La placenta envolta i protegeix el fetus.', false, 'Això ho fa el líquid amniòtic. La placenta recull de la sang de la mare l\'oxigen i els nutrients.'],
+        ['El cordó umbilical es talla en la fase d\'infantament.', false, 'Es talla en la fase d\'expulsió, quan el bebé ja ha eixit.'],
+        ['Les dones embarassades no han de fumar ni prendre alcohol.', true, ''],
+        ['En la pubertat també canvien les emocions i les relacions amb els altres.', true, '']
+      ] }
+  },
+
+  /* ---------------- VOCABULARI ---------------- */
+  vocab: [
+    ['Funció de reproducció', 'Procés pel qual els éssers vius tenen éssers semblants a ells. Permet la perpetuació de l\'espècie.'],
+    ['Perpetuació de l\'espècie', 'Que l\'espècie continue existint gràcies als descendents.'],
+    ['Progenitors', 'El pare i la mare d\'una persona.'],
+    ['Pubertat', 'Etapa de l\'adolescència en què el cos comença a canviar i maduren els òrgans reproductors.'],
+    ['Caràcters sexuals primaris', 'Els òrgans reproductors. Ja estan formats en nàixer.'],
+    ['Caràcters sexuals secundaris', 'Diferències físiques que s\'accentuen durant l\'adolescència.'],
+    ['Ovaris', 'Dos òrgans de la grandària d\'una ametla on es formen i maduren els òvuls.'],
+    ['Trompes de Fal·lopi', 'Dos conductes que comuniquen els ovaris amb l\'úter.'],
+    ['Úter', 'Cavitat amb parets musculars gruixudes on es desenvolupa el futur bebé.'],
+    ['Vagina', 'Conducte que comunica l\'úter amb l\'exterior.'],
+    ['Vulva', 'Part externa de l\'aparell reproductor femení.'],
+    ['Testicles', 'Dos òrgans exteriors, coberts per l\'escrot, que produeixen els espermatozoides.'],
+    ['Escrot', 'Replec de pell que cobreix els testicles.'],
+    ['Conductes deferents', 'Conductes molt fins que porten els espermatozoides dels testicles a la uretra.'],
+    ['Vesícules seminals', 'Glàndules que produeixen el líquid seminal.'],
+    ['Uretra', 'Conducte per on ixen els espermatozoides i també l\'orina, mai al mateix temps.'],
+    ['Penis', 'Part més externa de l\'aparell reproductor masculí. Conté la uretra.'],
+    ['Gàmetes', 'Les cèl·lules sexuals: els òvuls i els espermatozoides.'],
+    ['Òvul', 'Cèl·lula sexual femenina. És arredonida i més gran.'],
+    ['Espermatozoide', 'Cèl·lula sexual masculina. Té cap, coll i cua.'],
+    ['Reproducció sexual', 'Reproducció en què intervenen dues persones de diferent sexe.'],
+    ['Menstruació o regla', 'Expulsió de l\'òvul no fecundat, amb una xicoteta quantitat de sang.'],
+    ['Fecundació', 'Unió d\'un òvul i un espermatozoide.'],
+    ['Zigot', 'Cèl·lula que es forma just després de la fecundació.'],
+    ['Embrió', 'Es forma quan el zigot es divideix. Es fixa en la paret de l\'úter.'],
+    ['Fetus', 'Nom que rep l\'embrió quan ja ha crescut dins de l\'úter.'],
+    ['Embaràs', 'Període des de la fecundació fins al naixement. Dura uns nou mesos.'],
+    ['Placenta', 'Teixit que recull de la sang de la mare l\'oxigen i els nutrients per a l\'embrió.'],
+    ['Cordó umbilical', 'Uneix la placenta amb el bebé.'],
+    ['Bossa amniòtica', 'Bossa que conté el líquid amniòtic.'],
+    ['Líquid amniòtic', 'Líquid que envolta i protegeix l\'embrió.'],
+    ['Part', 'Naixement del bebé. Té tres fases: dilatació, expulsió i infantament.'],
+    ['Dilatació', 'Primera fase del part: l\'úter s\'eixampla i les contraccions espenten el bebé.'],
+    ['Expulsió', 'Segona fase del part: el bebé ix i es talla el cordó umbilical.'],
+    ['Infantament', 'Última fase del part: s\'expulsen la placenta i la bossa amniòtica.'],
+    ['Matrona', 'Professional que assisteix el part i ajuda la mare.'],
+    ['Vacuna', 'Substància que s\'administra per a previndre malalties.'],
+    ['Sexualitat', 'Una de les formes que tenim les persones de comunicar-nos, donar-nos afecte i divertir-nos juntes.']
+  ],
+
+  /* ---------------- BANC DE L'EXAMEN ---------------- */
+  examen: [
+    ['Per a què serveix la funció de reproducció?', ['Per a obtindre energia', 'Per a tindre descendents i perpetuar l\'espècie', 'Per a captar estímuls'], 1, ''],
+    ['Quins òrgans intervenen en la funció de reproducció?', ['Els aparells reproductors', 'Els òrgans dels sentits', 'Els pulmons'], 0, ''],
+    ['Com s\'anomena l\'etapa de l\'adolescència en què el cos comença a canviar?', ['Maduresa', 'Pubertat', 'Vellesa'], 1, ''],
+    ['Entre quines edats és l\'adolescència, segons el llibre?', ['De 6 a 11 anys', 'De 12 a 18 anys', 'De 19 a 25 anys'], 1, ''],
+    ['Què són els caràcters sexuals primaris?', ['Els òrgans reproductors', 'El borrissol de les aixelles', 'El canvi de veu'], 0, 'Ja estan formats en nàixer.'],
+    ['Quin d\'aquests és un caràcter sexual secundari?', ['Els ovaris', 'Els testicles', 'Creixen les mames'], 2, ''],
+    ['Quin canvi de la pubertat ocorre en xiquets i xiquetes?', ['Es marca la nou', 'Augmenta l\'alçada', 'S\'eixamplen els malucs'], 1, ''],
+    ['On es formen i maduren els òvuls?', ['En l\'úter', 'En els ovaris', 'En la vagina'], 1, ''],
+    ['Quins conductes comuniquen els ovaris amb l\'úter?', ['Les trompes de Fal·lopi', 'Els conductes deferents', 'La uretra'], 0, ''],
+    ['On es desenvolupa el futur bebé?', ['En l\'ovari', 'En l\'úter', 'En la trompa'], 1, ''],
+    ['Quina part comunica l\'úter amb l\'exterior?', ['La vulva', 'La vagina', 'L\'ovari'], 1, ''],
+    ['Quina és la part externa de l\'aparell reproductor femení?', ['La vulva', 'L\'úter', 'La trompa'], 0, ''],
+    ['Quina és la grandària d\'un ovari?', ['Com una ametla', 'Com un meló', 'Com un gra d\'arròs'], 0, ''],
+    ['On es produeixen els espermatozoides?', ['En les vesícules seminals', 'En els testicles', 'En la uretra'], 1, ''],
+    ['Com s\'anomena el replec de pell que cobreix els testicles?', ['Escrot', 'Vulva', 'Placenta'], 0, ''],
+    ['Què fan els conductes deferents?', ['Produeixen el líquid seminal', 'Porten els espermatozoides fins a la uretra', 'Produeixen els òvuls'], 1, ''],
+    ['Què produeixen les vesícules seminals?', ['Espermatozoides', 'Líquid seminal', 'Orina'], 1, ''],
+    ['Per quin conducte ixen els espermatozoides a l\'exterior?', ['La uretra', 'La trompa de Fal·lopi', 'La vagina'], 0, ''],
+    ['Quin d\'aquests òrgans és de l\'aparell reproductor femení?', ['Conductes deferents', 'Úter', 'Testicles'], 1, ''],
+    ['Quin hàbit ajuda a cuidar els aparells reproductors?', ['Canviar-se cada dia de roba interior', 'No llavar-se', 'Usar sabons molt forts'], 0, ''],
+    ['Què són les vacunes?', ['Substàncies que prevenen malalties', 'Cèl·lules sexuals', 'Una fase del part'], 0, ''],
+    ['Com s\'anomenen també les cèl·lules sexuals?', ['Neurones', 'Gàmetes', 'Papil·les'], 1, ''],
+    ['Quina cèl·lula sexual té cap, coll i cua?', ['L\'òvul', 'L\'espermatozoide', 'El zigot'], 1, ''],
+    ['Quina cèl·lula sexual és més gran i arredonida?', ['L\'òvul', 'L\'espermatozoide', 'Totes dues són iguals'], 0, ''],
+    ['Quan comencen a formar-se els espermatozoides?', ['En nàixer', 'A partir de la pubertat', 'En la vellesa'], 1, ''],
+    ['Cada quant temps, aproximadament, un ovari allibera un òvul madur?', ['Cada 7 dies', 'Cada 28 dies', 'Cada any'], 1, ''],
+    ['Què és la menstruació o regla?', ['L\'expulsió de l\'òvul no fecundat amb una mica de sang', 'La unió de l\'òvul i l\'espermatozoide', 'Una fase del part'], 0, ''],
+    ['Què és la fecundació?', ['La unió d\'un òvul i un espermatozoide', 'El naixement del bebé', 'La divisió de l\'embrió'], 0, ''],
+    ['Què es forma just després de la fecundació?', ['El fetus', 'El zigot', 'La placenta'], 1, ''],
+    ['On es fixa l\'embrió?', ['En la paret de l\'úter', 'En l\'ovari', 'En la vagina'], 0, ''],
+    ['Quin és l\'ordre correcte?', ['Zigot → embrió → fetus', 'Fetus → zigot → embrió', 'Embrió → fetus → zigot'], 0, ''],
+    ['Quant dura l\'embaràs aproximadament?', ['Tres mesos', 'Nou mesos', 'Un any i mig'], 1, ''],
+    ['Què fa la placenta?', ['Recull de la sang de la mare oxigen i nutrients', 'Protegeix el bebé dels colps', 'Produeix òvuls'], 0, ''],
+    ['Què uneix la placenta amb el bebé?', ['La trompa de Fal·lopi', 'El cordó umbilical', 'La uretra'], 1, ''],
+    ['Què envolta i protegeix l\'embrió?', ['El líquid amniòtic', 'La placenta', 'L\'escrot'], 0, ''],
+    ['En quin trimestre el cor comença a bategar?', ['En el primer', 'En el segon', 'En el tercer'], 0, ''],
+    ['En quin trimestre el fetus es col·loca de cap per avall?', ['En el primer', 'En el segon', 'En el tercer'], 2, 'Ho fa al final de l\'embaràs per a preparar-se per al part.'],
+    ['Quines són les tres fases del part, en ordre?', ['Dilatació, expulsió i infantament', 'Expulsió, dilatació i infantament', 'Infantament, dilatació i expulsió'], 0, ''],
+    ['En quina fase del part es talla el cordó umbilical?', ['Dilatació', 'Expulsió', 'Infantament'], 1, ''],
+    ['En quina fase s\'expulsa la placenta?', ['Dilatació', 'Expulsió', 'Infantament'], 2, ''],
+    ['Qui és la persona més important per a assistir el part?', ['La matrona', 'El pediatre', 'El dentista'], 0, ''],
+    ['Què ha d\'evitar una dona embarassada?', ['Fer exercici', 'Fumar i prendre alcohol', 'Menjar fruita'], 1, ''],
+    ['Quin canvi de la fase inicial de l\'adolescència té a veure amb la intimitat?', ['Identitat', 'Amics', 'Independència'], 0, ''],
+    ['Qui va ser Agnòdice?', ['Una metgessa de l\'antiga Grècia', 'Una reina d\'Egipte', 'Una científica moderna'], 0, 'Va haver de fer-se passar per un home per a poder estudiar medicina.']
+  ],
+
+  /* ---------------- REPTE ---------------- */
+  repte: {
+    titol: 'Som reporters científics!',
+    intro: 'Prepararem una entrevista sobre el part. Durant el part, la mare i el bebé han de fer un treball intens, i la majoria de les dones estan acompanyades de professionals. Tria una persona que haja estat en un part (la mare, el pare, algun familiar, una matrona, un obstetra o una infermera) i entrevista-la.',
+    exemplesTitol: '1. Qui participa en el part?',
+    exemples: [
+      ['La matrona', 'La persona més important per a assistir el part. Controla l\'avanç del part, les contraccions i el batec del bebé, i aconsella la mare.'],
+      ['L\'obstetra', 'El metge o metgessa que assisteix el part i comprova que no hi haja complicacions.'],
+      ['L\'equip d\'infermeria', 'Està present i ajuda durant tot el part.'],
+      ['L\'acompanyant', 'Té un paper important donant suport emocional a la mare.']
+    ],
+    formTitol: '2 a 4. Prepara i fes la teua entrevista',
+    camps: [
+      ['qui', 'A qui entrevistaré?', 'Ex.: la meua mare, la iaia, una matrona…'],
+      ['com', 'Com faré l\'entrevista?', 'Presencial, per videoconferència o per correu electrònic'],
+      ['preguntes', 'Les meues preguntes (en ordre)', 'Ex.: Quin paper vas tindre durant el part? Què recordes d\'aquell dia? Com va ser el part?'],
+      ['respostes', 'Les respostes', 'Escriu ací el que t\'ha contestat, en net i ordenat'],
+      ['conclusio', 'Què he aprés?', 'Ex.: He descobert que…']
+    ],
+    peu: '5. Explica la teua entrevista a la família o a classe. Hi ha coses en comú amb les entrevistes dels companys?'
+  },
+  taller: {
+    titol: 'Taller: què puc fer jo?',
+    intro: 'Quatre passos per a conéixer-te, acceptar-te, expressar-te i respectar-te. Ho pots fer tu sol o amb la família.',
+    passos: [
+      ['conec', 'Pas 1 · Em conec', 'Saber com reaccionem davant de determinades situacions i com expressem les emocions. També entendre com són els altres. Pensa: què et fa sentir un cadell que pren biberó? I una muntanya russa?', 'Què sent en cada situació…'],
+      ['accepte', 'Pas 2 · M\'accepte', 'És necessari estar a gust amb el nostre cos, fugir dels models i agradar-nos com som. Escriu cinc coses que t\'agraden del teu cos.', '1. … 2. … 3. … 4. … 5. …'],
+      ['expresse', 'Pas 3 · M\'expresse', 'És important expressar el que sentim, no solament amb paraules: també amb el cos i la mirada. Prova d\'expressar sense parlar alegria, tristesa, enuig i avorriment davant d\'algú de casa. Ho ha endevinat?', 'Com ha anat?'],
+      ['respecte', 'Pas 4 · Em respecte', 'Tractar-te sempre amb valoracions positives, no menysprear-te ni considerar-te inferior ni superior a ningú. Respectar-se és necessari per a respectar els altres. Escriu tres coses que t\'agraden de la teua forma de ser.', '1. … 2. … 3. …']
+    ]
+  }
+});
+
 /* ---- 35-svg.js ---- */
 /* ==========================================================
    DIAGRAMES SVG (resum i exercicis d'etiquetar)
@@ -2034,6 +2467,59 @@ const SVG = {
   }
 };
 
+
+/* ---------- TEMA 2: diagrames ---------- */
+Object.assign(SVG, {
+  femeni(o = {}) {
+    const lab = o.labels ? leader(70, 178, 90, 136, 60, 192, 'ovari') + leader(318, 40, 288, 62, 330, 32, 'trompa de Fal·lopi')
+      + leader(300, 150, 236, 112, 316, 156, 'úter') + leader(290, 236, 210, 226, 312, 240, 'vagina') + leader(110, 286, 186, 276, 92, 290, 'vulva') : '';
+    return `<svg class="dg" viewBox="0 0 400 310" role="img" aria-label="Aparell reproductor femení">
+      <g fill="none" stroke-linecap="round">
+        <path d="M172 84 C130 58 96 60 76 92" stroke="#C9787A" stroke-width="13"/><path d="M228 84 C270 58 304 60 324 92" stroke="#C9787A" stroke-width="13"/>
+        <path d="M172 84 C130 58 96 60 76 92" stroke="#EBA8A8" stroke-width="9"/><path d="M228 84 C270 58 304 60 324 92" stroke="#EBA8A8" stroke-width="9"/>
+        <path d="M76 92 l-10 10 M76 92 l-14 2 M76 92 l-6 14 M324 92 l10 10 M324 92 l14 2 M324 92 l6 14" stroke="#C9787A" stroke-width="3"/>
+        <path d="M168 104 L114 122 M232 104 L286 122" stroke="#D9A0A0" stroke-width="3"/>
+      </g>
+      <ellipse cx="92" cy="128" rx="24" ry="15" fill="#F2C1A8" stroke="#C98F6E" stroke-width="2"/>
+      <ellipse cx="308" cy="128" rx="24" ry="15" fill="#F2C1A8" stroke="#C98F6E" stroke-width="2"/>
+      <path d="M170 70 Q200 58 230 70 Q262 82 252 122 Q240 166 214 186 L186 186 Q160 166 148 122 Q138 82 170 70 Z" fill="#E7A1A0" stroke="#B85C5C" stroke-width="2"/>
+      <path d="M180 88 Q200 82 220 88 L207 152 L193 152 Z" fill="#F7D6D3"/>
+      <path d="M188 186 L212 186 L216 262 L184 262 Z" fill="#E9A9A6" stroke="#B85C5C" stroke-width="2"/>
+      <path d="M194 192 L206 192 L208 258 L192 258 Z" fill="#F7D6D3"/>
+      <path d="M176 262 Q200 290 224 262 Q212 280 200 282 Q188 280 176 262 Z" fill="#E8B4A0" stroke="#C98F6E" stroke-width="2"/>
+      ${lab}${o.hs ? hotspots(o.hs, o.state) : ''}</svg>`;
+  },
+  masculi(o = {}) {
+    const lab = o.labels ? leader(110, 290, 196, 252, 96, 304, 'testicle') + leader(320, 46, 258, 100, 330, 38, 'conducte deferent')
+      + leader(352, 170, 274, 140, 398, 186, 'vesícula seminal', 'end') + leader(320, 246, 228, 184, 330, 262, 'uretra') + leader(70, 140, 146, 188, 58, 132, 'penis')
+      + leader(200, 40, 214, 86, 186, 32, 'bufeta urinària') : '';
+    return `<svg class="dg" viewBox="0 0 400 320" role="img" aria-label="Aparell reproductor masculí, de perfil">
+      <path d="M160 10 C150 70 152 130 172 168 C178 182 180 200 176 214" fill="none" style="stroke:var(--body-line)" stroke-width="2.5"/>
+      <path d="M332 10 C326 90 352 160 306 226 C292 246 270 260 246 266" fill="none" style="stroke:var(--body-line)" stroke-width="2.5"/>
+      <path d="M200 194 L140 182" stroke="#C97F78" stroke-width="30" stroke-linecap="round"/>
+      <path d="M200 194 L140 182" stroke="#ECAEA6" stroke-width="26" stroke-linecap="round"/>
+      <ellipse cx="204" cy="242" rx="27" ry="31" fill="#EDB2A8" stroke="#C97F78" stroke-width="2"/>
+      <ellipse cx="202" cy="246" rx="16" ry="20" fill="#E58C86" stroke="#B85C5C" stroke-width="1.5"/>
+      <ellipse cx="222" cy="122" rx="44" ry="38" fill="#F2C9C0" stroke="#C97F78" stroke-width="2"/>
+      <ellipse cx="272" cy="136" rx="9" ry="22" fill="#F0D58C" stroke="#C9A43F" stroke-width="2" transform="rotate(-15 272 136)"/>
+      <circle cx="228" cy="168" r="15" fill="#E39A92" stroke="#C97F78" stroke-width="1.5"/>
+      <path d="M210 228 C252 214 268 160 260 104 C256 80 236 76 234 94 C232 120 244 150 232 166" fill="none" stroke="#E2B53E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M226 158 L228 192 C226 204 212 204 196 200 L132 184" fill="none" stroke="#F7E7B5" stroke-width="5" stroke-linecap="round"/>
+      ${lab}${o.hs ? hotspots(o.hs, o.state) : ''}</svg>`;
+  },
+  gametes() {
+    const sp = [[40, 40, 30], [380, 60, 200], [30, 170, -20], [360, 180, 170], [210, 20, 100], [120, 196, 10]];
+    return `<svg class="dg" viewBox="0 0 420 220" role="img" aria-label="Òvul i espermatozoides">
+      <circle cx="210" cy="110" r="78" fill="#F7C9BD" stroke="#D98C7C" stroke-width="3"/>
+      <circle cx="210" cy="110" r="70" fill="#FBDCD2"/>
+      <circle cx="196" cy="100" r="18" fill="#E58C86"/>
+      ${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * Math.PI * 2; return `<circle cx="${(210 + 88 * Math.cos(a)).toFixed(1)}" cy="${(110 + 88 * Math.sin(a)).toFixed(1)}" r="6" fill="#F4E2C8" stroke="#D9B98F"/>`; }).join('')}
+      ${sp.map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0 c-14 -6 -22 6 -36 0 s-22 -6 -34 0" fill="none" style="stroke:var(--teal)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="8" cy="0" rx="9" ry="6" style="fill:var(--teal)"/></g>`).join('')}
+      <text x="210" y="214" text-anchor="middle" font-weight="700">òvul</text><text x="40" y="70" text-anchor="middle" font-size="11" style="fill:var(--muted)">espermatozoide</text>
+    </svg>`;
+  }
+});
+
 /* ---------- Widget: camí de la informació (animat) ---------- */
 function camiWidget(el) {
   const nodes = [['Estímul', '', 'n-in'], ['Receptor', '(òrgan dels sentits)', 'n-in'], ['Nervis', '', ''], ['Sistema', 'nerviós (cervell)', 'n-cns'], ['Nervis', '', ''], ['Òrgan', 'efector', 'n-out'], ['Resposta', '', 'n-out']];
@@ -2123,6 +2609,9 @@ function mountWidgets(root) {
     else if (k === 'svg-ull') w.innerHTML = SVG.ull({ labels: true });
     else if (k === 'svg-orella') w.innerHTML = SVG.orella({ labels: true });
     else if (k === 'svg-neurona') w.innerHTML = SVG.neurona();
+    else if (k === 'svg-femeni') w.innerHTML = SVG.femeni({ labels: true });
+    else if (k === 'svg-masculi') w.innerHTML = SVG.masculi({ labels: true });
+    else if (k === 'svg-gametes') w.innerHTML = SVG.gametes();
   });
 }
 
@@ -2130,6 +2619,7 @@ function mountWidgets(root) {
 /* ==========================================================
    APLICACIÓ: navegació i pàgines
    ========================================================== */
+const LAB_NAMES = { ull: 'L\'ull', orella: 'L\'orella', nervios: 'Sistema nerviós', neurona: 'Neurones', fecundacio: 'La fecundació', gametes: 'Cèl·lules sexuals', embaras: 'L\'embaràs' };
 const SECS = [
   ['inici', 'Inici'], ['resum', 'Resum'], ['lab', 'Laboratori 3D'], ['exercicis', 'Exercicis'],
   ['vocab', 'Vocabulari'], ['examen', 'Examen'], ['repte', 'Repte'], ['progres', 'Progrés']
@@ -2154,8 +2644,7 @@ function readHash() {
 }
 
 function renderChrome() {
-  $('#temes').innerHTML = TEMES.map(t => `<button class="tema-btn" type="button" data-tema="${t.id}" aria-current="${t.id === cur.tema}">Tema ${t.num}</button>`).join('')
-    + `<span class="tema-soon">més temes aviat</span>`;
+  $('#temes').innerHTML = TEMES.map(t => `<button class="tema-btn" type="button" data-tema="${t.id}" aria-current="${t.id === cur.tema}" title="${esc(t.titol)}">Tema ${t.num}</button>`).join('');
   $('#secs').innerHTML = SECS.map(([k, l]) => `<button class="sec" type="button" data-sec="${k}" aria-current="${k === cur.sec}">${ICON[k]}${l}</button>`).join('');
   $('#snd').innerHTML = Sound.on ? ICON.sndOn : ICON.sndOff;
   const a = $('#secs [aria-current="true"]'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -2187,7 +2676,7 @@ function pInici(T) {
   const pct = temaPct(T);
   const steps = [
     ['resum', 'Llig el resum', `${T.resum.filter(r => d.read[r.id]).length} de ${T.resum.length} apartats llegits`],
-    ['lab', 'Explora en 3D', 'Ull, orella, sistema nerviós i neurona'],
+    ['lab', 'Explora en 3D', T.lab.map(k => LAB_NAMES[k]).join(', ')],
     ['exercicis', 'Fes els exercicis', `${fets} de ${ids.length} fets`],
     ['vocab', 'Repassa el vocabulari', `${T.vocab.filter(v => d.vocab[v[0]]).length} de ${T.vocab.length} paraules sabudes`],
     ['examen', 'Fes un examen de prova', best == null ? 'Encara no n\'has fet cap' : `Millor nota: ${best.toLocaleString('ca')}`]
@@ -2196,27 +2685,21 @@ function pInici(T) {
     <section class="hero">
       <div>
         <div class="num">Tema ${T.num}</div>
-        <h1>Ens <span>relacionem</span></h1>
+        <h1>${esc(T.titolA)} <span>${esc(T.titolB)}</span></h1>
         <p class="lead">${esc(T.subtitol)}.</p>
         <div style="margin-top:18px;max-width:420px">
           <div style="display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-bottom:6px"><span>Progrés del tema</span><span>${pct} %</span></div>
           <div class="meter"><i style="width:${pct}%"></i></div>
         </div>
       </div>
-      <div class="card">${SVG.neurona()}<p class="hint" style="text-align:center">Una neurona enviant un impuls nerviós</p></div>
+      <div class="card">${SVG[T.heroSvg]()}<p class="hint" style="text-align:center">${esc(T.heroCap)}</p></div>
     </section>
     <h3 style="font-size:1.25rem">Per on començar</h3>
     <div class="path-steps">${steps.map((s, i) => `<button class="pstep" type="button" data-go="${s[0]}"><span class="pn">${i + 1}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join('')}</div>
     <div class="two">
       <div class="card"><span class="eyebrow">Comencem!</span>
-        <h3 style="font-size:1.2rem;margin:6px 0 10px">Invents que ajuden les persones</h3>
-        <ul class="obj">
-          <li><b>Implant coclear</b>: ajuda a sentir persones sordes.</li>
-          <li><b>Ulleres intel·ligents</b>: mostren informació davant dels ulls.</li>
-          <li><b>Exoesquelet</b>: ajuda a caminar persones amb lesions.</li>
-          <li><b>Rellotge intel·ligent</b>: vibra per a avisar de missatges.</li>
-        </ul>
-        <p class="hint">Quines persones podrien necessitar-los per a captar la informació del medi? Coneixes altres invents que ajuden les persones?</p>
+        <h3 style="font-size:1.2rem;margin:6px 0 10px">${esc(T.comencem.titol)}</h3>
+        ${T.comencem.html}
       </div>
       <div class="card"><span class="eyebrow">Què aprendràs</span>
         <ul class="obj" style="margin-top:8px">${T.objectius.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
@@ -2227,7 +2710,7 @@ function pInici(T) {
 function pResum(T) {
   const d = Store.t(T.id);
   app().innerHTML = `
-    <div class="page-h"><h2>Resum</h2><span class="eyebrow">Llibre, pàg. 8-25</span></div>
+    <div class="page-h"><h2>Resum</h2><span class="eyebrow">Llibre, pàg. ${T.pagines}</span></div>
     <div class="toc">${T.resum.map(r => `<button type="button" data-jump="${r.id}" class="${d.read[r.id] ? 'done' : ''}">${esc(r.titol)}</button>`).join('')}</div>
     ${T.resum.map(r => `<article class="card rsec" id="r-${r.id}">
       <header><h3>${esc(r.titol)}</h3><span class="pag">pàg. ${r.pag}</span></header>
@@ -2240,11 +2723,10 @@ function pResum(T) {
 
 /* ---------- LABORATORI ---------- */
 function pLab(T) {
-  const names = { ull: 'L\'ull', orella: 'L\'orella', nervios: 'Sistema nerviós', neurona: 'Neurones' };
   const which = T.lab.includes(cur.sub) ? cur.sub : T.lab[0];
   app().innerHTML = `
     <div class="page-h"><h2>Laboratori 3D</h2></div>
-    <div class="lab-tabs">${T.lab.map(k => `<button class="lab-tab" type="button" data-lab="${k}" aria-current="${k === which}">${names[k]}</button>`).join('')}</div>
+    <div class="lab-tabs">${T.lab.map(k => `<button class="lab-tab" type="button" data-lab="${k}" aria-current="${k === which}">${LAB_NAMES[k]}</button>`).join('')}</div>
     <div class="stage" id="stage"><div class="caption"><span id="cap"></span></div><div class="tags" id="tags"></div><div class="stage-ui" id="sui"></div></div>
     <p class="hint">Gira el model amb el dit. Pessiga amb dos dits per a apropar-lo. Toca les etiquetes per a saber què és cada part.</p>
     <div class="info" id="info"></div>`;
@@ -2522,39 +3004,58 @@ function pExamen(T) {
 }
 
 /* ---------- REPTE ---------- */
+const MULTI = new Set(['funciona', 'utilitat', 'preguntes', 'respostes', 'conclusio']);
 function pRepte(T) {
-  const d = Store.t(T.id), R = T.repte, dec = d.decaleg;
-  app().innerHTML = `<div class="page-h"><span class="eyebrow">El nostre repte</span><h2>${esc(R.titol)}</h2></div>
+  const d = Store.t(T.id), R = T.repte;
+  d.taller = d.taller || {};
+  const field = (store, prefix, c) => MULTI.has(c[0]) || prefix === 'tl'
+    ? `<textarea id="${prefix}-${c[0]}" data-f="${c[0]}" placeholder="${esc(c[c.length - 1])}">${esc(store[c[0]] || '')}</textarea>`
+    : `<input id="${prefix}-${c[0]}" data-f="${c[0]}" placeholder="${esc(c[2])}" value="${esc(store[c[0]] || '')}">`;
+  let html = `<div class="page-h"><span class="eyebrow">El nostre repte</span><h2>${esc(R.titol)}</h2></div>
     <p class="lead" style="margin-bottom:16px">${esc(R.intro)}</p>
-    <h3 style="font-size:1.15rem;margin-bottom:10px">1. Investiga: invents que ja existeixen</h3>
+    <h3 style="font-size:1.15rem;margin-bottom:10px">${esc(R.exemplesTitol || '1. Investiga: invents que ja existeixen')}</h3>
     <div class="two">${R.exemples.map(x => `<div class="box"><b>${esc(x[0])}</b><br>${esc(x[1])}</div>`).join('')}</div>
-    <h3 style="font-size:1.15rem;margin:18px 0 10px">2 i 3. Decideix i dissenya el teu invent</h3>
+    <h3 style="font-size:1.15rem;margin:18px 0 10px">${esc(R.formTitol || '2 i 3. Decideix i dissenya el teu invent')}</h3>
     <form class="form card" id="rf" onsubmit="return false">
-      ${R.camps.map(c => `<label for="rp-${c[0]}">${esc(c[1])}${c[0] === 'funciona' || c[0] === 'utilitat' ? `<textarea id="rp-${c[0]}" data-f="${c[0]}" placeholder="${esc(c[2])}">${esc(d.repte[c[0]] || '')}</textarea>` : `<input id="rp-${c[0]}" data-f="${c[0]}" placeholder="${esc(c[2])}" value="${esc(d.repte[c[0]] || '')}">`}</label>`).join('')}
+      ${R.camps.map(c => `<label for="rp-${c[0]}">${esc(c[1])}${field(d.repte, 'rp', c)}</label>`).join('')}
       <span class="saved" id="rsaved"></span>
     </form>
-    <p class="hint">4. Fes un dibuix del teu invent en un full. 5. Explica'l a la teua família com si fora una exposició a classe (i recorda mantindre una bona postura!).</p>
-    <h3 style="font-size:1.15rem;margin:26px 0 6px">Taller: el nostre decàleg digital</h3>
+    <p class="hint">${esc(R.peu || '4. Fes un dibuix del teu invent en un full. 5. Explica\'l a la teua família com si fora una exposició a classe (i recorda mantindre una bona postura!).')}</p>`;
+  if (T.taller) {
+    html += `<h3 style="font-size:1.15rem;margin:26px 0 6px">${esc(T.taller.titol)}</h3>
+    <p class="hint" style="margin-bottom:10px">${esc(T.taller.intro)}</p>
+    <form class="form card" id="tf" onsubmit="return false">
+      ${T.taller.passos.map(p => `<label for="tl-${p[0]}"><span>${esc(p[1])}</span><span style="font-weight:400;color:var(--muted);font-size:.95rem">${esc(p[2])}</span>${field(d.taller, 'tl', p)}</label>`).join('')}
+      <span class="saved" id="tsaved"></span>
+    </form>`;
+  }
+  if (T.decaleg) {
+    const dec = d.decaleg;
+    html += `<h3 style="font-size:1.15rem;margin:26px 0 6px">Taller: el nostre decàleg digital</h3>
     <p class="hint" style="margin-bottom:10px">Tria les 10 normes que et semblen més importants per a relacionar-nos bé, també quan ho fem amb dispositius. Pots afegir-ne de teues.</p>
     <div class="dec-grid">${T.decaleg.concat(dec.propies).map(n => `<button type="button" class="chip ${dec.tria.includes(n) ? 'sel' : ''}" data-dn="${esc(n)}">${esc(n)}</button>`).join('')}</div>
     <form class="form" id="df" style="grid-template-columns:minmax(0,1fr) auto;margin-top:10px;align-items:end"><label for="dnew">Afig una norma teua<input id="dnew" maxlength="90" placeholder="Ex.: Abans de publicar, pensa-ho dues vegades"></label><button class="btn" type="submit">Afig</button></form>
     <div class="poster"><h3>El meu decàleg (${dec.tria.length}/10)</h3>${dec.tria.length ? `<ol>${dec.tria.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '<p class="hint">Encara no has triat cap norma.</p>'}</div>`;
-  let tmr;
-  $('#rf').addEventListener('input', ev => {
-    const f = ev.target.dataset.f; if (!f) return; d.repte[f] = ev.target.value;
-    clearTimeout(tmr); tmr = setTimeout(() => { Store.touch(T.id); $('#rsaved').textContent = 'Guardat'; }, 600);
-  });
-  $$('[data-dn]').forEach(b => b.onclick = () => {
-    const n = b.dataset.dn, i = dec.tria.indexOf(n);
-    if (i >= 0) dec.tria.splice(i, 1); else if (dec.tria.length < 10) dec.tria.push(n); else return;
-    Sound.tap(); Store.touch(T.id); const y = window.scrollY; pRepte(T); window.scrollTo(0, y);
-  });
-  $('#df').onsubmit = ev => {
-    ev.preventDefault(); const v = $('#dnew').value.trim(); if (!v) return;
-    if (!dec.propies.includes(v) && !T.decaleg.includes(v)) dec.propies.push(v);
-    if (dec.tria.length < 10 && !dec.tria.includes(v)) dec.tria.push(v);
-    Store.touch(T.id); const y = window.scrollY; pRepte(T); window.scrollTo(0, y);
-  };
+  }
+  app().innerHTML = html;
+  const saver = (formId, store, msgId) => { let tmr; const f = $(formId); if (!f) return;
+    f.addEventListener('input', ev => { const k = ev.target.dataset.f; if (!k) return; store[k] = ev.target.value;
+      clearTimeout(tmr); tmr = setTimeout(() => { Store.touch(T.id); $(msgId).textContent = 'Guardat'; }, 600); }); };
+  saver('#rf', d.repte, '#rsaved'); saver('#tf', d.taller, '#tsaved');
+  if (T.decaleg) {
+    const dec = d.decaleg;
+    $$('[data-dn]').forEach(b => b.onclick = () => {
+      const n = b.dataset.dn, i = dec.tria.indexOf(n);
+      if (i >= 0) dec.tria.splice(i, 1); else if (dec.tria.length < 10) dec.tria.push(n); else return;
+      Sound.tap(); Store.touch(T.id); const y = window.scrollY; pRepte(T); window.scrollTo(0, y);
+    });
+    $('#df').onsubmit = ev => {
+      ev.preventDefault(); const v = $('#dnew').value.trim(); if (!v) return;
+      if (!dec.propies.includes(v) && !T.decaleg.includes(v)) dec.propies.push(v);
+      if (dec.tria.length < 10 && !dec.tria.includes(v)) dec.tria.push(v);
+      Store.touch(T.id); const y = window.scrollY; pRepte(T); window.scrollTo(0, y);
+    };
+  }
 }
 
 /* ---------- PROGRÉS ---------- */
@@ -2587,7 +3088,7 @@ function pProgres(T) {
 /* ---------- esdeveniments globals ---------- */
 document.addEventListener('click', ev => {
   const s = ev.target.closest('[data-sec]'); if (s) { Sound.tap(); if (s.dataset.sec === 'examen' && cur.sec !== 'examen') EXAM = null; return go(s.dataset.sec); }
-  const t = ev.target.closest('[data-tema]'); if (t) { cur.tema = t.dataset.tema; return go('inici'); }
+  const t = ev.target.closest('[data-tema]'); if (t) { Sound.tap(); cur.tema = t.dataset.tema; EXAM = null; VOC.i = 0; VOC.flip = false; return go('inici'); }
   const g = ev.target.closest('[data-go]'); if (g) { Sound.tap(); return go(g.dataset.go); }
   const x = ev.target.closest('button[data-ex]'); if (x && !ev.target.closest('.cami')) { Sound.tap(); return go('exercicis', x.dataset.ex); }
   const j = ev.target.closest('[data-jump]'); if (j) { const el = $('#r-' + j.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
@@ -2952,6 +3453,240 @@ const LAB = (() => {
     };
   };
 
+  /* ======================= TEMA 2 ======================= */
+
+  /* ---------- LA FECUNDACIÓ ---------- */
+  SCENES.fecundacio = ctx => {
+    const { scene } = ctx;
+    const wallM = mat(0xE38D8F, { transparent: true, opacity: .34, depthWrite: false, side: THREE.DoubleSide, roughness: .6 });
+    const liningM = mat(0xC2505E, { transparent: true, opacity: .25, depthWrite: false, side: THREE.BackSide });
+    const tubeM = mat(0xE79A97, { transparent: true, opacity: .4, depthWrite: false, side: THREE.DoubleSide });
+    const cervM = mat(0xE79A97, { transparent: true, opacity: .4, depthWrite: false, side: THREE.DoubleSide });
+    const ovM = mat(0xF2C1A8, { roughness: .7 });
+    const ut = new THREE.Mesh(new THREE.SphereGeometry(.75, 48, 32), wallM); ut.scale.set(1, 1.15, .55); scene.add(ut);
+    const lin = new THREE.Mesh(new THREE.SphereGeometry(.64, 40, 28), liningM); lin.scale.set(1, 1.12, .5); scene.add(lin);
+    const cerv = tube([[0, -.78, 0], [0, -1.2, 0], [0, -1.8, 0]], .16, cervM, 24, 16); scene.add(cerv);
+    const RP = [[.55, .55, 0], [1.05, .85, 0], [1.6, .72, 0], [1.95, .3, 0], [1.92, -.1, .05]];
+    const tR = tube(RP, .09, tubeM, 64, 14); scene.add(tR);
+    const tL = tube(RP.map(p => [-p[0], p[1], p[2]]), .09, tubeM, 64, 14); scene.add(tL);
+    const Rc = tR.userData.curve;
+    const fimM = mat(0xE79A97, { roughness: .6 });
+    [1, -1].forEach(s => { for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; const f = new THREE.Mesh(new THREE.ConeGeometry(.025, .16, 6), fimM); f.position.set(s * 1.92 + Math.cos(a) * .1, -.16, .05 + Math.sin(a) * .1); f.rotation.x = Math.PI; scene.add(f); } });
+    const ovR = new THREE.Mesh(new THREE.SphereGeometry(.3, 32, 24), ovM); ovR.scale.set(1.3, .8, .7); ovR.position.set(1.7, -.48, 0); scene.add(ovR);
+    const ovL = new THREE.Mesh(ovR.geometry, ovM); ovL.scale.copy(ovR.scale); ovL.position.set(-1.7, -.48, 0); scene.add(ovL);
+    const folM = mat(0xF8DCC8, { roughness: .5 });
+    [[1.55, -.35, .18], [1.82, -.32, .15], [1.68, -.6, .18], [-1.6, -.36, .18], [-1.8, -.55, .16]].forEach(p => { const f = new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 8), folM); f.position.set(...p); scene.add(f); });
+    [1, -1].forEach(s => scene.add(tube([[s * .62, .2, 0], [s * 1.1, -.25, 0], [s * 1.45, -.45, 0]], .02, mat(0xD9A0A0), 16, 6)));
+    /* l'òvul */
+    const ovum = new THREE.Group(); scene.add(ovum);
+    const eggM = mat(0xFFE3CF, { roughness: .4, emissive: 0x000000 });
+    const egg = new THREE.Mesh(new THREE.SphereGeometry(.07, 24, 16), eggM); ovum.add(egg);
+    const corM = mat(0xF4E2C8);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, b = (i % 3 - 1) * .7; const c = new THREE.Mesh(new THREE.SphereGeometry(.016, 8, 6), corM); c.position.set(Math.cos(a) * .09 * Math.cos(b), Math.sin(b) * .09, Math.sin(a) * .09 * Math.cos(b)); ovum.add(c); }
+    const ovStart = V(1.74, -.2, .14);
+    ovum.position.copy(ovStart);
+    /* el zigot que es divideix */
+    const cellM = mat(0xF2B26B, { roughness: .45 });
+    const cluster = new THREE.Group(); cluster.visible = false; scene.add(cluster);
+    const setCells = n => {
+      while (cluster.children.length) cluster.remove(cluster.children[0]);
+      const r = .095 * Math.pow(n, -1 / 3) * (n > 1 ? 1.15 : 1), g = new THREE.SphereGeometry(r, 14, 10);
+      for (let i = 0; i < n; i++) {
+        let p;
+        if (n === 1) p = V(0, 0, 0);
+        else { const y = 1 - (i + .5) / n * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963; p = V(Math.cos(th) * rad, y, Math.sin(th) * rad).multiplyScalar(r * (n === 2 ? 1 : 1.25)); }
+        const m = new THREE.Mesh(g, cellM); m.position.copy(p); cluster.add(m);
+      }
+    };
+    setCells(1);
+    /* espermatozoides */
+    const spM = new THREE.MeshStandardMaterial({ color: 0x1F8A84, roughness: .4, transparent: true, opacity: 1 });
+    const headG = new THREE.SphereGeometry(.02, 10, 8); headG.scale(1, .8, 1.8);
+    const sperms = [];
+    const r = rng(42);
+    const fecPt = Rc.getPointAt(.62);
+    for (let i = 0; i < 26; i++) {
+      const g = new THREE.Group(); const h = new THREE.Mesh(headG, spM); g.add(h);
+      const tg = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 10 }, (_, j) => V(0, 0, -.03 - j * .013)));
+      const tl = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: 0x1F8A84, transparent: true, opacity: 1 })); g.add(tl);
+      const right = i % 3 !== 0, s = right ? 1 : -1;
+      const pts = [V((r() - .5) * .12, -1.95, (r() - .5) * .06), V((r() - .5) * .08, -.85, 0), V((r() - .5) * .5, (r() - .5) * .5, (r() - .5) * .15), V(s * .5, .5, 0)];
+      const C = right ? Rc : tL.userData.curve;
+      [.12, .3, .5].forEach(t => pts.push(C.getPointAt(t).add(V((r() - .5) * .05, (r() - .5) * .05, (r() - .5) * .05))));
+      if (i === 1) pts.push(fecPt.clone().add(V(-.06, .02, 0)));
+      g.visible = false; scene.add(g);
+      sperms.push({ g, tl, path: new Poly(pts), stop: i === 1 ? 1 : .35 + r() * .55, speed: .8 + r() * .5, ph: r() * 6, winner: i === 1 });
+    }
+    const showSperm = on => sperms.forEach(s => { s.g.visible = on; s.g.children[0].material.opacity = 1; });
+    const moveSperm = (k, dt, t) => sperms.forEach(s => {
+      const kk = Math.min(s.stop, k * s.speed * (s.winner ? 1 / .8 : 1));
+      const p = s.path.at(kk), q = s.path.at(Math.min(1, kk + .01));
+      s.g.position.copy(p); if (p.distanceToSquared(q) > 1e-8) s.g.lookAt(q);
+      const pos = s.tl.geometry.attributes.position;
+      for (let j = 0; j < 10; j++) pos.setX(j, Math.sin(t * 18 + s.ph - j * .9) * .006 * j / 3);
+      pos.needsUpdate = true;
+      s.tl.material.opacity = kk >= s.stop && !s.winner ? Math.max(.15, s.tl.material.opacity - dt * .4) : 1;
+    });
+    /* sang de la menstruació */
+    const bloodM = new THREE.MeshBasicMaterial({ color: 0xB0303C, transparent: true, opacity: .85 });
+    const blood = Array.from({ length: 18 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.022, 8, 6), bloodM); m.visible = false; scene.add(m); m.userData.p0 = V((Math.cos(i * 1.7)) * .45, -.1 + Math.sin(i * 2.3) * .4, -.12); return m; });
+    const anchorOv = new THREE.Object3D(); ovum.add(anchorOv); anchorOv.position.set(0, .1, 0);
+    const pathTube = new Poly(Array.from({ length: 25 }, (_, i) => Rc.getPointAt(.62 - .62 * i / 24)));
+    const pathRel = new Poly([ovStart, V(1.9, -.12, .08), Rc.getPointAt(.92), Rc.getPointAt(.8), Rc.getPointAt(.62)]);
+    const implant = V(.26, .42, -.17);
+    const pathUt = new Poly([Rc.getPointAt(0), V(.4, .45, -.05), implant]);
+    const pathOut = new Poly([Rc.getPointAt(0), V(.25, .2, 0), V(0, -.5, 0), V(0, -.95, 0), V(0, -1.9, 0)]);
+    const reset = () => { ovum.visible = true; ovum.position.copy(ovStart); eggM.emissive.setHex(0); cluster.visible = false; setCells(1); showSperm(false); blood.forEach(b => b.visible = false); };
+    return {
+      cam: [0, .35, 5.3], target: [0, -.3, 0],
+      intro: { titol: 'D\'on venim?', text: 'Aquest és l\'aparell reproductor femení per dins: els ovaris, les trompes de Fal·lopi, l\'úter i la vagina. Mira què passa amb l\'òvul si hi ha fecundació i si no n\'hi ha.', sabies: 'Dels milions d\'espermatozoides que inicien el viatge, només un aconsegueix entrar en l\'òvul.' },
+      parts: {
+        ovaris: { name: 'Ovaris', desc: 'Dos òrgans de la grandària d\'una ametla. Ací es formen i maduren els òvuls. Cada 28 dies, aproximadament, un ovari allibera un òvul madur.', meshes: [ovR, ovL], anchor: V(1.7, -.75, 0), off: [40, 50] },
+        trompes: { name: 'Trompes de Fal·lopi', desc: 'Dos conductes que comuniquen els ovaris amb l\'úter. La fecundació es produeix en la trompa.', meshes: [tR, tL], anchor: V(1.35, .82, 0), off: [90, -10] },
+        uter: { name: 'Úter', desc: 'Cavitat amb parets musculars gruixudes. Ací s\'implanta l\'embrió i es desenvolupa el futur bebé.', meshes: [ut], anchor: V(-.45, .45, .2), off: [-90, -40] },
+        vagina: { name: 'Vagina', desc: 'Comunica l\'úter amb l\'exterior.', meshes: [cerv], anchor: V(0, -1.55, 0), off: [-90, 10] },
+        ovul: { name: 'Òvul', desc: 'La cèl·lula sexual femenina. És arredonida i molt més gran que l\'espermatozoide.', meshes: [egg], anchor: anchorOv, off: [70, 60] }
+      },
+      buttons: [
+        { id: 'fec', label: 'Amb fecundació', cls: 'hot', play: true, on: () => {
+          reset();
+          new Timeline(ctx, [
+            { cap: '1. Un ovari allibera un òvul madur cap a la trompa de Fal·lopi.', part: 'ovaris', dur: 2.6, tick: k => ovum.position.copy(pathRel.at(k)) },
+            { cap: '2. Els espermatozoides pugen per la vagina i l\'úter fins a les trompes. Molts es queden pel camí.', part: 'trompes', dur: 4.2, start: () => showSperm(true), tick: (k, dt) => moveSperm(k, dt, ctx.t) },
+            { cap: '3. Només un espermatozoide entra en l\'òvul: és la fecundació. Es forma el zigot.', part: 'ovul', dur: 2.4, tick: (k, dt) => { moveSperm(1, dt, ctx.t); const w = sperms[1]; w.g.position.lerp(ovum.position, Math.min(1, k * 2)); if (k > .5) { w.g.visible = false; eggM.emissive.setHex(0xC87A2A); eggM.emissiveIntensity = .3 + .3 * Math.sin(ctx.t * 8); } } },
+            { cap: '4. El zigot es divideix (2, 4, 8, 16 cèl·lules…) i forma l\'embrió, que viatja per la trompa cap a l\'úter.', part: 'trompes', dur: 4.2, start: () => { showSperm(false); ovum.visible = false; cluster.visible = true; cluster.position.copy(ovum.position); }, tick: k => { const n = k < .2 ? 2 : k < .45 ? 4 : k < .7 ? 8 : 16; if (cluster.children.length !== n) setCells(n); cluster.position.copy(pathTube.at(k)); cluster.rotation.y += .02; } },
+            { cap: '5. L\'embrió es fixa en la paret de l\'úter. Allí creixerà fins a convertir-se en fetus.', part: 'uter', dur: 3, tick: k => { cluster.position.copy(pathUt.at(Math.min(1, k * 1.4))); cellM.emissive.setHex(k > .7 ? 0x884411 : 0); } },
+            { cap: 'Comença l\'embaràs, que durarà uns nou mesos.', dur: 2.4, end: () => cellM.emissive.setHex(0) }
+          ], () => ctx.caption('Prova ara «Sense fecundació».')).start();
+        } },
+        { id: 'nofec', label: 'Sense fecundació', cls: 'alt', play: true, on: () => {
+          reset();
+          new Timeline(ctx, [
+            { cap: 'Un ovari allibera un òvul madur cap a la trompa de Fal·lopi.', part: 'ovaris', dur: 2.4, tick: k => ovum.position.copy(pathRel.at(k)) },
+            { cap: 'Cap espermatozoide no arriba a l\'òvul: no hi ha fecundació.', part: 'trompes', dur: 3, tick: k => ovum.position.copy(pathTube.at(k)) },
+            { cap: 'L\'òvul s\'expulsa a l\'exterior per la vagina, amb una xicoteta quantitat de sang. És la menstruació o regla.', part: 'vagina', dur: 4, start: () => blood.forEach(b => { b.visible = true; b.position.copy(b.userData.p0); }), tick: k => { ovum.position.copy(pathOut.at(k)); blood.forEach((b, i) => { const kk = Math.max(0, Math.min(1, k * 1.3 - i * .015)); b.position.copy(b.userData.p0).lerp(V((i % 3 - 1) * .04, -1.95, 0), kk); }); } },
+            { cap: 'Això passa cada mes, aproximadament cada 28 dies.', dur: 2.4, end: () => { blood.forEach(b => b.visible = false); ovum.visible = false; } }
+          ], () => ctx.caption('Prova ara «Amb fecundació».')).start();
+        } }
+      ],
+      update(dt, t) { ctx.t = t; if (!ctx.timeline) sperms.forEach(s => { if (s.g.visible) { const pos = s.tl.geometry.attributes.position; for (let j = 0; j < 10; j++) pos.setX(j, Math.sin(t * 18 + s.ph - j * .9) * .006 * j / 3); pos.needsUpdate = true; } }); }
+    };
+  };
+
+  /* ---------- LES CÈL·LULES SEXUALS ---------- */
+  SCENES.gametes = ctx => {
+    const { scene } = ctx;
+    const ov = new THREE.Group(); ov.position.set(-1.3, 0, 0); scene.add(ov);
+    const zona = new THREE.Mesh(new THREE.SphereGeometry(1.06, 48, 32), mat(0xF7D9C9, { transparent: true, opacity: .25, depthWrite: false, side: THREE.DoubleSide })); ov.add(zona);
+    const cyto = new THREE.Mesh(new THREE.SphereGeometry(.98, 48, 32), mat(0xF4B6A8, { transparent: true, opacity: .62, roughness: .5 })); ov.add(cyto);
+    const nuc = new THREE.Mesh(new THREE.SphereGeometry(.28, 32, 24), mat(0xC9625A, { roughness: .5 })); nuc.position.set(-.15, .12, .25); ov.add(nuc);
+    const cr = rng(5), corM = mat(0xF4E2C8, { roughness: .6 }), corona = [];
+    for (let i = 0; i < 80; i++) { const d = V(cr() - .5, cr() - .5, cr() - .5).normalize(); const m = new THREE.Mesh(new THREE.SphereGeometry(.07 + cr() * .05, 10, 8), corM); m.position.copy(d.multiplyScalar(1.2 + cr() * .1)); ov.add(m); corona.push(m); }
+    const sp = new THREE.Group(); sp.position.set(1.15, .1, 0); scene.add(sp);
+    const spM = mat(0x1F8A84, { roughness: .35 }), neckM = mat(0x4FB0A6, { roughness: .4 }), tailM = mat(0x7CCBC2, { roughness: .4 });
+    const hg = new THREE.SphereGeometry(.2, 32, 24); hg.scale(1.6, 1, .72);
+    const head = new THREE.Mesh(hg, spM); sp.add(head);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(.075, .06, .26, 16), neckM); neck.rotation.z = Math.PI / 2; neck.position.x = .43; sp.add(neck);
+    const tail = []; const N = 42;
+    for (let i = 0; i < N; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.055 - i * .0009, 10, 8), tailM); m.position.x = .58 + i * .06; sp.add(m); tail.push(m); }
+    const aHead = new THREE.Object3D(); aHead.position.set(-.05, .2, 0); sp.add(aHead);
+    const aNeck = new THREE.Object3D(); aNeck.position.set(.43, -.08, 0); sp.add(aNeck);
+    const aTail = new THREE.Object3D(); sp.add(aTail);
+    let real = 0, realT = 0;
+    return {
+      cam: [0, .8, 6.4], target: [.2, 0, 0],
+      intro: { titol: 'Què tenen d\'especial?', text: 'A l\'esquerra hi ha un òvul (cèl·lula sexual femenina) i a la dreta un espermatozoide (cèl·lula sexual masculina), molt ampliats. Toca «Mida real» per a comparar-les.', sabies: 'L\'òvul és la cèl·lula més gran del cos humà: quasi es pot veure a simple vista, com la punta d\'una agulla. L\'espermatozoide és molt més xicotet.' },
+      parts: {
+        ovul: { name: 'Òvul', desc: 'Cèl·lula sexual femenina. Té forma arredonida i és més gran. No es mou per si mateix. Es forma en els ovaris.', meshes: [cyto], anchor: V(-1.3, 1.25, 0), off: [-20, -50] },
+        nucli: { name: 'Nucli', extra: true, desc: 'Totes dues cèl·lules tenen nucli. En la fecundació, el nucli de l\'òvul i el de l\'espermatozoide s\'uneixen.', meshes: [nuc], anchor: V(-1.45, .12, .5), off: [-90, 50] },
+        cap: { name: 'Cap', desc: 'La part del davant de l\'espermatozoide. Conté el nucli.', meshes: [head], anchor: aHead, off: [-10, -70] },
+        coll: { name: 'Coll', desc: 'Uneix el cap amb la cua.', meshes: [neck], anchor: aNeck, off: [10, 70] },
+        cua: { name: 'Cua', desc: 'Es mou com un fuet i permet que l\'espermatozoide nade fins a l\'òvul.', meshes: tail, anchor: aTail, off: [30, -60] }
+      },
+      buttons: [{ id: 'mida', label: 'Mida real', cls: 'hot', on: () => { real = real ? 0 : 1; ctx.setBtn('mida', real ? 'Mida ampliada' : 'Mida real'); ctx.caption(real ? 'Ara tenen la proporció real: l\'espermatozoide sencer fa com la meitat de l\'amplària de l\'òvul.' : 'Espermatozoide ampliat per a veure les seues parts: cap, coll i cua.'); } }],
+      update(dt, t) {
+        realT += (real - realT) * Math.min(1, dt * 3);
+        const s = 1 - realT * .67; sp.scale.setScalar(s);
+        sp.position.set(1.15 - realT * .05, .1 + Math.sin(t * 2) * .04, 0);
+        tail.forEach((m, i) => { const f = i / N; m.position.y = Math.sin(t * 9 - i * .35) * .16 * f; m.position.z = Math.cos(t * 9 - i * .35) * .05 * f; });
+        aTail.position.copy(tail[24].position);
+        ov.rotation.y += dt * .08;
+      }
+    };
+  };
+
+  /* ---------- L'EMBARÀS ---------- */
+  SCENES.embaras = ctx => {
+    const { scene } = ctx;
+    const ut = new THREE.Mesh(new THREE.SphereGeometry(1.25, 48, 32), mat(0xE38D8F, { transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide })); ut.scale.set(1, 1.2, .95); scene.add(ut);
+    const cerv = tube([[0, -1.45, 0], [0, -1.75, 0], [0, -2.1, 0]], .2, mat(0xE38D8F, { transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide }), 16, 16); scene.add(cerv);
+    const sacM = mat(0x8FD3EE, { transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide, roughness: .2 });
+    const sac = new THREE.Mesh(new THREE.SphereGeometry(1.0, 48, 32), sacM); sac.scale.set(1, 1.12, .9); scene.add(sac);
+    const liq = new THREE.Mesh(new THREE.SphereGeometry(.96, 40, 28), mat(0xBFE8F7, { transparent: true, opacity: .14, depthWrite: false })); liq.scale.copy(sac.scale); scene.add(liq);
+    const dir = V(.5, .75, -.43).normalize();
+    const plaPos = dir.clone().multiplyScalar(1.02);
+    const pla = new THREE.Mesh(new THREE.CylinderGeometry(.5, .56, .16, 40), mat(0xB8434F, { roughness: .85 })); pla.position.copy(plaPos); pla.quaternion.setFromUnitVectors(V(0, 1, 0), dir.clone().negate()); scene.add(pla);
+    const skin = mat(0xF2B9A2, { roughness: .6 });
+    const fet = new THREE.Group(); scene.add(fet);
+    const inner = new THREE.Group(); fet.add(inner);
+    const add = (geo, pos, rot, sc) => { const m = new THREE.Mesh(geo, skin); m.position.set(...pos); if (rot) m.rotation.set(...rot); if (sc) m.scale.set(...sc); inner.add(m); return m; };
+    const fParts = [];
+    fParts.push(add(new THREE.SphereGeometry(.3, 32, 24), [0, -.05, 0], [.45, 0, 0], [.82, 1.1, .78]));
+    fParts.push(add(new THREE.SphereGeometry(.27, 32, 24), [0, .42, .14]));
+    [-1, 1].forEach(s => {
+      fParts.push(add(new THREE.CapsuleGeometry(.055, .22, 6, 10), [s * .19, .14, .18], [-1.1, 0, s * .25]));
+      fParts.push(add(new THREE.CapsuleGeometry(.075, .26, 6, 10), [s * .13, -.3, .22], [-1.55, 0, 0]));
+      fParts.push(add(new THREE.CapsuleGeometry(.06, .24, 6, 10), [s * .14, -.18, .4], [.15, 0, 0]));
+    });
+    const heart = new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 8), new THREE.MeshBasicMaterial({ color: 0xE0303C })); heart.position.set(.04, .06, .2); inner.add(heart);
+    const belly = new THREE.Object3D(); belly.position.set(0, -.1, .24); inner.add(belly);
+    const headA = new THREE.Object3D(); headA.position.set(0, .7, .14); inner.add(headA);
+    const cordM = mat(0xE7C9D6, { roughness: .5 });
+    let cord = null; const cordMid = new THREE.Object3D(); scene.add(cordMid);
+    const buildCord = () => {
+      const a = plaPos.clone().add(dir.clone().multiplyScalar(-.08)), b = wp(belly);
+      const m1 = a.clone().lerp(b, .33).add(V(.25, -.1, .35)), m2 = a.clone().lerp(b, .66).add(V(-.15, .15, .3));
+      const geo = new THREE.TubeGeometry(curve([a, m1, m2, b]), 40, .035, 8, false);
+      if (cord) { cord.geometry.dispose(); cord.geometry = geo; } else { cord = new THREE.Mesh(geo, cordM); scene.add(cord); }
+      cordMid.position.copy(m1);
+    };
+    const TR = [
+      { s: .34, rz: 0, y: .05, cap: '1r trimestre: es comença a formar el sistema nerviós i el cor comença a bategar. Es formen el cap, el tronc, les extremitats i els òrgans interns.' },
+      { s: .62, rz: 0, y: 0, cap: '2n trimestre: maduren el sistema nerviós, l\'excretor i el circulatori. El fetus pot sentir, es xupla el dit i obri i tanca els ulls. Es pot distingir el sexe.' },
+      { s: .92, rz: Math.PI * .92, y: -.08, cap: '3r trimestre: maduren tots els òrgans. El fetus creix molt, es mou més i, al final, es col·loca de cap per avall per a preparar-se per al part.' }
+    ];
+    let cur = 0, st = { s: TR[0].s, rz: 0, y: .05 };
+    const goT = i => { cur = i; ctx.caption(TR[i].cap); ['t1', 't2', 't3'].forEach((id, j) => { const b = document.querySelector(`[data-b="${id}"]`); if (b) b.className = 'pill-btn ' + (j === i ? 'hot' : 'alt'); }); };
+    fet.scale.setScalar(st.s); fet.position.y = st.y; buildCord();
+    setTimeout(() => goT(0), 0);
+    return {
+      cam: [2.7, 1.0, 5.6], target: [0, -.3, 0],
+      intro: { titol: 'Nou mesos de canvis', text: 'Dins de l\'úter, el bebé creix envoltat del líquid amniòtic i rep l\'oxigen i els nutrients de la mare a través de la placenta i el cordó umbilical. Toca els trimestres per a veure com creix.', sabies: 'Al final de l\'embaràs, el bebé pesa uns 3 quilos i fa uns 50 centímetres.' },
+      parts: {
+        placenta: { name: 'Placenta', desc: 'Teixit que recull de la sang de la mare l\'oxigen i els nutrients que necessita el bebé.', meshes: [pla], anchor: plaPos.clone().add(V(0, .3, 0)), off: [120, 0] },
+        cordo: { name: 'Cordó umbilical', desc: 'Uneix la placenta amb el bebé. Per ací li arriben l\'oxigen i els nutrients.', meshes: [cord], anchor: cordMid, off: [90, 20] },
+        bossa: { name: 'Bossa amniòtica', desc: 'Bossa que conté el líquid amniòtic.', meshes: [sac], anchor: V(-.98, .3, 0), off: [-80, -30] },
+        liquid: { name: 'Líquid amniòtic', desc: 'Envolta i protegeix el bebé dels colps i del fred.', meshes: [liq], anchor: V(-.5, -.75, .3), off: [-90, 40] },
+        fetus: { name: 'Embrió / fetus', desc: 'Al principi s\'anomena embrió. Quan ja ha crescut i té formats els òrgans, s\'anomena fetus.', meshes: fParts, anchor: headA, off: [-120, 20] },
+        uter: { name: 'Úter', desc: 'L\'úter creix molt durant l\'embaràs per a fer lloc al bebé. Les seues parets musculars faran les contraccions del part.', meshes: [ut], anchor: V(1.2, -.6, 0), off: [70, 40] }
+      },
+      buttons: [
+        { id: 't1', label: '1r trimestre', cls: 'hot', on: () => goT(0) },
+        { id: 't2', label: '2n trimestre', cls: 'alt', on: () => goT(1) },
+        { id: 't3', label: '3r trimestre', cls: 'alt', on: () => goT(2) }
+      ],
+      update(dt, t) {
+        const T = TR[cur], k = Math.min(1, dt * 2.5);
+        const moving = Math.abs(st.s - T.s) > .002 || Math.abs(st.rz - T.rz) > .002;
+        st.s += (T.s - st.s) * k; st.rz += (T.rz - st.rz) * k; st.y += (T.y - st.y) * k;
+        fet.scale.setScalar(st.s); fet.rotation.z = st.rz; fet.position.y = st.y;
+        inner.rotation.y = Math.sin(t * .6) * .12;
+        heart.scale.setScalar(1 + .35 * Math.max(0, Math.sin(t * 9)));
+        if (moving || Math.floor(t * 10) % 3 === 0) buildCord();
+      }
+    };
+  };
+
   /* ======================= VISOR ======================= */
   function fallback(stage, msg) {
     stage.style.height = 'auto';
@@ -3000,6 +3735,7 @@ const LAB = (() => {
       + Object.entries(parts).map(([k, p]) => `<button type="button" class="tag" data-part="${k}">${esc(p.name)}</button>`).join('');
     tagsEl.onclick = e => { const t = e.target.closest('.tag'); if (t) ctx.select(t.dataset.part); };
     const anchorOf = p => p.anchor.isVector3 ? p.anchor.clone() : wp(p.anchor);
+    const anchorShown = p => { if (p.anchor.isVector3) return true; for (let o = p.anchor; o; o = o.parent) if (!o.visible) return false; return true; };
     /* botons */
     const btns = def.buttons.concat([
       { id: 'tags', label: 'Amaga etiquetes', cls: 'alt', on: () => { showTags = !showTags; tagsEl.style.display = showTags ? '' : 'none'; ctx.setBtn('tags', showTags ? 'Amaga etiquetes' : 'Mostra etiquetes'); } },
@@ -3046,11 +3782,12 @@ const LAB = (() => {
       controls.update(); renderer.render(scene, camera);
       if (!showTags) return;
       const w = stage.clientWidth, h = stage.clientHeight;
+      const minTop = capEl.textContent ? capEl.offsetTop + capEl.offsetHeight + 34 : 54;
       for (const [k, p] of Object.entries(parts)) {
         v.copy(anchorOf(p)).project(camera);
-        const vis = v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2;
+        const vis = anchorShown(p) && v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2;
         const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
-        const tx = Math.max(60, Math.min(w - 60, x + (p.off ? p.off[0] : 0))), ty = Math.max(54, Math.min(h - 70, y + (p.off ? p.off[1] : 0)));
+        const tx = Math.max(60, Math.min(w - 60, x + (p.off ? p.off[0] : 0))), ty = Math.max(minTop, Math.min(h - 70, y + (p.off ? p.off[1] : 0)));
         tgs[k].hidden = !vis; tgs[k].style.left = tx + 'px'; tgs[k].style.top = ty + 'px';
         lns[k].setAttribute('x1', x); lns[k].setAttribute('y1', y); lns[k].setAttribute('x2', tx); lns[k].setAttribute('y2', ty);
         lns[k].style.display = dts[k].style.display = vis ? '' : 'none';

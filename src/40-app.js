@@ -6,7 +6,7 @@ const SECS = [
   ['inici', 'Inici'], ['resum', 'Resum'], ['lab', 'Laboratori 3D'], ['exercicis', 'Exercicis'],
   ['vocab', 'Vocabulari'], ['examen', 'Examen'], ['repte', 'Repte'], ['progres', 'Progrés']
 ];
-const TIPUS = { classifica: 'Classifica', ordena: 'Ordena', etiqueta: 'Etiqueta', parelles: 'Uneix parelles', vf: 'Vertader o fals', completa: 'Completa' };
+const TIPUS = { opcio: 'Tria la resposta', classifica: 'Classifica', ordena: 'Ordena', etiqueta: 'Etiqueta', parelles: 'Uneix parelles', vf: 'Vertader o fals', completa: 'Completa' };
 const cur = { tema: 't1', sec: 'inici', sub: null };
 const tema = () => TEMES.find(t => t.id === cur.tema) || TEMES[0];
 const app = () => $('#app');
@@ -27,7 +27,8 @@ function readHash() {
 
 function renderChrome() {
   $('#temes').innerHTML = TEMES.map(t => `<button class="tema-btn" type="button" data-tema="${t.id}" aria-current="${t.id === cur.tema}" title="${esc(t.titol)}">Tema ${t.num}</button>`).join('');
-  $('#secs').innerHTML = SECS.map(([k, l]) => `<button class="sec" type="button" data-sec="${k}" aria-current="${k === cur.sec}">${ICON[k]}${l}</button>`).join('');
+  const T = tema();
+  $('#secs').innerHTML = SECS.map(([k, l]) => `<button class="sec" type="button" data-sec="${k}" aria-current="${k === cur.sec}">${k === 'lab' && T.timeline ? ICON.temps : ICON[k]}${k === 'lab' && T.labTitol ? T.labTitol : l}</button>`).join('');
   $('#snd').innerHTML = Sound.on ? ICON.sndOn : ICON.sndOff;
   const a = $('#secs [aria-current="true"]'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
@@ -58,7 +59,7 @@ function pInici(T) {
   const pct = temaPct(T);
   const steps = [
     ['resum', 'Llig el resum', `${T.resum.filter(r => d.read[r.id]).length} de ${T.resum.length} apartats llegits`],
-    ['lab', 'Explora en 3D', T.lab.map(k => LAB_NAMES[k]).join(', ')],
+    T.timeline ? ['lab', 'Explora la línia del temps', 'Del 1789 fins a la democràcia'] : ['lab', 'Explora en 3D', T.lab.map(k => LAB_NAMES[k]).join(', ')],
     ['exercicis', 'Fes els exercicis', `${fets} de ${ids.length} fets`],
     ['vocab', 'Repassa el vocabulari', `${T.vocab.filter(v => d.vocab[v[0]]).length} de ${T.vocab.length} paraules sabudes`],
     ['examen', 'Fes un examen de prova', best == null ? 'Encara no n\'has fet cap' : `Millor nota: ${best.toLocaleString('ca')}`]
@@ -74,7 +75,7 @@ function pInici(T) {
           <div class="meter"><i style="width:${pct}%"></i></div>
         </div>
       </div>
-      <div class="card">${SVG[T.heroSvg]()}<p class="hint" style="text-align:center">${esc(T.heroCap)}</p></div>
+      <div class="card">${T.heroHtml || SVG[T.heroSvg]()}<p class="hint" style="text-align:center">${esc(T.heroCap)}</p></div>
     </section>
     <h3 style="font-size:1.25rem">Per on començar</h3>
     <div class="path-steps">${steps.map((s, i) => `<button class="pstep" type="button" data-go="${s[0]}"><span class="pn">${i + 1}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join('')}</div>
@@ -105,6 +106,7 @@ function pResum(T) {
 
 /* ---------- LABORATORI ---------- */
 function pLab(T) {
+  if (T.timeline) return pTimeline(T);
   const which = T.lab.includes(cur.sub) ? cur.sub : T.lab[0];
   app().innerHTML = `
     <div class="page-h"><h2>Laboratori 3D</h2></div>
@@ -113,6 +115,53 @@ function pLab(T) {
     <p class="hint">Gira el model amb el dit. Pessiga amb dos dits per a apropar-lo. Toca les etiquetes per a saber què és cada part.</p>
     <div class="info" id="info"></div>`;
   if (typeof LAB !== 'undefined') LAB.mount(which, $('#stage'), $('#info'));
+}
+
+/* ---------- LÍNIA DEL TEMPS (temes d'història) ---------- */
+function pTimeline(T) {
+  const TL = T.timeline, PX = TL.px || 9, W = (TL.end - TL.start) * PX + 60;
+  const X = y => (y - TL.start) * PX + 30;
+  const rows = TL.rows.map(r => {
+    const lanes = [];
+    const items = r.items.map((it, i) => {
+      const x0 = X(it.a), x1 = it.b ? X(it.b) : x0;
+      const lab = Math.max(x1 - x0, it.t.length * 7.4 + 26);
+      const left = it.b ? x0 : x0 - 8;
+      let lane = lanes.findIndex(end => end < left - 4);
+      if (lane < 0) { lane = lanes.length; lanes.push(0); }
+      lanes[lane] = left + lab;
+      return Object.assign({ i, lane, x0, x1 }, it);
+    });
+    return { r, items, n: Math.max(1, lanes.length) };
+  });
+  const ticks = []; for (let y = Math.ceil(TL.start / 10) * 10; y <= TL.end; y += 10) ticks.push(y);
+  const LH = 40;
+  app().innerHTML = `
+    <div class="page-h"><h2>${esc(T.labTitol)}</h2><span class="lead">Llisca cap als costats i toca qualsevol fet per a llegir-ne més.</span></div>
+    <div class="tl-nav">${TL.salts.map(s => `<button type="button" class="tema-btn" data-salt="${s[1]}">${esc(s[0])}</button>`).join('')}</div>
+    <div class="tl-wrap" id="tlw"><div class="tl" style="width:${W}px">
+      <div class="tl-axis">${ticks.map(y => `<span class="tl-tick ${y % 100 === 0 ? 'big' : ''}" style="left:${X(y)}px">${y}</span>`).join('')}</div>
+      ${ticks.filter(y => y % 100 === 0).map(y => `<div class="tl-century" style="left:${X(y)}px"></div>`).join('')}
+      ${rows.map((R, ri) => `<div class="tl-row"><div class="tl-rowname">${esc(R.r.titol)}</div>
+        <div class="tl-lanes" style="height:${R.n * LH + 8}px">
+        ${R.items.map(it => it.b
+          ? `<button type="button" class="tl-bar c-${it.c || 'teal'} ${it.x1 - it.x0 < it.t.length * 7.4 + 18 ? 'short' : ''}" data-tl="${ri}.${it.i}" style="left:${it.x0}px;top:${it.lane * LH + 4}px;width:${Math.max(it.x1 - it.x0, 6)}px"><span>${esc(it.t)}</span></button>`
+          : `<button type="button" class="tl-pt c-${it.c || 'nerve'}" data-tl="${ri}.${it.i}" style="left:${it.x0 - 8}px;top:${it.lane * LH + 4}px"><i></i><span>${esc(it.t)}</span></button>`).join('')}
+        </div></div>`).join('')}
+    </div></div>
+    <div class="tl-detail card" id="tld"><h4>Toca un fet de la línia</h4><p>Veuràs quan va passar i una explicació. Els fets de dalt passen al món; els de baix, a Espanya.</p></div>
+    <h3 style="font-size:1.15rem;margin:22px 0 8px">Recorda les dates clau</h3>
+    <div class="dates">${TL.claus.map(c => `<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div>`;
+  const wrap = $('#tlw');
+  $$('[data-salt]').forEach(b => b.onclick = () => { Sound.tap(); wrap.scrollTo({ left: X(+b.dataset.salt) - 20, behavior: 'smooth' }); });
+  wrap.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-tl]'); if (!b) return;
+    const [ri, ii] = b.dataset.tl.split('.').map(Number); const it = TL.rows[ri].items[ii];
+    $$('[data-tl]', wrap).forEach(x => x.classList.toggle('sel', x === b)); Sound.tap();
+    setTimeout(() => $('#tld').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
+    $('#tld').innerHTML = `<div class="tl-dgrid">${it.img ? fig(it.img, it.imgCap || '') : ''}<div><span class="eyebrow">${it.b ? `${it.a} – ${it.b}` : it.a} · ${esc(TL.rows[ri].titol)}</span><h4>${esc(it.t)}</h4><p>${it.d}</p></div></div>`;
+  });
+  setTimeout(() => wrap.scrollTo({ left: 0 }), 0);
 }
 
 /* ---------- EXERCICIS ---------- */
@@ -258,6 +307,25 @@ const ENGINES = {
     };
   },
 
+  opcio(e, root, ready) {
+    const ans = {}; let locked = false;
+    const draw = () => {
+      root.innerHTML = `<div class="op-grid">${e.items.map((it, i) => {
+        const st = locked ? (ans[i] === it[3] ? 'ok' : 'ko') : '';
+        return `<div class="op-item ${st}">${it[0] ? `<img src="${IMG[it[0]] || ''}" alt="">` : ''}<p>${esc(it[1])}</p>
+          <div class="op-ops">${it[2].map((o, j) => `<button type="button" class="chip ${ans[i] === j ? 'sel' : ''} ${locked && j === it[3] ? 'ok' : ''}" data-op="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div>
+          ${locked && it[4] ? `<p class="hint" style="margin:6px 0 0">${esc(it[4])}</p>` : ''}</div>`;
+      }).join('')}</div>`;
+      ready(!locked && e.items.every((_, i) => ans[i] != null));
+    };
+    root.onclick = ev => { if (locked) return; const b = ev.target.closest('[data-op]'); if (b) { ans[+b.dataset.op] = +b.dataset.j; Sound.tap(); draw(); } };
+    draw();
+    return {
+      check() { locked = true; draw(); return { ok: e.items.filter((it, i) => ans[i] === it[3]).length, total: e.items.length }; },
+      fix() { e.items.forEach((it, i) => { if (ans[i] !== it[3]) delete ans[i]; }); locked = false; draw(); }
+    };
+  },
+
   vf(e, root, ready) {
     const ans = {}; let locked = false;
     const draw = () => {
@@ -386,7 +454,7 @@ function pExamen(T) {
 }
 
 /* ---------- REPTE ---------- */
-const MULTI = new Set(['funciona', 'utilitat', 'preguntes', 'respostes', 'conclusio']);
+const MULTI = new Set(['funciona', 'utilitat', 'preguntes', 'respostes', 'conclusio', 'amenaces', 'causes', 'solucions', 'infografia', 'apres']);
 function pRepte(T) {
   const d = Store.t(T.id), R = T.repte;
   d.taller = d.taller || {};

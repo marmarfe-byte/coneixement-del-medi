@@ -151,6 +151,44 @@ Object.assign(SVG, {
   }
 });
 
+/* ---------- TEMA 3: mapa d'Espanya (indústria i ferrocarril al segle XIX) ---------- */
+(() => {
+  const P = (lon, lat) => [((lon + 10) * 40).toFixed(1), ((44.2 - lat) * 52).toFixed(1)];
+  const path = pts => 'M' + pts.map(p => P(p[0], p[1]).join(' ')).join(' L') + ' Z';
+  const line = pts => 'M' + pts.map(p => P(p[0], p[1]).join(' ')).join(' L');
+  const PEN = [[3.3,42.32],[2.2,41.4],[1.2,41.1],[0.85,40.72],[0.0,40.05],[-0.33,39.45],[0.2,38.75],[-0.48,38.35],[-0.75,37.62],[-1.7,37.4],[-2.2,36.73],[-3.5,36.72],[-4.4,36.7],[-5.35,36.15],[-5.6,36.02],[-6.3,36.5],[-6.4,36.8],[-6.95,37.2],[-7.4,37.18],
+    [-8.1,37.0],[-9.0,37.02],[-8.8,37.9],[-8.9,38.45],[-9.5,38.75],[-9.4,39.4],[-8.9,40.15],[-8.65,41.15],[-8.88,41.88],[-8.85,42.15],[-9.0,42.6],[-9.3,42.92],[-8.95,43.25],[-8.4,43.38],[-7.7,43.78],[-7.0,43.55],[-5.85,43.62],[-4.5,43.42],[-3.8,43.47],[-2.95,43.42],[-2.0,43.33],[-1.78,43.37],
+    [-1.4,43.05],[-0.7,42.85],[0.3,42.7],[0.9,42.75],[1.45,42.6],[1.75,42.5],[2.5,42.42],[3.15,42.45]];
+  const POR = [[-8.88,41.88],[-8.2,42.1],[-7.2,41.95],[-6.6,41.95],[-6.9,41.2],[-6.85,40.3],[-7.0,39.65],[-7.3,39.0],[-7.0,38.25],[-7.45,37.75],[-7.4,37.18]];
+  const RAIL = [
+    [[-3.7,40.42],[-2.2,40.9],[-0.88,41.65],[0.62,41.62],[1.25,41.12],[2.17,41.39],[2.44,41.54]],
+    [[-3.7,40.42],[-4.72,41.65],[-3.7,42.34],[-2.95,42.68],[-2.67,42.85],[-1.79,43.34]],
+    [[-2.95,42.68],[-2.93,43.26]],
+    [[-4.72,41.65],[-5.57,42.6],[-5.85,43.36]],
+    [[-3.7,40.42],[-1.86,38.99],[-0.38,39.47]],
+    [[-1.86,38.99],[-0.48,38.35]],
+    [[-3.7,40.42],[-3.6,38.99],[-4.78,37.88],[-5.98,37.39],[-6.29,36.53]],
+    [[-4.78,37.88],[-4.42,36.72]]
+  ];
+  const IND = [['sid',-2.93,43.26],['sid',-5.85,43.4],['sid',-4.42,36.72],['tex',2.05,41.55],['tex',2.4,41.62],['tex',-0.47,38.7],['con',-3.7,40.42],['con',-0.38,39.47],['con',2.17,41.39]];
+  const COL = { sid: '#C76BA8', tex: '#7DB646', con: '#E59A2B' };
+  const CITIES = [['Madrid',-3.7,40.42,8,-8],['Barcelona',2.17,41.39,8,14],['València',-0.38,39.47,-62,4],['Bilbao',-2.93,43.26,-18,-10],['Oviedo',-5.85,43.36,-16,-10],['Sevilla',-5.98,37.39,-58,4],['Saragossa',-0.88,41.65,-30,-10],['Màlaga',-4.42,36.72,6,16]];
+  SVG.espanya = (o = {}) => `<svg class="dg" viewBox="0 0 560 450" role="img" aria-label="Mapa d'Espanya: indústria i ferrocarril al segle XIX">
+    <rect width="560" height="450" rx="12" fill="#D9EEF6"/>
+    <path d="${path(PEN)}" fill="#F4EEDD" stroke="#9AA79F" stroke-width="1.5"/>
+    <path d="${line(POR)}" fill="none" stroke="#9AA79F" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="${P(-8.6, 39.6)[0]}" y="${P(-8.6, 39.6)[1]}" font-size="11" fill="#7D8A84" letter-spacing="2">PORTUGAL</text>
+    <text x="${P(0.4, 43.4)[0]}" y="${P(0.4, 43.4)[1]}" font-size="11" fill="#7D8A84" letter-spacing="2">FRANÇA</text>
+    <ellipse cx="${P(2.95, 39.62)[0]}" cy="${P(2.95, 39.62)[1]}" rx="22" ry="13" fill="#F4EEDD" stroke="#9AA79F"/>
+    <ellipse cx="${P(4.1, 39.97)[0]}" cy="${P(4.1, 39.97)[1]}" rx="11" ry="6" fill="#F4EEDD" stroke="#9AA79F"/>
+    <ellipse cx="${P(1.42, 38.98)[0]}" cy="${P(1.42, 38.98)[1]}" rx="9" ry="7" fill="#F4EEDD" stroke="#9AA79F"/>
+    ${o.rail !== false ? RAIL.map(r => `<path d="${line(r)}" fill="none" stroke="#C0392B" stroke-width="2.2" stroke-linejoin="round"/>`).join('') : ''}
+    ${o.ind !== false ? IND.map(([k, lo, la]) => `<circle cx="${P(lo, la)[0]}" cy="${P(lo, la)[1]}" r="11" fill="${COL[k]}" fill-opacity=".8" stroke="#fff" stroke-width="1.5"/>`).join('') : ''}
+    ${o.hs ? '' : CITIES.map(([n, lo, la, dx, dy]) => `<circle cx="${P(lo, la)[0]}" cy="${P(lo, la)[1]}" r="3" fill="#16302B"/><text x="${+P(lo, la)[0] + dx}" y="${+P(lo, la)[1] + dy}" font-size="12" fill="#16302B" font-weight="700">${n}</text>`).join('')}
+    ${o.hs ? hotspots(o.hs, o.state) : ''}</svg>`;
+  SVG.espanyaLegend = () => `<div class="map-legend"><span><i style="background:${COL.sid}"></i>Indústria siderúrgica (ferro i acer)</span><span><i style="background:${COL.tex}"></i>Indústria tèxtil</span><span><i style="background:${COL.con}"></i>Indústries de consum (paper, calçat…)</span><span><i style="background:#C0392B;height:4px"></i>Ferrocarril del segle XIX</span></div>`;
+})();
+
 /* ---------- Widget: camí de la informació (animat) ---------- */
 function camiWidget(el) {
   const nodes = [['Estímul', '', 'n-in'], ['Receptor', '(òrgan dels sentits)', 'n-in'], ['Nervis', '', ''], ['Sistema', 'nerviós (cervell)', 'n-cns'], ['Nervis', '', ''], ['Òrgan', 'efector', 'n-out'], ['Resposta', '', 'n-out']];
@@ -243,5 +281,6 @@ function mountWidgets(root) {
     else if (k === 'svg-femeni') w.innerHTML = SVG.femeni({ labels: true });
     else if (k === 'svg-masculi') w.innerHTML = SVG.masculi({ labels: true });
     else if (k === 'svg-gametes') w.innerHTML = SVG.gametes();
+    else if (k === 'svg-espanya') w.innerHTML = `<div class="map-wrap">${SVG.espanya()}${SVG.espanyaLegend()}</div>`;
   });
 }

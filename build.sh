@@ -8,7 +8,7 @@ OUT=coneixement.html
   echo '<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>'
   echo '<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>'
   echo '<script>'
-  for f in src/25-core.js src/3*-data-*.js src/35-svg.js src/40-app.js src/50-lab.js; do echo "/* ---- $(basename $f) ---- */"; cat "$f"; echo; done
+  for f in src/25-core.js src/2[6-9]-*.js src/3*-data-*.js src/35-svg.js src/40-app.js src/50-lab.js; do echo "/* ---- $(basename $f) ---- */"; cat "$f"; echo; done
   echo '</script>'
 } > $OUT
 wc -c $OUT

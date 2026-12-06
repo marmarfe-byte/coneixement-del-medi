@@ -3,7 +3,7 @@
    ========================================================== */
 const LAB_NAMES = { ull: 'L\'ull', orella: 'L\'orella', nervios: 'Sistema nerviós', neurona: 'Neurones', fecundacio: 'La fecundació', gametes: 'Cèl·lules sexuals', embaras: 'L\'embaràs' };
 const SECS = [
-  ['inici', 'Inici'], ['resum', 'Resum'], ['lab', 'Laboratori 3D'], ['exercicis', 'Exercicis'],
+  ['inici', 'Inici'], ['resum', 'Resum'], ['preguntes', 'Preguntes clau'], ['lab', 'Laboratori 3D'], ['exercicis', 'Exercicis'],
   ['vocab', 'Vocabulari'], ['examen', 'Examen'], ['repte', 'Repte'], ['progres', 'Progrés']
 ];
 const TIPUS = { opcio: 'Tria la resposta', classifica: 'Classifica', ordena: 'Ordena', etiqueta: 'Etiqueta', parelles: 'Uneix parelles', vf: 'Vertader o fals', completa: 'Completa' };
@@ -28,7 +28,7 @@ function readHash() {
 function renderChrome() {
   $('#temes').innerHTML = TEMES.map(t => `<button class="tema-btn" type="button" data-tema="${t.id}" aria-current="${t.id === cur.tema}" title="${esc(t.titol)}">Tema ${t.num}</button>`).join('');
   const T = tema();
-  $('#secs').innerHTML = SECS.map(([k, l]) => `<button class="sec" type="button" data-sec="${k}" aria-current="${k === cur.sec}">${k === 'lab' && T.timeline ? ICON.temps : ICON[k]}${k === 'lab' && T.labTitol ? T.labTitol : l}</button>`).join('');
+  $('#secs').innerHTML = SECS.filter(([k]) => k !== 'preguntes' || T.preguntes).map(([k, l]) => `<button class="sec" type="button" data-sec="${k}" aria-current="${k === cur.sec}">${k === 'lab' && T.timeline ? ICON.temps : ICON[k]}${k === 'lab' && T.labTitol ? T.labTitol : l}</button>`).join('');
   $('#snd').innerHTML = Sound.on ? ICON.sndOn : ICON.sndOff;
   const a = $('#secs [aria-current="true"]'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
@@ -37,7 +37,7 @@ function render() {
   if (typeof LAB !== 'undefined') LAB.unmount();
   renderChrome();
   const T = tema();
-  ({ inici: pInici, resum: pResum, lab: pLab, exercicis: pExercicis, vocab: pVocab, examen: pExamen, repte: pRepte, progres: pProgres }[cur.sec] || pInici)(T);
+  ({ inici: pInici, resum: pResum, preguntes: pPreguntes, lab: pLab, exercicis: pExercicis, vocab: pVocab, examen: pExamen, repte: pRepte, progres: pProgres }[cur.sec] || pInici)(T);
 }
 
 /* ---------- càlculs de progrés ---------- */
@@ -59,6 +59,7 @@ function pInici(T) {
   const pct = temaPct(T);
   const steps = [
     ['resum', 'Llig el resum', `${T.resum.filter(r => d.read[r.id]).length} de ${T.resum.length} apartats llegits`],
+    ...(T.preguntes ? [['preguntes', '⭐ Preguntes per a l\'examen', `${pregAll(T).filter(q => (d.preg || {})[q.id]).length} de ${pregAll(T).length} sabudes`]] : []),
     T.timeline ? ['lab', 'Explora la línia del temps', 'Del 1789 fins a la democràcia'] : ['lab', 'Explora en 3D', T.lab.map(k => LAB_NAMES[k]).join(', ')],
     ['exercicis', 'Fes els exercicis', `${fets} de ${ids.length} fets`],
     ['vocab', 'Repassa el vocabulari', `${T.vocab.filter(v => d.vocab[v[0]]).length} de ${T.vocab.length} paraules sabudes`],
@@ -125,7 +126,8 @@ function pTimeline(T) {
     const lanes = [];
     const items = r.items.map((it, i) => {
       const x0 = X(it.a), x1 = it.b ? X(it.b) : x0;
-      const lab = Math.max(x1 - x0, it.t.length * 7.4 + 26);
+      const short = it.b && x1 - x0 < it.t.length * 7.4 + 18;
+      const lab = short ? (x1 - x0) + it.t.length * 7.4 + 26 : Math.max(x1 - x0, it.t.length * 7.4 + 26);
       const left = it.b ? x0 : x0 - 8;
       let lane = lanes.findIndex(end => end < left - 4);
       if (lane < 0) { lane = lanes.length; lanes.push(0); }
@@ -382,6 +384,59 @@ const ENGINES = {
   }
 };
 
+/* ---------- PREGUNTES CLAU (full del mestre + extres) ---------- */
+const PQ = { bloc: 'tots', origen: 'tots', mode: 'llista', obertes: {}, totes: false, i: 0, vist: false, pendents: false };
+function pregAll(T) { return (T.preguntes || []).flatMap(b => b.items.map(q => Object.assign({ bloc: b.id, blocTitol: b.titol }, q))); }
+function pPreguntes(T) {
+  if (!T.preguntes) return pInici(T);
+  const d = Store.t(T.id); d.preg = d.preg || {};
+  const all = pregAll(T);
+  const sab = all.filter(q => d.preg[q.id]).length;
+  let list = all.filter(q => (PQ.bloc === 'tots' || q.bloc === PQ.bloc) && (PQ.origen === 'tots' || (PQ.origen === 'full') === !!q.full));
+  const chip = (k, v, l, n) => `<button type="button" class="chip ${PQ[k] === v ? 'sel' : ''}" data-pq="${k}:${v}">${esc(l)}${n != null ? ` <small>(${n})</small>` : ''}</button>`;
+  const head = `<div class="page-h"><h2>Preguntes clau per a l'examen</h2><span class="lead">${sab} de ${all.length} sabudes</span></div>
+    <div class="meter" style="max-width:520px;margin:-4px 0 14px"><i style="width:${all.length ? sab / all.length * 100 : 0}%"></i></div>
+    <p class="hint" style="margin-top:0">Les marcades amb <span class="pq-tag full">Full</span> són les preguntes del full que ha donat el mestre. Les <span class="pq-tag">Extra</span> són preguntes semblants que també poden eixir. Intenta contestar-les en veu alta o per escrit abans de mirar la resposta.</p>
+    <div class="pq-bar">${chip('mode', 'llista', 'Llista amb respostes')}${chip('mode', 'practica', 'Practica una a una')}</div>
+    <div class="pq-bar">${chip('bloc', 'tots', 'Tots els apartats', all.length)}${T.preguntes.map(b => chip('bloc', b.id, b.titol, b.items.length)).join('')}</div>
+    <div class="pq-bar">${chip('origen', 'tots', 'Totes')}${chip('origen', 'full', 'Només les del full')}${chip('origen', 'extra', 'Només les extra')}</div>`;
+  const ans = q => `${q.a}${q.compte ? `<div class="pq-compte"><b>Compte:</b> ${q.compte}</div>` : ''}`;
+  if (PQ.mode === 'practica') {
+    if (PQ.pendents) list = list.filter(q => !d.preg[q.id]);
+    if (PQ.i >= list.length) PQ.i = 0;
+    const q = list[PQ.i];
+    app().innerHTML = head + `<label style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:6px"><input type="checkbox" id="pqpend" ${PQ.pendents ? 'checked' : ''} style="width:22px;height:22px"> Només les que encara no sé</label>
+      ${q ? `<div class="q-card pq-prac"><div class="pq-meta"><span class="pq-tag ${q.full ? 'full' : ''}">${q.full ? 'Full' : 'Extra'}</span><span>${esc(q.blocTitol)} · ${PQ.i + 1}/${list.length}</span></div>
+        <h3>${esc(q.q)}</h3>
+        <textarea id="pqw" class="pq-write" placeholder="Escriu ací la teua resposta (o digues-la en veu alta) i després toca «Mostra la resposta»."></textarea>
+        ${PQ.vist ? `<div class="pq-ans">${ans(q)}</div>
+          <div class="actions"><button class="btn sec2" type="button" id="pqno">Encara no la sé</button><button class="btn" type="button" id="pqsi">La sabia!</button></div>`
+        : `<div class="actions"><button class="btn sec2" type="button" id="pqprev">Anterior</button><button class="btn" type="button" id="pqshow">Mostra la resposta</button></div>`}</div>`
+      : '<div class="card">Molt bé! Ja saps totes les preguntes d\'aquest apartat. Desmarca «Només les que encara no sé» per a repassar-les.</div>'}`;
+    const next = () => { PQ.vist = false; PQ.i = PQ.pendents ? PQ.i : (PQ.i + 1) % Math.max(1, list.length); pPreguntes(T); window.scrollTo(0, 0); };
+    const w = $('#pqw'); if (w && PQ.txt) w.value = PQ.txt;
+    const sh = $('#pqshow'); if (sh) sh.onclick = () => { PQ.txt = w.value; PQ.vist = true; Sound.tap(); pPreguntes(T); PQ.txt = ''; };
+    const pv = $('#pqprev'); if (pv) pv.onclick = () => { PQ.i = (PQ.i - 1 + list.length) % list.length; PQ.vist = false; pPreguntes(T); };
+    const si = $('#pqsi'); if (si) si.onclick = () => { d.preg[q.id] = true; Store.touch(T.id); Sound.good(); if (!PQ.pendents) next(); else { PQ.vist = false; pPreguntes(T); } };
+    const no = $('#pqno'); if (no) no.onclick = () => { delete d.preg[q.id]; Store.touch(T.id); if (PQ.pendents) PQ.i++; next(); };
+    $('#pqpend').onchange = ev => { PQ.pendents = ev.target.checked; PQ.i = 0; PQ.vist = false; pPreguntes(T); };
+  } else {
+    let n = 0;
+    app().innerHTML = head + `<div class="actions" style="margin:4px 0 12px"><button class="btn sec2" type="button" id="pqall">${PQ.totes ? 'Amaga totes les respostes' : 'Mostra totes les respostes'}</button></div>
+      ${(PQ.bloc === 'tots' ? T.preguntes : T.preguntes.filter(b => b.id === PQ.bloc)).map(b => {
+        const its = list.filter(q => q.bloc === b.id); if (!its.length) return '';
+        return `<h3 class="pq-h">${esc(b.titol)}</h3>${its.map(q => { n++; const open = PQ.totes || PQ.obertes[q.id];
+          return `<div class="pq ${d.preg[q.id] ? 'known' : ''}" id="pq-${q.id}">
+            <button type="button" class="pq-q" data-pqo="${q.id}" aria-expanded="${!!open}"><span class="pq-n">${n}</span><span class="pq-tx">${esc(q.q)}</span><span class="pq-tag ${q.full ? 'full' : ''}">${q.full ? 'Full' : 'Extra'}</span></button>
+            ${open ? `<div class="pq-ans">${ans(q)}<div class="pq-mark"><button type="button" class="chip ${d.preg[q.id] ? 'ok' : ''}" data-pqk="${q.id}">${d.preg[q.id] ? '✓ Ja la sé' : 'Ja la sé'}</button></div></div>` : ''}
+          </div>`; }).join('')}`; }).join('')}`;
+    $('#pqall').onclick = () => { PQ.totes = !PQ.totes; PQ.obertes = {}; Sound.tap(); const y = window.scrollY; pPreguntes(T); window.scrollTo(0, y); };
+    $$('[data-pqo]').forEach(b => b.onclick = () => { const id = b.dataset.pqo; if (PQ.totes) { PQ.totes = false; all.forEach(q => PQ.obertes[q.id] = true); } PQ.obertes[id] = !PQ.obertes[id]; Sound.tap(); const y = window.scrollY; pPreguntes(T); window.scrollTo(0, y); });
+    $$('[data-pqk]').forEach(b => b.onclick = () => { const id = b.dataset.pqk; if (d.preg[id]) delete d.preg[id]; else { d.preg[id] = true; Sound.good(); } Store.touch(T.id); const y = window.scrollY; pPreguntes(T); window.scrollTo(0, y); });
+  }
+  $$('[data-pq]').forEach(b => b.onclick = () => { const [k, v] = b.dataset.pq.split(':'); PQ[k] = v; PQ.i = 0; PQ.vist = false; Sound.tap(); pPreguntes(T); });
+}
+
 /* ---------- VOCABULARI ---------- */
 const VOC = { i: 0, onlyNew: false, flip: false };
 function pVocab(T) {
@@ -418,13 +473,18 @@ function pExamen(T) {
   if (!EXAM || EXAM.tema !== T.id) {
     const last = d.exams.slice(-5).reverse();
     app().innerHTML = `<div class="page-h"><h2>Examen de prova</h2></div>
-      <div class="card"><p style="margin-top:0">12 preguntes triades a l'atzar d'un banc de ${T.examen.length}. Cada vegada que el fas, ixen preguntes diferents. Al final veuràs la nota sobre 10 i les preguntes que has de repassar.</p>
-      <button class="btn" type="button" id="start">Comença l'examen</button></div>
+      <div class="card"><p style="margin-top:0">12 preguntes triades a l'atzar. Cada vegada que el fas, ixen preguntes diferents. Al final veuràs la nota sobre 10 i les preguntes que has de repassar.</p>
+      ${T.examenFocus ? `<div class="exam-modes">
+        <button class="btn" type="button" id="startF">⭐ Examen del full del mestre<small>${T.examenFocus.length} preguntes possibles: d'Espanya, de 1808 a hui</small></button>
+        <button class="btn sec2" type="button" id="start">Examen de tot el tema<small>Meitat del full i meitat de la resta del tema</small></button>
+      </div>` : `<button class="btn" type="button" id="start">Comença l'examen</button>`}</div>
       ${last.length ? `<h3 style="margin:22px 0 10px;font-size:1.15rem">Últims exàmens</h3>${last.map(x => `<div class="prog-row"><span class="ti">${new Date(x.ts).toLocaleDateString('ca', { day: 'numeric', month: 'long' })} <small>${new Date(x.ts).toLocaleTimeString('ca', { hour: '2-digit', minute: '2-digit' })}</small></span><b>${x.nota.toLocaleString('ca')}</b><small>(${x.encerts}/${x.total})</small></div>`).join('')}` : ''}`;
+    const mk = pool => pool.map(q => { const ord = shuffle(q[1].map((t, i) => ({ t, i }))); return { q: q[0], ops: ord, c: q[2], exp: q[3] }; });
     $('#start').onclick = () => {
-      const qs = shuffle(T.examen).slice(0, 12).map(q => { const ord = shuffle(q[1].map((t, i) => ({ t, i }))); return { q: q[0], ops: ord, c: q[2], exp: q[3] }; });
-      EXAM = { tema: T.id, qs, k: 0, ans: [] }; pExamen(T);
+      const pool = T.examenFocus ? shuffle(T.examenFocus).slice(0, 6).concat(shuffle(T.examen).slice(0, 6)) : shuffle(T.examen).slice(0, 12);
+      EXAM = { tema: T.id, mode: 'tot', qs: mk(shuffle(pool)), k: 0, ans: [] }; pExamen(T);
     };
+    const sf = $('#startF'); if (sf) sf.onclick = () => { EXAM = { tema: T.id, mode: 'full', qs: mk(shuffle(T.examenFocus).slice(0, 12)), k: 0, ans: [] }; pExamen(T); };
     return;
   }
   const E = EXAM;
@@ -437,7 +497,7 @@ function pExamen(T) {
         <div><b>${ok} de ${E.qs.length} encerts</b><p style="margin:4px 0 0">${nota >= 9 ? 'Excel·lent! Estàs preparat per a l\'examen.' : nota >= 7 ? 'Molt bé! Repassa les preguntes que has fallat.' : nota >= 5 ? 'Aprovat! Però encara pots millorar: repassa el resum.' : 'Cal repassar més. Torna al resum i als exercicis.'}</p></div></div>
       ${wrong.length ? `<h3 style="margin:20px 0 6px;font-size:1.15rem">Per a repassar</h3><div class="review">${wrong.map(x => `<div><b>${esc(x.q.q)}</b><br>Resposta correcta: <b>${esc(x.q.ops.find(o => o.i === x.q.c).t)}</b>${x.q.exp ? `<br><span class="hint">${esc(x.q.exp)}</span>` : ''}</div>`).join('')}</div>` : ''}
       <div class="actions"><button class="btn" type="button" id="again">Fes-ne un altre</button><button class="btn sec2" type="button" data-go="resum">Repassa el resum</button></div>`;
-    $('#again').onclick = () => { EXAM = null; pExamen(T); $('#start') && $('#start').click(); };
+    $('#again').onclick = () => { const m = E.mode; EXAM = null; pExamen(T); const b = m === 'full' ? $('#startF') : $('#start'); b && b.click(); };
     return;
   }
   const q = E.qs[E.k], a = E.ans[E.k];
@@ -523,6 +583,7 @@ function pProgres(T) {
       <div class="kpi"><b>${stars}/${ids.length * 3}</b><span>estreles</span></div>
       <div class="kpi"><b>${best == null ? '–' : best.toLocaleString('ca')}</b><span>millor nota d'examen (${d.exams.length} fets)</span></div>
       <div class="kpi"><b>${known}/${T.vocab.length}</b><span>paraules sabudes</span></div>
+      ${T.preguntes ? `<div class="kpi"><b>${pregAll(T).filter(q => (d.preg || {})[q.id]).length}/${pregAll(T).length}</b><span>preguntes clau sabudes</span></div>` : ''}
     </div>
     ${T.blocs.map(b => `<h3 style="font-size:1.05rem;color:var(--muted);margin:18px 0 4px">${esc(b.titol)}</h3>
       ${b.ex.map(id => { const r = d.ex[id]; return `<div class="prog-row"><span class="ti">${esc(T.exercicis[id].titol)}<br><small>${r ? `${r.tries} ${r.tries === 1 ? 'intent' : 'intents'} · última vegada ${r.last} % · ${fmt(r.ts)}` : 'Encara no fet'}</small></span>${starsHTML(r ? r.best : null)}</div>`; }).join('')}`).join('')}

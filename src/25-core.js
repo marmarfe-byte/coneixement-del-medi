@@ -20,6 +20,7 @@ const ICON = {
   examen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   repte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
   temps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M6 8v8M12 6v12M18 9v6"/></svg>',
+  preguntes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.5h.01"/></svg>',
   progres: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   sndOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
@@ -76,7 +77,7 @@ function burst() {
 /* ---------- Progrés: base de dades de l'artifact + còpia local ---------- */
 const Store = {
   data: {}, db: null, status: 'local', queue: Promise.resolve(), timers: {},
-  blank() { return { ex: {}, exams: [], vocab: {}, read: {}, repte: {}, taller: {}, decaleg: { tria: [], propies: [] }, updated: null }; },
+  blank() { return { ex: {}, exams: [], vocab: {}, read: {}, repte: {}, taller: {}, decaleg: { tria: [], propies: [] }, preg: {}, updated: null }; },
   t(id) { return this.data[id] || (this.data[id] = this.blank()); },
   loadLocal() {
     try { const raw = localStorage.getItem('cm-progres'); if (raw) this.data = JSON.parse(raw) || {}; } catch (e) { this.data = {}; }
@@ -94,6 +95,7 @@ const Store = {
     out.exams.sort((a, b) => a.ts < b.ts ? -1 : 1); out.exams = out.exams.slice(-30);
     out.vocab = Object.assign({}, local.vocab || {}, out.vocab || {});
     out.read = Object.assign({}, local.read || {}, out.read || {});
+    out.preg = Object.assign({}, local.preg || {}, out.preg || {});
     if ((local.updated || '') > (out.updated || '')) { out.repte = local.repte || out.repte; out.decaleg = local.decaleg || out.decaleg; }
     return out;
   },

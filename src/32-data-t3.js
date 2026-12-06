@@ -27,6 +27,8 @@ TEMES.push({
       <div class="split-img"><div>
       <p>L'<b class="k">edat contemporània</b> és la que ens trobem ara. Va començar amb l'esclat de la <b>Revolució Francesa</b> en <b>1789</b>. En aquesta, el poble francés va destronar el rei <b>Lluís XVI</b>, que governava amb una <b class="k">monarquia absoluta</b>.</p>
       <p class="tip"><b>Monarquia absoluta:</b> forma de govern en la qual el rei té tot el poder.</p>
+      <p>La Revolució Francesa va representar la <b>fi de l'antic règim</b> i l'<b>inici de l'edat contemporània</b>. El poble es va alçar contra la monarquia absolutista i contra el poder de la noblesa.</p>
+      <p class="tip"><b>Antic règim:</b> la manera d'organitzar-se d'abans de 1789: un rei amb tot el poder i una noblesa i un clero amb privilegis.</p>
       </div>${fig("lluis16", "Retrat del rei Lluís XVI.")}</div>
       <p>Des d'aquell moment i fins a la dècada de 1860 es van succeir <b>revolucions</b> polítiques en diferents llocs. Alguns països es van formar com els coneixem actualment.</p>
       <p>Entre els anys <b>1914 i 1945</b> es van viure la <b class="k">Primera Guerra Mundial</b> i la <b class="k">Segona Guerra Mundial</b>, amb un període d'entreguerres. Al final de la Segona Guerra Mundial es va crear l'<b class="k">ONU</b> per a mantindre la pau entre els països.</p>
@@ -63,11 +65,13 @@ TEMES.push({
     { id: "xix", titol: "El segle XIX a Espanya", pag: "52-53", html: `
       <h4>La guerra de la Independència i Ferran VII</h4>
       <div class="split-img"><div>
-      <p>A principi del segle XIX, entre <b>1808 i 1814</b>, els espanyols van lluitar contra les tropes franceses de Napoleó en la <b class="k">guerra de la Independència</b>. Durant la guerra es va aprovar la <b>Constitució de 1812</b>, que era <b>liberal</b>, ja que defensava les llibertats civils i econòmiques.</p>
-      <p>Després va governar <b>Ferran VII</b>, un rei <b class="k">absolutista</b> que va suprimir la Constitució. Durant el seu govern es van independitzar moltes <b>colònies americanes</b>.</p>
+      <p>El líder francés <b>Napoleó Bonaparte</b> volia conquistar Espanya. Entre <b>1808 i 1814</b>, durant el regnat de <b>Ferran VII</b>, els espanyols van lluitar per a alliberar-se de les tropes franceses: és la <b class="k">guerra de la Independència</b>. El rei <b>Ferran VII</b> va estar <b>empresonat</b> per les forces de Napoleó.</p>
+      <p>Enmig de la guerra, mentre lluitaven per la seua llibertat, els espanyols també van pensar com volien que fóra el país en el futur. En <b>1812</b>, a la ciutat de <b>Cadis</b>, es va redactar la <b class="k">primera constitució d'Espanya</b>, coneguda com <b>«la Pepa»</b>. Establia lleis més justes i modernes i era <b>liberal</b>, ja que defensava les llibertats civils i econòmiques del poble.</p>
+      <p class="tip">Es diu <b>«la Pepa»</b> perquè es va aprovar el <b>19 de març</b>, el dia de Sant Josep (Pepe).</p>
+      <p><b>Els espanyols van guanyar la guerra.</b> En <b>1814</b> Ferran VII va tornar al tron, va <b>suspendre la Constitució</b> i va governar com un rei <b class="k">absolutista</b>. Durant el seu govern es van independitzar moltes <b>colònies americanes</b>.</p>
       </div>${fig("batalla", "Batalla durant la guerra de la Independència espanyola.")}</div>
       <h4>La minoria d'edat d'Isabel II</h4>
-      <p>Després de la mort de Ferran VII el va succeir la seua filla, <b>Isabel II</b>. Mentre era menor d'edat hi va haver dos <b class="k">regents</b>:</p>
+      <p><b>Isabel II</b>, filla de Ferran VII, va nàixer l'<b>octubre de 1830</b>. Quan va morir el seu pare, en <b>1833</b>, ella el va succeir, però només tenia 3 anys: <b>era una xiqueta i no podia governar</b>. Mentre era menor d'edat hi va haver dos <b class="k">regents</b>:</p>
       <div class="two">
         <div class="box"><b>Maria Cristina de Borbó</b> (1833-1840)<br>La seua mare. Va rebre el suport dels liberals i, en <b>1837</b>, es va proclamar una altra <b>constitució liberal</b>. En aquest període, Carles Maria Isidre (l'oncle d'Isabel) i els seus descendents van reclamar el tron: van ser les <b>guerres carlines</b>, que van acabar amb la derrota dels carlins.</div>
         <div class="box"><b>Baldomero Espartero</b> (fins a 1843)<br>Quan Isabel va ser declarada major d'edat amb <b>13 anys</b>, va començar a regnar.</div>
@@ -84,32 +88,68 @@ TEMES.push({
       </div>${fig("flaca1", "Vinyeta de la revista <i>La Flaca</i>: <i>Una familia modelo</i>.")}</div>
       <h4>La Primera República i la Restauració</h4>
       <div class="split-img"><div>
-      <p>Amadeu I va tindre molts problemes per a governar i va renunciar al tron en <b>1873</b>. Llavors es va proclamar la <b class="k">Primera República</b>, un sistema de govern en el qual no hi ha reis ni reines: el dirigeix un <b>president</b>.</p>
-      <p>La Primera República va acabar en <b>1874</b> amb un alçament militar. Els militars van elegir un nou rei, <b>Alfons XII</b>, fill d'Isabel II. Aquesta època s'anomena la <b class="k">Restauració</b>.</p>
+      <p>Amadeu I va tindre molts problemes per a governar i va <b>abdicar</b> (renunciar al tron). L'<b>11 de febrer de 1873</b> es va proclamar la <b class="k">Primera República</b>: com que ja no hi havia rei, es va fer un govern sense rei. Una república és un sistema de govern en el qual no hi ha reis ni reines: el dirigeix un <b>president</b>.</p>
+      <p>La Primera República va acabar en <b>1874</b> amb un <b>alçament militar</b>. Els militars van posar un nou rei, <b>Alfons XII</b>, fill d'Isabel II. Els Borbons tornaven al tron: per això aquesta època s'anomena la <b class="k">Restauració</b>.</p>
       </div>${fig("castelar", "Emilio Castelar va ser president de la Primera República.")}</div>
-      <p>Alfons XII va promulgar la <b>Constitució de 1876</b>, que era conservadora. S'alternaven dos partits: els <b>conservadors</b>, liderats per <b>Cánovas del Castillo</b>, i els <b>liberals</b>, liderats per <b>Sagasta</b>.</p>
-      <p>Quan va morir Alfons XII, la seua esposa <b>Maria Cristina d'Habsburg</b> va ser regent. En <b>1898</b> es van perdre les <b>últimes colònies</b> a Amèrica i Àsia: <b>Cuba, Puerto Rico i Filipines</b>, la qual cosa va provocar una crisi.</p>
+      <p>Alfons XII va promulgar la <b>Constitució de 1876</b>, que era <b>conservadora</b>. S'alternaven en el govern dos partits: els <b>conservadors</b>, liderats per <b>Cánovas del Castillo</b>, i els <b>liberals</b>, liderats per <b>Sagasta</b>. Aquesta constitució i aquest sistema de dos partits van continuar durant el regnat d'Alfons XIII.</p>
+      <p>Quan va morir Alfons XII, en <b>1885</b>, el seu fill <b>encara no havia nascut</b>. La seua esposa, <b>Maria Cristina d'Habsburg</b>, que estava <b>embarassada</b>, va ser <b>regent</b>. El fill, <b>Alfons XIII</b>, va nàixer en 1886 i va ser <b>rei des que va nàixer</b> fins a la proclamació de la Segona República (1931).</p>
+      <p class="tip">La <b>Restauració</b> va de 1874 a 1931: regnat d'Alfons XII, regència de Maria Cristina d'Habsburg i regnat d'Alfons XIII.</p>
+      <p>Durant la regència, en <b>1898</b>, es van perdre les <b>últimes colònies</b> a Amèrica i Àsia: <b>Cuba, Puerto Rico i Filipines</b>, la qual cosa va provocar una crisi.</p>
       ${fig("flaca2", "Vinyeta de <i>La Flaca</i>: <i>Se colocan reyes</i>. Fa broma sobre la recerca d'un rei per a Espanya.")}`
     },
     { id: "xx", titol: "El segle XX a Espanya", pag: "54-55", html: `
       <div class="figs">${fig("alfons13", "Alfons XIII")}${fig("primo", "Primo de Rivera")}</div>
       <h4>1902-1931 · Regnat d'Alfons XIII</h4>
-      <p>El país estava en crisi després de la pèrdua de les colònies. Seguint les idees del <b class="k">regeneracionisme</b>, es van fer reformes polítiques i socials, com reduir les hores de treball. Però la població estava <b>descontenta</b> i hi va haver una <b>guerra al Marroc</b> (1911-1927).</p>
+      <p>Alfons XIII era rei des que va nàixer, però va començar a governar ell mateix en <b>1902</b>, amb 16 anys. El país estava en crisi després de la pèrdua de les colònies. Seguint les idees del <b class="k">regeneracionisme</b>, es van fer reformes polítiques i socials, com reduir les hores de treball. Però la població estava <b>descontenta</b> i hi va haver una <b>guerra al Marroc</b> (1911-1927).</p>
       <div class="ex"><span class="ex-t">Regeneracionisme</span>Moviment ideològic que va tindre lloc a Espanya com a conseqüència de la pèrdua de les colònies en 1898. Defensava una regeneració completa del país a través d'una reforma política, social i econòmica.</div>
-      <p>El general <b>Primo de Rivera</b> va donar un <b>colp d'estat</b> en <b>1923</b> i va començar una <b class="k">dictadura</b> en la qual es van suprimir les llibertats i drets democràtics. La dictadura va acabar en <b>1930</b> a causa d'una <b>crisi econòmica mundial</b> (1929) i del malestar que ja existia. L'any següent hi va haver eleccions, les van guanyar els partits <b>republicans</b> i Alfons XIII va decidir exiliar-se.</p>
+      <p>El general <b>Miguel Primo de Rivera</b>, un militar, va donar un <b>colp d'estat</b> en <b>1923</b> i va començar una <b class="k">dictadura</b> que va acabar amb la forma de govern que hi havia: es van suprimir les llibertats i drets democràtics. La dictadura va acabar en <b>1930</b> a causa de la <b>crisi econòmica mundial</b> (que va començar en 1929) i del malestar que ja existia.</p>
+      <p class="tip"><b>Compte amb les dates:</b> el colp d'estat de Primo de Rivera és de <b>1923</b>. El <b>1929</b> és l'any de la crisi econòmica mundial, i el <b>1930</b>, el de la fi de la dictadura.</p>
       <h4>1931 · La Segona República</h4>
-      <p>Es va aprovar una <b>constitució democràtica</b> i es van emprendre reformes socials, polítiques i econòmiques. Però va créixer la <b>tensió</b> entre els partits d'<b>esquerres</b> i els de <b>dretes</b>.</p>
+      <p>El <b>14 d'abril de 1931</b>, després que els partits <b>republicans</b> guanyaren les eleccions, es va proclamar la <b class="k">Segona República</b>. El rei <b>Alfons XIII es va exiliar</b>.</p>
+      <p>Es va aprovar una <b>constitució democràtica</b> i es van fer reformes socials, polítiques i econòmiques (per exemple, el vot de les dones). Però va créixer la <b>tensió</b> entre els partits d'<b>esquerres</b> i els de <b>dretes</b> (liberals i conservadors).</p>
       <h4>1936-1939 · La Guerra Civil</h4>
-      <p>En <b>1936</b> un grup de militars es va revoltar contra el Govern: va començar la <b class="k">Guerra Civil</b> entre dos bàndols.</p>
+      <p>En <b>1936</b> un grup de militars es va alçar contra el Govern de la República, per la <b>crisi econòmica</b> que hi havia i perquè <b>no estaven d'acord amb les mesures</b> que havia pres la República. Va començar la <b class="k">Guerra Civil</b>: un enfrontament entre dos bàndols del poble espanyol que va durar <b>3 anys</b> (de 1936 a 1939).</p>
       <div class="two">
-        <div class="box b-nerve"><b>Bàndol republicà</b><br>Camperols, obrers, intel·lectuals i burgesos d'esquerres. Va rebre ajuda de la <b>Unió Soviètica</b>.</div>
-        <div class="box b-teal"><b>Bàndol revoltat</b><br>Una part de l'exèrcit, la burgesia de dretes i un sector de l'Església. Va rebre ajuda d'<b>Alemanya, Itàlia i Portugal</b>.</div>
+        <div class="box b-nerve"><b>Bàndol republicà</b> (els republicans)<br>Camperols, obrers, intel·lectuals i burgesos d'esquerres. Va rebre ajuda de la <b>Unió Soviètica</b>.</div>
+        <div class="box b-teal"><b>Bàndol revoltat</b> (també anomenat <b>bàndol nacional</b>: els nacionals)<br>Una part de l'exèrcit, la burgesia de dretes i un sector de l'Església. Va rebre ajuda d'<b>Alemanya, Itàlia i Portugal</b>.</div>
       </div>
-      <p>El bàndol revoltat va guanyar la guerra i va acabar amb la Segona República.</p>
+      <p>El <b>bàndol nacional (revoltat)</b> va guanyar la guerra i va acabar amb la Segona República. El seu cap, el general <b>Francisco Franco</b>, es va convertir en dictador.</p>
       <h4>1939-1975 · La dictadura de Francisco Franco</h4>
-      <p>Al principi hi va haver <b>racionament</b> d'aliments i es van reconstruir les ciutats arrasades. Es van <b>eliminar les lleis democràtiques i les llibertats</b>, com la llibertat d'expressió, i es va perseguir les persones contràries a la dictadura. En els anys seixanta va créixer l'economia, va augmentar la natalitat i molta gent dels pobles va emigrar a les ciutats: és el <b class="k">desenvolupisme</b>.</p>
-      <h4>1975 · De nou la democràcia</h4>
-      <p>Després de la mort de Franco es va promulgar la <b>Constitució actual</b> (1978) i van tornar la <b class="k">democràcia</b> i la <b>monarquia parlamentària</b>. Es van legalitzar els <b>partits polítics</b> i hi va haver <b>llibertat per a votar</b>.</p>`
+      <p>Al principi hi va haver <b>racionament</b> d'aliments i es van reconstruir les ciutats arrasades en la guerra. Es van <b>eliminar les lleis democràtiques i les llibertats</b>, com la llibertat d'expressió, i es va perseguir tots els que estaven en contra de la dictadura.</p>
+      <p>En els <b>anys seixanta</b> va créixer l'economia, va augmentar la natalitat, molta gent dels pobles va emigrar a les ciutats i Espanya es va <b>obrir al món</b> (turisme): és el <b class="k">desenvolupisme</b>. <b>Franco va morir en 1975.</b></p>`
+    },
+    { id: "transicio", titol: "La Transició i la democràcia", pag: "55 i full de classe", html: `
+      <h4>1975-1982 · La Transició</h4>
+      <p>La <b class="k">Transició</b> és el període de l'edat contemporània en què Espanya va <b>passar de la dictadura a la democràcia</b> actual. Va començar en <b>1975</b>, amb la mort de Franco, i va durar fins a <b>1982</b>, quan hi va haver eleccions.</p>
+      <div class="two">
+        <div class="box"><b>El rei Joan Carles I</b><br>Va ser rei des de 1975. Espanya es va convertir en una <b class="k">monarquia parlamentària</b>: el rei no governa, les lleis les fa el Parlament elegit pel poble. (Des de 2014 el rei és el seu fill, <b>Felip VI</b>.)</div>
+        <div class="box b-teal"><b>El president Adolfo Suárez</b><br>Va fer una <b>labor molt important</b> per a posar d'acord tots els grups polítics i <b>reconciliar Espanya</b>. Es van legalitzar els partits polítics i en <b>1977</b> hi va haver les primeres eleccions lliures.</div>
+      </div>
+      <p>En <b>1978</b> es va aprovar la <b class="k">Constitució actual</b> (el 6 de desembre, per això aquest dia és festa: el Dia de la Constitució). Els presidents de la Transició van ser <b>Adolfo Suárez</b> i <b>Leopoldo Calvo Sotelo</b>.</p>
+      <h4>La democràcia</h4>
+      <div class="tw"><table class="t">
+        <thead><tr><th>Any</th><th>Què va passar</th></tr></thead>
+        <tbody>
+          <tr><td><b>1982</b></td><td>Eleccions: guanya Felipe González. Acaba la Transició.</td></tr>
+          <tr><td><b>1985</b></td><td>Es firma el <b>tractat d'adhesió a la Comunitat Econòmica Europea (CEE)</b>. Espanya hi entra l'1 de gener de 1986. Hui la CEE s'anomena <b>Unió Europea</b>.</td></tr>
+          <tr><td><b>2002</b></td><td><b>Desapareix definitivament la pesseta</b>: la nova moneda és l'<b>euro</b>.</td></tr>
+        </tbody>
+      </table></div>
+      <h4>Els presidents del Govern de la democràcia</h4>
+      <div class="tw"><table class="t">
+        <thead><tr><th>President</th><th>Partit</th><th>Anys</th></tr></thead>
+        <tbody>
+          <tr><td>Adolfo Suárez</td><td>UCD</td><td>1976-1981 (Transició)</td></tr>
+          <tr><td>Leopoldo Calvo Sotelo</td><td>UCD</td><td>1981-1982 (Transició)</td></tr>
+          <tr><td><b>Felipe González</b></td><td>PSOE</td><td>1982-1996</td></tr>
+          <tr><td><b>José María Aznar</b></td><td>PP</td><td>1996-2004</td></tr>
+          <tr><td><b>José Luis Rodríguez Zapatero</b></td><td>PSOE</td><td>2004-2011</td></tr>
+          <tr><td><b>Mariano Rajoy</b></td><td>PP</td><td>2011-2018</td></tr>
+          <tr><td><b>Pedro Sánchez</b></td><td>PSOE</td><td>des de 2018</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tip"><b>Truc per a recordar l'ordre:</b> després de la Transició, els presidents van alternant PSOE i PP: <b>González (PSOE) → Aznar (PP) → Zapatero (PSOE) → Rajoy (PP) → Sánchez (PSOE)</b>.</p>
+      <p class="hint">Notícia d'actualitat: en les eleccions del 29 de novembre de 2026 va guanyar el PP d'Alberto Núñez Feijóo. Mentre no es forme el nou govern, Pedro Sánchez continua com a president en funcions.</p>`
     },
     { id: "vida", titol: "La vida a Espanya als segles XIX i XX", pag: "56-57", html: `
       <h4>L'impuls de l'economia</h4>
@@ -232,8 +272,8 @@ TEMES.push({
 
   /* ---------------- LÍNIA DEL TEMPS ---------------- */
   timeline: {
-    start: 1760, end: 2000, px: 9,
-    salts: [["Revolució Francesa", 1765], ["Segle XIX a Espanya", 1800], ["Segle XX a Espanya", 1895], ["Guerra Civil i Franco", 1925], ["Democràcia", 1955]],
+    start: 1760, end: 2026, px: 9,
+    salts: [["Revolució Francesa", 1765], ["Segle XIX a Espanya", 1800], ["Segle XX a Espanya", 1895], ["Guerra Civil i Franco", 1925], ["Transició i democràcia", 1965]],
     rows: [
       { titol: "Al món", items: [
         { a: 1769, t: "Màquina de vapor", c: "sun", img: "teler", imgCap: "Teler de vapor.", d: "James Watt inventa la màquina de vapor. Comença la <b>Revolució Industrial</b> a Anglaterra." },
@@ -263,30 +303,48 @@ TEMES.push({
         { a: 1931, b: 1936, t: "Segona República", c: "nerve", d: "Constitució democràtica i reformes socials, polítiques i econòmiques. Creix la tensió entre esquerres i dretes." },
         { a: 1936, b: 1939, t: "Guerra Civil", c: "nerve", d: "Un colp d'estat inicia la guerra entre el bàndol <b>republicà</b> i el bàndol <b>revoltat</b>. Guanya el bàndol revoltat." },
         { a: 1939, b: 1975, t: "Dictadura de Franco", c: "ink", d: "Racionament, persecució i sense llibertats. En els anys 60, desenvolupisme: creix l'economia i molta gent emigra a les ciutats." },
-        { a: 1975, b: 2000, t: "Democràcia →", c: "teal", d: "Després de la mort de Franco tornen la democràcia i la monarquia parlamentària. Constitució de 1978, partits polítics i llibertat per a votar." }
+        { a: 1975, b: 1982, t: "Transició", c: "sun", d: "Pas de la dictadura a la democràcia. Rei Joan Carles I (monarquia parlamentària). Adolfo Suárez posa d'acord els partits. Constitució de 1978. Presidents: Suárez i Calvo Sotelo. Acaba amb les eleccions de 1982." },
+        { a: 1982, b: 2026, t: "Democràcia →", c: "teal", d: "Democràcia i monarquia parlamentària. Presidents: Felipe González, José María Aznar, José Luis Rodríguez Zapatero, Mariano Rajoy i Pedro Sánchez." }
+      ] },
+      { titol: "Presidents de la democràcia", items: [
+        { a: 1976, b: 1981, t: "Suárez", c: "sun", d: "<b>Adolfo Suárez</b> (UCD). President de la Transició: va posar d'acord tots els grups polítics." },
+        { a: 1981, b: 1982, t: "Calvo Sotelo", c: "sun", d: "<b>Leopoldo Calvo Sotelo</b> (UCD). Segon president de la Transició." },
+        { a: 1982, b: 1996, t: "Felipe González (PSOE)", c: "nerve", d: "<b>Felipe González</b> (PSOE). En 1985 firma l'entrada d'Espanya a la CEE." },
+        { a: 1996, b: 2004, t: "Aznar (PP)", c: "teal", d: "<b>José María Aznar</b> (PP). En 2002 desapareix la pesseta i arriba l'euro." },
+        { a: 2004, b: 2011, t: "Zapatero (PSOE)", c: "nerve", d: "<b>José Luis Rodríguez Zapatero</b> (PSOE)." },
+        { a: 2011, b: 2018, t: "Rajoy (PP)", c: "teal", d: "<b>Mariano Rajoy</b> (PP)." },
+        { a: 2018, b: 2026, t: "Sánchez (PSOE)", c: "nerve", d: "<b>Pedro Sánchez</b> (PSOE), des de 2018. En les eleccions del 29 de novembre de 2026 guanya el PP d'Alberto Núñez Feijóo; Sánchez continua en funcions fins al nou govern." }
       ] },
       { titol: "Fets a Espanya", items: [
-        { a: 1812, t: "Constitució de 1812", c: "teal", d: "Primera constitució. És <b>liberal</b>: defensa les llibertats civils i econòmiques." },
+        { a: 1812, t: "Constitució de 1812", c: "teal", d: "Primera constitució d'Espanya, redactada a <b>Cadis</b> i coneguda com <b>«la Pepa»</b>. És <b>liberal</b>: defensa les llibertats civils i econòmiques." },
+        { a: 1814, t: "Torna Ferran VII", c: "ink", d: "Els espanyols guanyen la guerra. Ferran VII torna al tron, suspén la Constitució i governa com a rei absolutista." },
+        { a: 1830, t: "Naix Isabel II", c: "sun", d: "L'octubre de 1830 naix Isabel II, filla de Ferran VII. En 1833 hereta el tron, però és una xiqueta i governen els regents." },
         { a: 1833, b: 1840, t: "1a guerra carlina", c: "nerve", d: "Carles Maria Isidre, l'oncle d'Isabel II, reclama el tron. Els carlins són derrotats." },
         { a: 1837, t: "Constitució de 1837", c: "teal", d: "Constitució liberal, durant la regència de Maria Cristina de Borbó." },
         { a: 1845, t: "Constitució de 1845", c: "teal", d: "Dels liberals moderats. Afavoreix la Corona i la burgesia." },
         { a: 1848, t: "Primer ferrocarril", c: "sun", d: "La primera línia de tren de la Península: Barcelona–Mataró. El ferrocarril s'estén en la segona meitat del segle XIX." },
         { a: 1869, t: "Constitució de 1869", c: "teal", d: "Espanya és una monarquia parlamentària." },
-        { a: 1876, t: "Constitució de 1876", c: "teal", d: "Conservadora, d'Alfons XII." },
+        { a: 1873, t: "11-2-1873: República", c: "nerve", d: "L'11 de febrer de 1873 abdica Amadeu I. Com que no hi ha rei, es proclama la Primera República." },
+        { a: 1876, t: "Constitució de 1876", c: "teal", d: "Conservadora, d'Alfons XII. Continua vigent durant el regnat d'Alfons XIII." },
+        { a: 1886, t: "Naix Alfons XIII", c: "sun", d: "Alfons XII havia mort en 1885 i la reina Maria Cristina estava embarassada. Alfons XIII és rei des que naix." },
         { a: 1898, t: "Pèrdua de les colònies", c: "nerve", d: "Es perden Cuba, Puerto Rico i Filipines. Crisi i naixement del regeneracionisme." },
         { a: 1910, t: "Dones a la universitat", c: "sun", img: "resid", imgCap: "Residència d'Estudiants.", d: "Homes i dones poden llicenciar-se i fer classes a la universitat. És l'<b>edat de plata</b>." },
-        { a: 1931, t: "Constitució de 1931", c: "teal", d: "Constitució democràtica de la Segona República. S'aprova el vot de les dones." },
+        { a: 1931, t: "14-4-1931: Segona República", c: "teal", d: "El 14 d'abril de 1931, després que els republicans guanyen les eleccions, es proclama la Segona República i Alfons XIII s'exilia. Constitució democràtica i vot de les dones." },
         { a: 1933, t: "Primer vot de les dones", c: "sun", d: "El 19 de novembre de 1933 les dones espanyoles voten per primera vegada." },
         { a: 1937, t: "Guernica", c: "ink", d: "Picasso pinta el <i>Guernica</i> durant la Guerra Civil." },
         { a: 1960, b: 1973, t: "Desenvolupisme i turisme", c: "sun", d: "Creix l'economia, s'inverteix en carreteres, ponts i preses i arriben molts turistes." },
-        { a: 1978, t: "Constitució actual", c: "teal", d: "La Constitució de 1978, la que tenim ara." }
+        { a: 1975, t: "Mor Franco", c: "ink", d: "Mor el dictador Francisco Franco. Joan Carles I és rei i comença la Transició." },
+        { a: 1978, t: "Constitució actual", c: "teal", d: "La Constitució de 1978, la que tenim ara. Es va aprovar el 6 de desembre." },
+        { a: 1985, t: "Tractat de la CEE", c: "sun", d: "Espanya firma el tractat d'adhesió a la Comunitat Econòmica Europea (hui, Unió Europea). Hi entra l'1 de gener de 1986." },
+        { a: 2002, t: "Adéu a la pesseta", c: "sun", d: "Desapareix definitivament la pesseta. La moneda passa a ser l'euro." }
       ] }
     ],
-    claus: [["1769", "Màquina de vapor (James Watt)"], ["1789", "Revolució Francesa: comença l'edat contemporània"], ["1808-1814", "Guerra de la Independència"], ["1812", "Primera constitució (liberal)"], ["1868", "Exili d'Isabel II"], ["1873", "Primera República"], ["1874", "Restauració (Alfons XII)"], ["1898", "Pèrdua de les últimes colònies"], ["1914-1918", "Primera Guerra Mundial"], ["1923", "Dictadura de Primo de Rivera"], ["1931", "Segona República"], ["1933", "Primer vot de les dones a Espanya"], ["1936-1939", "Guerra Civil"], ["1939-1945", "Segona Guerra Mundial"], ["1939-1975", "Dictadura de Franco"], ["1975", "Mort de Franco: torna la democràcia"]]
+    claus: [["1769", "Màquina de vapor (James Watt)"], ["1789", "Revolució Francesa: comença l'edat contemporània"], ["1808-1814", "Guerra de la Independència"], ["1812", "La Pepa: primera constitució (Cadis)"], ["1814", "Torna Ferran VII, absolutista"], ["1830", "Naix Isabel II"], ["1868", "Exili d'Isabel II"], ["11-2-1873", "Primera República"], ["1874", "Restauració (Alfons XII)"], ["1898", "Pèrdua de les últimes colònies"], ["1914-1918", "Primera Guerra Mundial"], ["1923", "Dictadura de Primo de Rivera"], ["14-4-1931", "Segona República"], ["1933", "Primer vot de les dones a Espanya"], ["1936-1939", "Guerra Civil"], ["1939-1945", "Segona Guerra Mundial"], ["1939-1975", "Dictadura de Franco"], ["1975", "Mort de Franco: comença la Transició"], ["1978", "Constitució actual"], ["1982", "Eleccions: acaba la Transició"], ["1985", "Tractat d'adhesió a la CEE"], ["2002", "Desapareix la pesseta: arriba l'euro"]]
   },
 
   /* ---------------- EXERCICIS ---------------- */
   blocs: [
+    { titol: "⭐ Per a l'examen: Espanya de 1808 a hui", ex: ["g-dates", "g-dates2", "g-pepa", "g-regents", "g-ordena-tot", "g-transicio", "g-presidents", "g-partits", "g-vf-full"] },
     { titol: "Els canvis de l'edat contemporània", ex: ["g-intro", "g-canvis", "g-industrial", "g-classes", "g-imatges"] },
     { titol: "El segle XIX a Espanya", ex: ["g-xix", "g-liberals", "g-personatges", "g-constitucions"] },
     { titol: "El segle XX a Espanya", ex: ["g-regen", "g-xx", "g-bandols", "g-dictadures"] },
@@ -295,6 +353,60 @@ TEMES.push({
     { titol: "Repassem tot", ex: ["g-mapa", "g-vf"] }
   ],
   exercicis: {
+    "g-dates": { tipus: "parelles", titol: "Les dates de l'examen (1)",
+      enunciat: "Uneix cada data amb el que va passar.",
+      parelles: [["1769", "Màquina de vapor: comença la Revolució Industrial"], ["1789", "Revolució Francesa: comença l'edat contemporània"], ["1808-1814", "Guerra de la Independència"], ["1812", "La Pepa, la primera constitució"], ["Octubre de 1830", "Naix Isabel II"], ["11 de febrer de 1873", "Primera República"], ["1874", "Alçament militar: Alfons XII és rei"]] },
+    "g-dates2": { tipus: "parelles", titol: "Les dates de l'examen (2)",
+      enunciat: "Uneix cada data amb el que va passar.",
+      parelles: [["1923", "Colp d'estat de Primo de Rivera"], ["14 d'abril de 1931", "Segona República"], ["1936-1939", "Guerra Civil"], ["1975", "Mor Franco"], ["1978", "Constitució actual"], ["1985", "Tractat d'adhesió a la CEE"], ["2002", "Desapareix la pesseta"]] },
+    "g-pepa": { tipus: "completa", titol: "La guerra de la Independència i la Pepa",
+      enunciat: "Toca un buit i després la paraula que hi va.",
+      html: `<p>La guerra de la Independència va ser un conflicte entre Espanya i [[França]] que va durar de [[1808]] a 1814. Els espanyols van lluitar per a alliberar-se del líder francés [[Napoleó]] Bonaparte, que volia conquistar Espanya. El rei [[Ferran VII]] va estar empresonat.</p>
+             <p>Enmig de la guerra, en 1812, a la ciutat de [[Cadis]], es va redactar la primera [[constitució]] d'Espanya, coneguda com «la [[Pepa]]». Era [[liberal]]: defensava les llibertats del poble.</p>
+             <p>Els espanyols van [[guanyar]] la guerra. Quan Ferran VII va tornar al tron, va suspendre la Constitució i va fer una monarquia [[absolutista]].</p>`,
+      extra: ["Anglaterra", "perdre", "València", "Isabel II"] },
+    "g-regents": { tipus: "parelles", titol: "Reis, reines i regents",
+      enunciat: "Uneix cada persona amb el que li correspon.",
+      parelles: [["Maria Cristina de Borbó", "Mare d'Isabel II i primera regent"], ["Baldomero Espartero", "General i segon regent d'Isabel II"], ["Isabel II", "Filla de Ferran VII; va nàixer en 1830"], ["Amadeu I de Savoia", "Rei italià; en abdicar va vindre la Primera República"], ["Alfons XII", "Fill d'Isabel II; rei després de l'alçament de 1874"], ["Maria Cristina d'Habsburg", "Regent embarassada quan va morir Alfons XII"], ["Alfons XIII", "Rei des que va nàixer fins a 1931"], ["Joan Carles I", "Rei de la Transició"]] },
+    "g-ordena-tot": { tipus: "ordena", titol: "De la Revolució Francesa a hui",
+      enunciat: "Toca les etapes en l'ordre en què van passar.",
+      items: ["Revolució Francesa (1789)", "Guerra de la Independència i la Pepa", "Ferran VII, rei absolutista", "Isabel II i els seus regents", "Amadeu I de Savoia", "Primera República (1873)", "Restauració: Alfons XII", "Alfons XIII i la dictadura de Primo de Rivera", "Segona República (1931)", "Guerra Civil (1936-1939)", "Dictadura de Franco", "Transició (1975-1982)", "Entrada a la CEE i arribada de l'euro"] },
+    "g-transicio": { tipus: "completa", titol: "La Transició",
+      enunciat: "Completa el text sobre la Transició.",
+      html: `<p>La Transició és el període en què Espanya va passar de la [[dictadura]] a la [[democràcia]]. Va començar en [[1975]], quan va morir Franco, i va durar fins a [[1982]], quan hi va haver eleccions.</p>
+             <p>En [[1978]] es va aprovar la Constitució actual. Espanya va ser una monarquia [[parlamentària]] amb el rei [[Joan Carles I]].</p>
+             <p>El president [[Adolfo Suárez]] va fer una gran labor per a posar d'acord tots els grups polítics. L'altre president de la Transició va ser [[Calvo Sotelo]].</p>
+             <p>En [[1985]] Espanya va firmar el tractat d'adhesió a la CEE i en [[2002]] va desaparéixer la pesseta.</p>`,
+      extra: ["1939", "absoluta", "Alfons XIII", "Felipe González"] },
+    "g-presidents": { tipus: "ordena", titol: "Els presidents de la democràcia",
+      enunciat: "Toca els presidents del Govern en ordre, del primer a l'actual.",
+      items: ["Adolfo Suárez", "Leopoldo Calvo Sotelo", "Felipe González", "José María Aznar", "José Luis Rodríguez Zapatero", "Mariano Rajoy", "Pedro Sánchez"] },
+    "g-partits": { tipus: "classifica", titol: "De quin partit era?",
+      enunciat: "Classifica cada president segons el seu partit.",
+      grups: ["UCD (Transició)", "PSOE", "PP"],
+      items: [["Adolfo Suárez", 0], ["Leopoldo Calvo Sotelo", 0], ["Felipe González", 1], ["José Luis Rodríguez Zapatero", 1], ["Pedro Sánchez", 1], ["José María Aznar", 2], ["Mariano Rajoy", 2]] },
+    "g-vf-full": { tipus: "vf", titol: "Vertader o fals? (preguntes del full)",
+      enunciat: "Decideix si cada frase és vertadera o falsa.",
+      items: [
+        ["La Revolució Francesa va representar la fi de l'antic règim.", true, "I l'inici de l'edat contemporània."],
+        ["La màquina de vapor es va inventar a França en 1789.", false, "Es va inventar a Anglaterra en 1769 (James Watt)."],
+        ["La Pepa es va redactar a Cadis en 1812.", true, "Va ser la primera constitució d'Espanya."],
+        ["Els francesos van guanyar la guerra de la Independència.", false, "La van guanyar els espanyols."],
+        ["Quan Ferran VII va tornar, va defensar la Constitució de 1812.", false, "La va suspendre i va governar com a rei absolutista."],
+        ["Isabel II no podia governar perquè era una xiqueta.", true, "Per això hi va haver regents: Maria Cristina de Borbó i Espartero."],
+        ["Durant el regnat d'Isabel II s'alternaven liberals moderats i liberals progressistes.", true, ""],
+        ["Amadeu I era un Borbó.", false, "Era italià, de la casa de Savoia. No volien un Borbó."],
+        ["La Primera República es va proclamar l'11 de febrer de 1873, quan va abdicar Amadeu I.", true, ""],
+        ["La Primera República va acabar amb un alçament militar que va posar Alfons XII.", true, "En 1874. Alfons XII era fill d'Isabel II."],
+        ["Alfons XIII va ser rei des que va nàixer.", true, "Son pare, Alfons XII, va morir abans que ell nasquera."],
+        ["El colp d'estat de Primo de Rivera va ser en 1931.", false, "Va ser en 1923. En 1931 es va proclamar la Segona República."],
+        ["La Segona República es va proclamar el 14 d'abril de 1931.", true, "I Alfons XIII es va exiliar."],
+        ["La Guerra Civil va durar 3 anys i la va guanyar el bàndol nacional.", true, "De 1936 a 1939."],
+        ["En els anys 60 l'economia espanyola va créixer i Espanya es va obrir al món.", true, "És el desenvolupisme."],
+        ["La Transició va durar de 1975 a 1982.", true, ""],
+        ["La pesseta va desaparéixer en 1985.", false, "Va desaparéixer en 2002. En 1985 es va firmar l'entrada a la CEE."],
+        ["Felipe González i Pedro Sánchez són del PSOE.", true, "Zapatero també. Aznar i Rajoy són del PP."]
+      ] },
     "g-intro": { tipus: "completa", titol: "Com és l'edat contemporània?",
       enunciat: "Toca un buit i després la paraula que hi va.",
       html: `<p>L'edat contemporània va començar amb la [[Revolució Francesa]] en [[1789]]. El poble francés va destronar el rei Lluís XVI, que governava amb una [[monarquia absoluta]].</p>
@@ -349,7 +461,7 @@ TEMES.push({
       items: ["Regnat d'Alfons XIII", "Colp d'estat de Primo de Rivera (1923)", "Proclamació de la Segona República (1931)", "Colp d'estat i Guerra Civil (1936)", "Dictadura de Francisco Franco (1939)", "Mort de Franco i tornada de la democràcia (1975)"] },
     "g-bandols": { tipus: "classifica", titol: "Els bàndols de la Guerra Civil",
       enunciat: "Qui formava cada bàndol i qui l'ajudava?",
-      grups: ["Bàndol republicà", "Bàndol revoltat"],
+      grups: ["Bàndol republicà", "Bàndol revoltat (nacional)"],
       items: [["Camperols i obrers", 0], ["Intel·lectuals", 0], ["Burgesos d'esquerres", 0], ["Ajuda de la Unió Soviètica", 0], ["Una part de l'exèrcit", 1], ["La burgesia de dretes", 1], ["Un sector de l'Església", 1], ["Ajuda d'Alemanya, Itàlia i Portugal", 1]] },
     "g-dictadures": { tipus: "classifica", titol: "Primo de Rivera o Franco?",
       enunciat: "A quina dictadura correspon cada fet? Alguns fets corresponen a totes dues.",
@@ -482,7 +594,15 @@ TEMES.push({
     ["Avantguardes", "Estils artístics del segle XX que buscaven noves formes d'expressió."],
     ["Edat de plata", "Època de gran desenvolupament cultural a Espanya, des de finals del segle XIX fins a la Guerra Civil."],
     ["Exili", "Haver d'anar-se'n a viure fora del propi país, sovint per motius polítics."],
-    ["Turisme sostenible", "Manera de fer turisme que cuida el medi ambient i el patrimoni."]
+    ["Turisme sostenible", "Manera de fer turisme que cuida el medi ambient i el patrimoni."],
+    ["Antic règim", "La manera d'organitzar-se abans de 1789: rei absolut i una noblesa i un clero amb privilegis. La Revolució Francesa hi va posar fi."],
+    ["La Pepa", "El nom popular de la Constitució de 1812, redactada a Cadis. Va ser la primera constitució d'Espanya."],
+    ["Abdicar", "Renunciar al tron. Quan Amadeu I va abdicar, en 1873, es va proclamar la Primera República."],
+    ["Alçament militar", "Quan un grup de militars s'alça contra el govern per a prendre el poder."],
+    ["Bàndol nacional", "Un altre nom del bàndol revoltat en la Guerra Civil. El va guanyar."],
+    ["Transició", "Període de 1975 a 1982 en què Espanya va passar de la dictadura a la democràcia."],
+    ["CEE", "Comunitat Econòmica Europea, la Unió Europea d'ara. Espanya va firmar l'adhesió en 1985."],
+    ["Euro", "La moneda actual. Va substituir definitivament la pesseta en 2002."]
   ],
 
   /* ---------------- BANC DE L'EXAMEN ---------------- */
